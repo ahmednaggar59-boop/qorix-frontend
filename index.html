@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>STORIQ | متجر حسابات الألعاب</title>
+<title>Qorix | متجر حسابات الألعاب</title>
 <link rel="icon" type="image/jpg" href="https://i.postimg.cc/6385jq9S/Whats-App-Image-2026-12-17-at-7-03-18-PM.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Tajawal:wght@400;700;900&display=swap" rel="stylesheet">
@@ -191,7 +191,7 @@ a{text-decoration:none;color:inherit}
 </style>
 </head>
 <body>
-<div class="loader" id="loader"><div class="loader-logo">STORIQ</div></div>
+<div class="loader" id="loader"><div class="loader-logo">Qorix</div></div>
 
 <div class="header-top" id="headerTop"></div>
 
@@ -199,7 +199,7 @@ a{text-decoration:none;color:inherit}
   <div class="header-inner">
     <button class="hamburger" onclick="toggleMobileNav()"><i class="fas fa-bars"></i></button>
     <div class="logo" onclick="navigate('home')">
-      <img src="https://i.postimg.cc/6385jq9S/Whats-App-Image-2026-12-17-at-7-03-18-PM.jpg" alt="STORIQ">
+      <img src="https://i.postimg.cc/6385jq9S/Whats-App-Image-2026-12-17-at-7-03-18-PM.jpg" alt="Qorix">
       <div>STOR<span>IQ</span><span class="logo-sub" data-i18n="logoSub">متجر حسابات الألعاب</span></div>
     </div>
     <nav class="nav" id="mainNav"></nav>
@@ -248,7 +248,7 @@ a{text-decoration:none;color:inherit}
   <div class="container">
     <div class="footer-grid">
       <div>
-        <h3>STORIQ</h3>
+        <h3>Qorix</h3>
         <p data-i18n="footerDesc">متجر حسابات الألعاب الأول في المنطقة</p>
         <p data-i18n="footerTrust">حسابات موثوقة بأسعار منافسة</p>
       </div>
@@ -272,12 +272,12 @@ a{text-decoration:none;color:inherit}
       <div>
         <h3 data-i18n="navContact">تواصل معنا</h3>
         <p>📞 <a href="tel:+962797140742" style="display:inline;color:var(--gray)">7 9714 0742</a></p>
-        <p>✉️ <a href="mailto:storiq81@gmail.com" style="display:inline;color:var(--gray)">storiq81@gmail.com</a></p>
+        <p>✉️ <a href="mailto:Qorix81@gmail.com" style="display:inline;color:var(--gray)">Qorix81@gmail.com</a></p>
         <p>📍 <span data-i18n="location">الأردن 🇯🇴</span></p>
       </div>
     </div>
     <div class="footer-bottom">
-      <p>© 2026 STORIQ. <span data-i18n="rights">جميع الحقوق محفوظة.</span></p>
+      <p>© 2026 Qorix. <span data-i18n="rights">جميع الحقوق محفوظة.</span></p>
     </div>
   </div>
 </footer>
@@ -287,7 +287,7 @@ const API_URL='https://velora-backend-gz1i.onrender.com/api';
 const PHONE='962797140742';
 const PHONE_DISPLAY='7 9714 0742';
 const CLOUD_NAME='d54e1f0d260208289291e49e22330f';
-const UPLOAD_PRESET='storiq_unsigned';
+const UPLOAD_PRESET='Qorix_unsigned';
 
 let state={cart:JSON.parse(localStorage.getItem('cart'))||[],user:JSON.parse(localStorage.getItem('user'))||null,products:[],categories:[],currentPage:'home',filters:{category:'',search:'',sort:''}};
 let uploadedImages=[];
@@ -302,7 +302,7 @@ const translations={
     cartTitle:'سلة الطلبات',total:'الإجمالي:',checkout:'إتمام الطلب',
     footerDesc:'متجر حسابات الألعاب الأول في المنطقة',footerTrust:'حسابات موثوقة بأسعار منافسة',
     footerLinks:'روابط سريعة',footerCategories:'أقسام الحسابات',location:'الأردن 🇯🇴',rights:'جميع الحقوق محفوظة.',
-    heroSubtitle:'STORIQ | متجر حسابات الألعاب',
+    heroSubtitle:'Qorix | متجر حسابات الألعاب',
     heroTitle1:'احصل على حسابك',heroTitle2:'المفضل',heroTitle3:'بأسعار منافسة',
     heroDesc:'حسابات فري فاير، ببجي، روبلوكس والمزيد بأسعار منافسة وتسليم فوري وآمن 100%',
     heroBtn:'تصفح الحسابات الآن',
@@ -330,13 +330,13 @@ const translations={
     trackByNumber:'تتبع برقم الطلب',
     aboutTitle:'من نحن',privacyTitle:'سياسة الخصوصية',faqTitle:'أسئلة شائعة',
     faqDesc:'إجابات لأكثر الأسئلة شيوعاً',
-    settingsTitle:'الإعدادات',settingsDesc:'تخصيص تجربتك على STORIQ',
+    settingsTitle:'الإعدادات',settingsDesc:'تخصيص تجربتك على Qorix',
     language:'اللغة',languageDesc:'اختر لغة الموقع',arabic:'العربية',english:'English',
     theme:'المظهر',themeDesc:'اختر مظهر الموقع',dark:'داكن',light:'فاتح',
     notifications:'الإشعارات',notificationsDesc:'إدارة إشعارات البريد',
-    sellAccount:'بيع حسابك',sellTitle:'بيع حسابك على STORIQ',
+    sellAccount:'بيع حسابك',sellTitle:'بيع حسابك على Qorix',
     sellSubtitle:'حول حسابك إلى كاش بسرعة وأمان',
-    sellDesc:'عندك حساب لعبة مميز ومحتاج فلوس؟ احط حسابك على STORIQ واحنا هنبيعه لك بأفضل سعر!',
+    sellDesc:'عندك حساب لعبة مميز ومحتاج فلوس؟ احط حسابك على Qorix واحنا هنبيعه لك بأفضل سعر!',
     howItWorks:'كيف يعمل؟',
     step1:'املأ النموذج',step1Desc:'أدخل بيانات الحساب (اللعبة، المستوى، السعر المطلوب)',
     step2:'مراجعة الفريق',step2Desc:'فريقنا يراجع الحساب ويتأكد من جودته',
@@ -346,7 +346,7 @@ const translations={
     accountDesc:'وصف الحساب *',requestedPrice:'السعر المطلوب ($) *',
     yourName:'اسمك *',yourPhone:'رقم واتساب *',yourEmail:'بريدك الإلكتروني *',
     accountImages:'صور الحساب',submitSell:'إرسال الحساب للمراجعة',
-    sellBenefits:'لماذا تبيع على STORIQ؟',
+    sellBenefits:'لماذا تبيع على Qorix؟',
     benefit1:'وصول لآلاف المشترين',benefit2:'أمان كامل للبيانات',
     benefit3:'دفع سريع وآمن',benefit4:'دعم فني متواصل',
     benefit5:'عمولة منخفضة',benefit6:'تسويق احترافي للحساب',
@@ -373,7 +373,7 @@ const translations={
     cartTitle:'Shopping Cart',total:'Total:',checkout:'Checkout',
     footerDesc:'The #1 gaming accounts store in the region',footerTrust:'Trusted accounts at competitive prices',
     footerLinks:'Quick Links',footerCategories:'Account Categories',location:'Jordan 🇯🇴',rights:'All rights reserved.',
-    heroSubtitle:'STORIQ | Gaming Accounts Store',
+    heroSubtitle:'Qorix | Gaming Accounts Store',
     heroTitle1:'Get Your',heroTitle2:'Favorite',heroTitle3:'Account at Best Prices',
     heroDesc:'Free Fire, PUBG, Roblox accounts and more at competitive prices with instant and 100% secure delivery',
     heroBtn:'Browse Accounts Now',
@@ -401,13 +401,13 @@ const translations={
     trackByNumber:'Track by Order Number',
     aboutTitle:'About Us',privacyTitle:'Privacy Policy',faqTitle:'FAQ',
     faqDesc:'Answers to the most common questions',
-    settingsTitle:'Settings',settingsDesc:'Customize your STORIQ experience',
+    settingsTitle:'Settings',settingsDesc:'Customize your Qorix experience',
     language:'Language',languageDesc:'Choose website language',arabic:'العربية',english:'English',
     theme:'Theme',themeDesc:'Choose website appearance',dark:'Dark',light:'Light',
     notifications:'Notifications',notificationsDesc:'Manage email notifications',
-    sellAccount:'Sell Your Account',sellTitle:'Sell Your Account on STORIQ',
+    sellAccount:'Sell Your Account',sellTitle:'Sell Your Account on Qorix',
     sellSubtitle:'Turn your account into cash quickly and safely',
-    sellDesc:'Have a great gaming account and need money? List it on STORIQ and we\'ll sell it for you at the best price!',
+    sellDesc:'Have a great gaming account and need money? List it on Qorix and we\'ll sell it for you at the best price!',
     howItWorks:'How it works?',
     step1:'Fill the form',step1Desc:'Enter account details (game, level, requested price)',
     step2:'Team review',step2Desc:'Our team reviews and verifies the account',
@@ -417,7 +417,7 @@ const translations={
     accountDesc:'Account Description *',requestedPrice:'Requested Price ($) *',
     yourName:'Your Name *',yourPhone:'Your WhatsApp *',yourEmail:'Your Email *',
     accountImages:'Account Images',submitSell:'Submit Account for Review',
-    sellBenefits:'Why sell on STORIQ?',
+    sellBenefits:'Why sell on Qorix?',
     benefit1:'Reach thousands of buyers',benefit2:'Complete data security',
     benefit3:'Fast & safe payment',benefit4:'Continuous support',
     benefit5:'Low commission',benefit6:'Professional marketing',
@@ -621,7 +621,7 @@ async function submitSellForm(e){
     <h2 style="font-family:'Tajawal';margin-bottom:12px;color:var(--gold)">${t('sellSuccess')}</h2>
     <p style="color:var(--gray);margin-bottom:20px">${t('sellSuccessDesc')}</p>
     <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center">
-      <a href="https://wa.me/${PHONE}?text=${encodeURIComponent('مرحباً STORIQ 👋\n\nأريد بيع حسابي:\nاللعبة: '+data.game+'\nالمستوى: '+data.level+'\nالسعر: $'+data.price)}" target="_blank" class="btn" style="background:#25d366"><i class="fab fa-whatsapp"></i> ${t('contactWhatsApp')}</a>
+      <a href="https://wa.me/${PHONE}?text=${encodeURIComponent('مرحباً Qorix 👋\n\nأريد بيع حسابي:\nاللعبة: '+data.game+'\nالمستوى: '+data.level+'\nالسعر: $'+data.price)}" target="_blank" class="btn" style="background:#25d366"><i class="fab fa-whatsapp"></i> ${t('contactWhatsApp')}</a>
       <button class="btn btn-outline" onclick="closeModal();navigate('home')"><i class="fas fa-home"></i> ${t('okay')}</button>
     </div>
   </div>`;
@@ -660,8 +660,8 @@ function renderSettingsPage(){const lang=localStorage.getItem('lang')||'ar';retu
   <div class="settings-option"><label>WhatsApp</label><select><option>Enabled</option><option>Disabled</option></select></div>
 </div>
 <div class="settings-card">
-  <h3><i class="fas fa-info-circle"></i>STORIQ v1.0</h3>
-  <p style="color:var(--gray);font-size:13px">© 2026 STORIQ. ${t('rights')}</p>
+  <h3><i class="fas fa-info-circle"></i>Qorix v1.0</h3>
+  <p style="color:var(--gray);font-size:13px">© 2026 Qorix. ${t('rights')}</p>
 </div>
 </div></section>`}
 
@@ -670,18 +670,18 @@ function changeLang(lang){localStorage.setItem('lang',lang);applyLanguage();show
 function renderAboutPage(){return`<section class="section"><div class="container" style="max-width:900px">
 <div class="breadcrumb"><a onclick="navigate('home')"><i class="fas fa-home"></i> ${t('navHome')}</a><i class="fas fa-chevron-left" style="font-size:10px"></i><span style="color:var(--white)">${t('aboutTitle')}</span></div>
 <div class="info-card" style="text-align:center;padding:40px">
-  <img src="https://i.postimg.cc/6385jq9S/Whats-App-Image-2026-12-17-at-7-03-18-PM.jpg" alt="STORIQ" style="width:120px;height:120px;border-radius:16px;margin:0 auto 20px;box-shadow:0 0 30px rgba(201,169,97,.5)">
-  <h2 style="font-family:'Tajawal';font-size:36px;color:var(--gold);margin-bottom:15px">STORIQ</h2>
+  <img src="https://i.postimg.cc/6385jq9S/Whats-App-Image-2026-12-17-at-7-03-18-PM.jpg" alt="Qorix" style="width:120px;height:120px;border-radius:16px;margin:0 auto 20px;box-shadow:0 0 30px rgba(201,169,97,.5)">
+  <h2 style="font-family:'Tajawal';font-size:36px;color:var(--gold);margin-bottom:15px">Qorix</h2>
   <p style="font-size:18px;color:var(--white);margin-bottom:10px">${t('footerDesc')}</p>
   <p style="color:var(--gray)">${t('footerTrust')}</p>
 </div>
 <div class="info-card">
   <h3><i class="fas fa-bullseye" style="margin-left:10px"></i>${t('aboutTitle')}</h3>
-  <p>STORIQ is a specialized online store for selling gaming accounts at different levels and competitive prices. We provide a safe and smooth shopping experience for all gaming enthusiasts in the Arab region.</p>
+  <p>Qorix is a specialized online store for selling gaming accounts at different levels and competitive prices. We provide a safe and smooth shopping experience for all gaming enthusiasts in the Arab region.</p>
   <p>We start our journey from Jordan, aiming to be the first destination for every player looking for a unique account at a reasonable price.</p>
 </div>
 <div class="info-card">
-  <h3><i class="fas fa-star" style="margin-left:10px"></i>Why Choose STORIQ?</h3>
+  <h3><i class="fas fa-star" style="margin-left:10px"></i>Why Choose Qorix?</h3>
   <ul>
     <li>100% original accounts with full warranty</li>
     <li>Instant delivery within minutes</li>
@@ -703,7 +703,7 @@ function renderPrivacyPage(){return`<section class="section"><div class="contain
 <div class="info-card">
   <h2 style="font-family:'Tajawal';font-size:28px;color:var(--gold);margin-bottom:20px">${t('privacyTitle')}</h2>
   <p style="color:var(--gray);margin-bottom:20px">Last updated: December 2026</p>
-  <p>At STORIQ, we respect your privacy and are committed to protecting your personal data.</p>
+  <p>At Qorix, we respect your privacy and are committed to protecting your personal data.</p>
 </div>
 <div class="info-card">
   <h3><i class="fas fa-database" style="margin-left:10px"></i>1. Information We Collect</h3>
@@ -740,7 +740,7 @@ function renderPrivacyPage(){return`<section class="section"><div class="contain
 <div class="info-card">
   <h3><i class="fas fa-envelope" style="margin-left:10px"></i>5. Contact Us</h3>
   <ul>
-    <li>Email: storiq81@gmail.com</li>
+    <li>Email: Qorix81@gmail.com</li>
     <li>WhatsApp: +962 7 9714 0742</li>
   </ul>
 </div>
@@ -757,7 +757,7 @@ function renderFAQPage(){return`<section class="section"><div class="container" 
   <div class="faq-item"><div class="faq-question" onclick="toggleFaq(this)">What if I forget account credentials?<i class="fas fa-chevron-down"></i></div><div class="faq-answer"><p>Contact support via WhatsApp with your order number, and we'll help you recover the credentials.</p></div></div>
   <div class="faq-item"><div class="faq-question" onclick="toggleFaq(this)">Can I get a refund after purchase?<i class="fas fa-chevron-down"></i></div><div class="faq-answer"><p>Yes, you can request a refund within 24 hours if there's an issue and the account hasn't been used.</p></div></div>
   <div class="faq-item"><div class="faq-question" onclick="toggleFaq(this)">Do accounts work on all devices?<i class="fas fa-chevron-down"></i></div><div class="faq-answer"><p>Yes, accounts work on all devices (Android, iPhone, PC) depending on the game.</p></div></div>
-  <div class="faq-item"><div class="faq-question" onclick="toggleFaq(this)">How to contact support?<i class="fas fa-chevron-down"></i></div><div class="faq-answer"><p>Contact us via WhatsApp at +962 7 9714 0742 or email storiq81@gmail.com.</p></div></div>
+  <div class="faq-item"><div class="faq-question" onclick="toggleFaq(this)">How to contact support?<i class="fas fa-chevron-down"></i></div><div class="faq-answer"><p>Contact us via WhatsApp at +962 7 9714 0742 or email Qorix81@gmail.com.</p></div></div>
   <div class="faq-item"><div class="faq-question" onclick="toggleFaq(this)">Do you offer discounts for loyal customers?<i class="fas fa-chevron-down"></i></div><div class="faq-answer"><p>Yes! We provide periodic discount coupons (like GAME25 for 25% off).</p></div></div>
   <div class="faq-item"><div class="faq-question" onclick="toggleFaq(this)">Can I sell my old account to you?<i class="fas fa-chevron-down"></i></div><div class="faq-answer"><p>Yes! Visit our "Sell Your Account" page and submit your account details. Our team will review and contact you within 24 hours.</p></div></div>
 </div>
@@ -777,7 +777,7 @@ function renderProfilePage(){return`<section class="section"><div class="contain
 
 function renderOrdersPage(){return`<section class="section"><div class="container"><h2 style="font-family:'Tajawal';margin-bottom:25px;color:var(--white)">${t('myOrders')}</h2><div id="ordersList"></div></div></section>`}
 
-function renderContactPage(){return`<section class="section"><div class="container" style="max-width:550px"><h2 style="font-family:'Tajawal';margin-bottom:25px;text-align:center;color:var(--white)">${t('contactUs')}</h2><div style="background:var(--dark-light);border:1px solid var(--gray-light);padding:30px;border-radius:12px"><form onsubmit="submitContact(event)"><div class="form-group"><label>${t('fullName')}</label><input type="text" name="name" required></div><div class="form-group"><label>${t('email')}</label><input type="email" name="email" required></div><div class="form-group"><label>${t('navContact')}</label><input type="text" name="subject" required></div><div class="form-group"><label>Message</label><textarea name="message" rows="5" required></textarea></div><button type="submit" class="btn btn-block">${t('sendMessage')}</button></form><div style="margin-top:25px;padding-top:25px;border-top:1px solid var(--gray-light)"><h3 style="margin-bottom:12px;color:var(--gold)">${t('contactMethods')}</h3><p style="color:var(--gray);margin-bottom:8px"><i class="fas fa-phone" style="color:var(--gold);margin-left:8px"></i> <a href="tel:+962797140742" style="color:var(--gray)">7 9714 0742</a></p><p style="color:var(--gray);margin-bottom:8px"><i class="fas fa-envelope" style="color:var(--gold);margin-left:8px"></i> <a href="mailto:storiq81@gmail.com" style="color:var(--gray)">storiq81@gmail.com</a></p><p style="color:var(--gray)"><i class="fab fa-whatsapp" style="color:var(--gold);margin-left:8px"></i> <a href="https://wa.me/962797140742" target="_blank" style="color:var(--gray)">WhatsApp</a></p></div></div></div></section>`}
+function renderContactPage(){return`<section class="section"><div class="container" style="max-width:550px"><h2 style="font-family:'Tajawal';margin-bottom:25px;text-align:center;color:var(--white)">${t('contactUs')}</h2><div style="background:var(--dark-light);border:1px solid var(--gray-light);padding:30px;border-radius:12px"><form onsubmit="submitContact(event)"><div class="form-group"><label>${t('fullName')}</label><input type="text" name="name" required></div><div class="form-group"><label>${t('email')}</label><input type="email" name="email" required></div><div class="form-group"><label>${t('navContact')}</label><input type="text" name="subject" required></div><div class="form-group"><label>Message</label><textarea name="message" rows="5" required></textarea></div><button type="submit" class="btn btn-block">${t('sendMessage')}</button></form><div style="margin-top:25px;padding-top:25px;border-top:1px solid var(--gray-light)"><h3 style="margin-bottom:12px;color:var(--gold)">${t('contactMethods')}</h3><p style="color:var(--gray);margin-bottom:8px"><i class="fas fa-phone" style="color:var(--gold);margin-left:8px"></i> <a href="tel:+962797140742" style="color:var(--gray)">7 9714 0742</a></p><p style="color:var(--gray);margin-bottom:8px"><i class="fas fa-envelope" style="color:var(--gold);margin-left:8px"></i> <a href="mailto:Qorix81@gmail.com" style="color:var(--gray)">Qorix81@gmail.com</a></p><p style="color:var(--gray)"><i class="fab fa-whatsapp" style="color:var(--gold);margin-left:8px"></i> <a href="https://wa.me/962797140742" target="_blank" style="color:var(--gray)">WhatsApp</a></p></div></div></div></section>`}
 
 function renderTrackPage(){if(state.user){return`<section class="section"><div class="container"><div class="section-title"><h2>${t('myOrdersTitle')} 📦</h2><div class="line"></div><p>${t('myOrdersDesc')}</p></div><div id="myOrdersList" style="max-width:800px;margin:0 auto"></div><div style="text-align:center;margin-top:25px"><button class="btn btn-outline" onclick="showManualTrack()"><i class="fas fa-search"></i> ${t('trackByNumber')}</button></div></div></section>`}else{return`<section class="section"><div class="container"><div class="section-title"><h2>${t('trackOrder')} 📦</h2><div class="line"></div><p>${t('enterOrderId')}</p></div><div style="background:var(--dark-light);border:1px solid var(--gray-light);padding:35px;border-radius:12px;max-width:550px;margin:0 auto;text-align:center"><form onsubmit="trackOrder(event)"><input type="text" id="trackOrderId" placeholder="${t('orderIdPlaceholder')}" required style="width:100%;padding:14px;background:var(--dark);border:2px solid var(--gray-light);border-radius:8px;color:var(--white);font-family:'Cairo';font-size:15px;margin-bottom:12px;text-align:center;letter-spacing:2px"><button type="submit" class="btn btn-block"><i class="fas fa-search"></i> ${t('track')}</button></form><div id="trackResult" style="margin-top:15px"></div></div></div></section>`}}
 
@@ -815,7 +815,7 @@ async function handleRegister(event){event.preventDefault();const formData=new F
 function handleLogout(){state.user=null;localStorage.removeItem('user');updateAuthUI();showToast('Logged out');navigate('home')}
 async function updateProfile(event){event.preventDefault();const formData=new FormData(event.target);try{const data=await apiRequest('/auth/profile',{method:'PUT',body:JSON.stringify({name:formData.get('name'),email:formData.get('email'),phone:formData.get('phone')})});state.user={...state.user,...data.user};localStorage.setItem('user',JSON.stringify(state.user));showToast('Updated')}catch(error){console.error('Error:',error)}}
 async function submitOrder(event){event.preventDefault();const formData=new FormData(event.target);const total=state.cart.reduce((s,i)=>s+i.price*i.quantity,0);const orderData={customer:{name:formData.get('name'),email:formData.get('email'),phone:formData.get('phone'),city:'-',district:'-',address:'',notes:formData.get('notes')},items:state.cart.map(item=>({productId:item._id,name:item.name,image:item.images[0],quantity:item.quantity,price:item.price})),subtotal:total,shipping:0,discount:0,couponCode:null,total:total,paymentMethod:'cod'};try{const result=await apiRequest('/orders',{method:'POST',body:JSON.stringify(orderData)});state.cart=[];saveCart();updateCartUI();showOrderSuccessModal(result.order)}catch(error){console.error('Error:',error)}}
-function showOrderSuccessModal(order){const modal=document.getElementById('modal');const modalContent=document.getElementById('modalContent');const orderId=order?.orderId||'';modalContent.innerHTML=`<div style="text-align:center;padding:30px 20px"><div style="width:90px;height:90px;background:var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 20px"><i class="fas fa-check" style="font-size:45px;color:var(--white)"></i></div><h2 style="font-family:'Tajawal';margin-bottom:12px;color:var(--gold)">${t('orderSuccess')}</h2><p style="color:var(--gray);margin-bottom:15px;font-size:15px">${t('orderReceived')}</p><div style="background:var(--dark);border:1px solid var(--gold);border-radius:8px;padding:12px;margin-bottom:15px"><p style="color:var(--gray);font-size:13px;margin-bottom:5px">${t('orderNumber')}</p><p style="color:var(--gold);font-size:20px;font-weight:900;font-family:monospace;margin:0">${orderId}</p></div><p style="color:var(--white);font-size:15px;font-weight:600;margin-bottom:20px">${t('waitSupport')}</p><p style="color:var(--gray);font-size:13px;margin-bottom:20px">${t('contactWithin24')}</p><div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><a href="https://wa.me/${PHONE}?text=${encodeURIComponent('Hello STORIQ 👋\n\nOrder: '+orderId)}" target="_blank" class="btn" style="background:#25d366"><i class="fab fa-whatsapp"></i> ${t('contactWhatsApp')}</a><button class="btn btn-outline" onclick="closeModal();navigate('home')">${t('backHome')}</button></div></div>`;modal.classList.add('active')}
+function showOrderSuccessModal(order){const modal=document.getElementById('modal');const modalContent=document.getElementById('modalContent');const orderId=order?.orderId||'';modalContent.innerHTML=`<div style="text-align:center;padding:30px 20px"><div style="width:90px;height:90px;background:var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 20px"><i class="fas fa-check" style="font-size:45px;color:var(--white)"></i></div><h2 style="font-family:'Tajawal';margin-bottom:12px;color:var(--gold)">${t('orderSuccess')}</h2><p style="color:var(--gray);margin-bottom:15px;font-size:15px">${t('orderReceived')}</p><div style="background:var(--dark);border:1px solid var(--gold);border-radius:8px;padding:12px;margin-bottom:15px"><p style="color:var(--gray);font-size:13px;margin-bottom:5px">${t('orderNumber')}</p><p style="color:var(--gold);font-size:20px;font-weight:900;font-family:monospace;margin:0">${orderId}</p></div><p style="color:var(--white);font-size:15px;font-weight:600;margin-bottom:20px">${t('waitSupport')}</p><p style="color:var(--gray);font-size:13px;margin-bottom:20px">${t('contactWithin24')}</p><div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><a href="https://wa.me/${PHONE}?text=${encodeURIComponent('Hello Qorix 👋\n\nOrder: '+orderId)}" target="_blank" class="btn" style="background:#25d366"><i class="fab fa-whatsapp"></i> ${t('contactWhatsApp')}</a><button class="btn btn-outline" onclick="closeModal();navigate('home')">${t('backHome')}</button></div></div>`;modal.classList.add('active')}
 function closeModal(){document.getElementById('modal').classList.remove('active')}
 function viewOrderDetails(orderId){navigate('order-status',orderId)}
 async function submitContact(event){event.preventDefault();const formData=new FormData(event.target);try{await apiRequest('/contact/message',{method:'POST',body:JSON.stringify({name:formData.get('name'),email:formData.get('email'),subject:formData.get('subject'),message:formData.get('message')})});showToast(t('sentSuccess'));event.target.reset()}catch(error){showToast(t('sentError'),'error')}}
