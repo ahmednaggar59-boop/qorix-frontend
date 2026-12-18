@@ -1,3 +1,1 @@
-/api/* https://velora-backend-gz1i.onrender.com/api/:splat 200
-/uploads/* https://velora-backend-gz1i.onrender.com/uploads/:splat 200
-/* /index.html 200
+/*    /index.html   200
