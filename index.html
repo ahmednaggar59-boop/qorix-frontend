@@ -3,743 +3,251 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Qorix | متجر حسابات الألعاب الأول</title>
-<link rel="icon" type="image/png" href="https://i.postimg.cc/6385jq9S/Whats-App-Image-2026-12-17-at-7-03-18-PM.jpg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
+<title>Qorix | لوحة التحكم المتكاملة</title>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Tajawal:wght@400;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <style>
-:root{--gold:#c9a961;--gold-dark:#a8873f;--gold-light:#e8d5a3;--dark:#0a0a0a;--dark-light:#1a1a1a;--card:#141414;--card-hover:#1f1f1f;--white:#fff;--gray:#888;--gray-light:#2a2a2a;--success:#10b981;--error:#ef4444;--warning:#f59e0b;--shadow:0 2px 20px rgba(201,169,97,.15);--shadow-lg:0 10px 40px rgba(201,169,97,.25);--transition:all .3s ease}
+:root{--gold:#c9a961;--gold-dark:#a8873f;--gold-light:#e8d5a3;--dark:#0a0a0a;--dark-light:#1a1a1a;--card:#141414;--card-hover:#1f1f1f;--white:#fff;--gray:#888;--gray-light:#2a2a2a;--success:#10b981;--error:#ef4444;--warning:#f59e0b;--info:#3b82f6;--shadow:0 4px 30px rgba(201,169,97,.15);--shadow-lg:0 10px 40px rgba(201,169,97,.25);--transition:all .3s ease}
 *{margin:0;padding:0;box-sizing:border-box}
-html,body{overflow-x:hidden;width:100%}
 body{font-family:'Cairo',sans-serif;background:var(--dark);color:var(--white);line-height:1.7;min-height:100vh}
-.container{max-width:1400px;margin:0 auto;padding:0 20px}
-img{max-width:100%;height:auto;display:block}
 a{text-decoration:none;color:inherit}
-.header-top{background:linear-gradient(90deg,var(--gold-dark),var(--gold));color:var(--dark);text-align:center;padding:10px;font-size:13px;font-weight:700}
-.header-main{background:var(--dark-light);border-bottom:1px solid var(--gold);padding:15px 20px;position:sticky;top:0;z-index:100}
-.header-inner{display:flex;justify-content:space-between;align-items:center;max-width:1400px;margin:0 auto}
-.logo{font-family:'Tajawal',sans-serif;font-size:26px;font-weight:900;color:var(--gold);cursor:pointer;letter-spacing:2px;display:flex;align-items:center;gap:10px}
-.logo img{width:45px;height:45px;border-radius:8px;object-fit:cover;box-shadow:0 0 15px rgba(201,169,97,.5)}
-.logo span{color:var(--gold-light)}
-.logo-sub{font-size:11px;color:var(--gray);font-weight:400;display:block;margin-top:-3px}
-.nav{display:flex;gap:22px;align-items:center}
-.nav a{color:var(--white);font-weight:500;cursor:pointer;transition:var(--transition);font-size:14px;position:relative}
-.nav a:hover{color:var(--gold)}
-.nav a::after{content:'';position:absolute;bottom:-5px;right:0;width:0;height:2px;background:var(--gold);transition:var(--transition)}
-.nav a:hover::after{width:100%}
-.header-icons{display:flex;gap:10px;align-items:center}
-.icon-btn{background:transparent;border:none;color:var(--white);font-size:18px;cursor:pointer;padding:8px;min-width:40px;min-height:40px;display:flex;align-items:center;justify-content:center;border-radius:50%;transition:var(--transition);position:relative}
-.icon-btn:hover{background:rgba(201,169,97,.1);color:var(--gold)}
-.cart-badge{position:absolute;top:0;right:0;background:var(--gold);color:var(--dark);font-size:10px;width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700}
-.lang-btn{background:var(--gold);color:var(--dark);border:none;padding:6px 12px;border-radius:6px;font-size:12px;font-weight:700;cursor:pointer;font-family:'Cairo'}
-.lang-btn:hover{background:var(--gold-light)}
-.hamburger{display:none;background:none;border:none;font-size:22px;cursor:pointer;color:var(--white);padding:8px;min-width:42px;min-height:42px;align-items:center;justify-content:center}
-.mobile-nav{display:none;position:fixed;top:0;right:-100%;width:280px;height:100vh;background:var(--dark-light);border-left:1px solid var(--gold);z-index:1001;padding:80px 30px 30px;transition:var(--transition);flex-direction:column;gap:20px}
-.mobile-nav.active{right:0;display:flex}
-.mobile-nav a{display:block;color:var(--white);font-size:17px;font-weight:500;padding:12px 0;border-bottom:1px solid var(--gray-light);cursor:pointer}
-.mobile-nav a:hover{color:var(--gold)}
-.mobile-nav-close{position:absolute;top:20px;left:20px;background:none;border:none;font-size:22px;cursor:pointer;color:var(--white)}
-.overlay{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.5);z-index:1000}
-.overlay.active{display:block}
-.hero{position:relative;height:600px;overflow:hidden;background:var(--dark)}
-.hero-bg{position:absolute;top:0;left:0;right:0;bottom:0;background:url('https://images.unsplash.com/photo-1542751371-adc38448a05e?w=1600') center/cover;opacity:.4}
-.hero-overlay{position:absolute;top:0;left:0;right:0;bottom:0;background:linear-gradient(90deg,rgba(10,10,10,.95) 0%,rgba(10,10,10,.8) 50%,rgba(10,10,10,.6) 100%)}
-.hero-content{position:relative;z-index:1;max-width:1400px;margin:0 auto;padding:0 20px;height:100%;display:flex;align-items:center}
-.hero-text{max-width:550px}
-.hero-text .subtitle{color:var(--gold);font-size:14px;font-weight:700;letter-spacing:3px;margin-bottom:10px;text-transform:uppercase}
-.hero-text h1{font-family:'Tajawal',sans-serif;font-size:48px;font-weight:900;margin-bottom:15px;line-height:1.2;color:var(--white)}
-.hero-text h1 span{color:var(--gold)}
-.hero-text p{font-size:17px;margin-bottom:25px;color:var(--gray);line-height:1.8}
-.btn{display:inline-block;padding:14px 32px;background:var(--gold);color:var(--white);text-decoration:none;border:none;border-radius:6px;font-size:14px;font-weight:700;cursor:pointer;transition:var(--transition);font-family:'Cairo',sans-serif;min-height:44px}
-.btn:hover{background:var(--gold-dark);transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+button{font-family:'Cairo',sans-serif}
+.btn{display:inline-block;padding:10px 20px;background:linear-gradient(135deg,var(--gold),var(--gold-dark));color:var(--white);border:none;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;transition:var(--transition);min-height:40px}
+.btn:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
 .btn-outline{background:transparent;border:2px solid var(--gold);color:var(--gold)}
-.btn-outline:hover{background:var(--gold);color:var(--white)}
-.btn-lg{padding:16px 40px;font-size:15px}
-.btn-block{width:100%}
-.features-bar{background:var(--dark-light);border-bottom:1px solid var(--gold);padding:25px 0}
-.features-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;max-width:1400px;margin:0 auto;padding:0 20px}
-.feature-item{display:flex;align-items:center;gap:12px;justify-content:center}
-.feature-item i{font-size:24px;color:var(--gold)}
-.feature-item div{display:flex;flex-direction:column}
-.feature-item span{font-size:13px;color:var(--white);font-weight:600}
-.feature-item small{font-size:11px;color:var(--gray)}
-.section{padding:70px 0}
-.section-title{text-align:center;margin-bottom:40px}
-.section-title h2{font-family:'Tajawal',sans-serif;font-size:34px;font-weight:900;margin-bottom:10px;color:var(--white)}
-.section-title h2 span{color:var(--gold)}
-.section-title p{color:var(--gray);font-size:15px}
-.section-title .line{width:50px;height:3px;background:var(--gold);margin:12px auto}
-.categories-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:25px;max-width:1400px;margin:0 auto;padding:0 20px}
-.category-card{position:relative;height:320px;border-radius:12px;overflow:hidden;cursor:pointer;transition:var(--transition)}
-.category-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg)}
-.category-card img{width:100%;height:100%;object-fit:cover;transition:var(--transition)}
-.category-card:hover img{transform:scale(1.05)}
-.category-overlay{position:absolute;top:0;left:0;right:0;bottom:0;background:linear-gradient(180deg,transparent 0%,rgba(0,0,0,.7) 100%);display:flex;flex-direction:column;justify-content:flex-end;padding:30px}
-.category-card h3{font-family:'Tajawal',sans-serif;font-size:26px;font-weight:900;color:var(--white);margin-bottom:8px}
-.category-card p{color:rgba(255,255,255,.8);font-size:13px;margin-bottom:15px}
-.category-btn{display:inline-block;padding:8px 20px;background:var(--gold);color:var(--white);border-radius:6px;font-size:13px;font-weight:700;transition:var(--transition);width:fit-content}
-.category-btn:hover{background:var(--gold-dark)}
-.products-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:25px}
-.product-card{background:var(--dark-light);border:1px solid var(--gray-light);border-radius:10px;overflow:hidden;transition:var(--transition);position:relative}
-.product-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg);border-color:var(--gold)}
-.product-image{position:relative;height:240px;overflow:hidden;cursor:pointer;background:#f5f5f5}
-.product-image img{width:100%;height:100%;object-fit:cover;transition:var(--transition)}
-.product-card:hover .product-image img{transform:scale(1.05)}
-.product-badge{position:absolute;top:12px;right:12px;background:var(--gold);color:var(--white);padding:5px 12px;border-radius:15px;font-size:11px;font-weight:700}
-.product-badge.sale{background:var(--error);color:var(--white)}
-.product-badge.new{background:var(--success);color:var(--white)}
-.product-badge.best{background:var(--gold);color:var(--white)}
-.product-info{padding:18px}
-.product-info h3{font-size:15px;margin-bottom:8px;cursor:pointer;color:var(--white);font-weight:700;line-height:1.4}
-.product-info h3:hover{color:var(--gold)}
-.product-rating{color:var(--gold);font-size:12px;margin-bottom:8px}
-.product-price{display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
-.price-current{font-size:20px;font-weight:900;color:var(--gold)}
-.price-old{font-size:13px;color:var(--gray);text-decoration:line-through}
-.discount-tag{background:var(--error);color:var(--white);padding:3px 8px;border-radius:10px;font-size:10px;font-weight:700}
-.features-list{list-style:none;padding:0;margin:10px 0}
-.features-list li{padding:4px 0;color:var(--gray);font-size:12px;display:flex;align-items:center;gap:6px}
-.features-list li::before{content:'✓';color:var(--gold);font-weight:700}
-.add-to-cart-btn{width:100%;padding:11px;background:var(--gold);color:var(--dark);border:none;border-radius:6px;cursor:pointer;font-weight:700;transition:var(--transition);font-family:'Cairo',sans-serif;min-height:40px;font-size:13px}
-.add-to-cart-btn:hover{background:var(--gold-light);color:var(--dark)}
-.cart-sidebar{position:fixed;top:0;left:-450px;width:450px;max-width:100%;height:100vh;background:var(--dark-light);border-right:1px solid var(--gold);z-index:1000;transition:var(--transition);display:flex;flex-direction:column}
-.cart-sidebar.active{left:0}
-.cart-header{padding:20px;border-bottom:1px solid var(--gray-light);display:flex;justify-content:space-between;align-items:center}
-.cart-header h2{font-family:'Tajawal',sans-serif;color:var(--gold)}
-.close-btn{background:none;border:none;font-size:22px;cursor:pointer;color:var(--white);min-width:40px;min-height:40px;display:flex;align-items:center;justify-content:center}
-.cart-items{flex:1;overflow-y:auto;padding:20px}
-.cart-item{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--gray-light)}
-.cart-item img{width:70px;height:70px;object-fit:cover;border-radius:8px;flex-shrink:0}
-.cart-item-info{flex:1;min-width:0}
-.cart-item-info h4{font-size:13px;margin-bottom:5px;color:var(--white);word-break:break-word}
-.cart-item-info .price{color:var(--gold);font-weight:700}
-.qty-controls{display:flex;align-items:center;gap:8px;margin-top:6px}
-.qty-btn{width:28px;height:28px;border:1px solid var(--gray-light);background:var(--card);color:var(--white);cursor:pointer;border-radius:5px;min-width:28px;min-height:28px;display:flex;align-items:center;justify-content:center;font-size:14px}
-.remove-btn{background:none;border:none;color:var(--error);cursor:pointer;font-size:13px}
-.cart-footer{padding:20px;border-top:1px solid var(--gray-light)}
-.cart-total{display:flex;justify-content:space-between;margin-bottom:15px;font-size:17px;font-weight:700;color:var(--white)}
-.checkout-btn{width:100%;padding:14px;background:var(--gold);color:var(--white);border:none;border-radius:6px;font-size:15px;font-weight:700;cursor:pointer;font-family:'Cairo',sans-serif;min-height:44px}
-.modal{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.7);z-index:2000;align-items:center;justify-content:center;padding:20px}
+.btn-outline:hover{background:var(--gold);color:var(--dark)}
+.btn-sm{padding:6px 12px;font-size:12px;min-height:34px}
+.btn-danger{background:linear-gradient(135deg,#ef4444,#dc2626)}
+.btn-success{background:linear-gradient(135deg,#10b981,#059669)}
+.form-group{margin-bottom:12px}
+.form-group label{display:block;margin-bottom:5px;font-weight:500;color:var(--white);font-size:13px}
+.form-group input,.form-group select,.form-group textarea{width:100%;padding:10px;background:var(--dark);border:1px solid var(--gray-light);border-radius:6px;color:var(--white);font-family:'Cairo';font-size:13px;min-height:40px}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{outline:none;border-color:var(--gold)}
+.form-group textarea{resize:vertical;min-height:80px}
+
+/* Login */
+.login-wrap{display:flex;align-items:center;justify-content:center;min-height:100vh;padding:20px}
+.login-box{background:var(--card);border:1px solid var(--gold);padding:35px;border-radius:12px;box-shadow:var(--shadow-lg);max-width:400px;width:100%}
+.login-logo{text-align:center;margin-bottom:25px}
+.login-logo h1{font-family:'Tajawal',sans-serif;font-size:36px;font-weight:900;color:var(--gold);letter-spacing:2px}
+.login-logo p{color:var(--gray);font-size:13px}
+
+/* Dashboard */
+.dash-wrap{display:none;min-height:100vh}
+.dash-wrap.active{display:flex}
+.sidebar{width:240px;background:var(--dark-light);border-left:1px solid var(--gold);padding:20px 0;position:fixed;top:0;right:0;height:100vh;overflow-y:auto;z-index:50}
+.sidebar-logo{padding:0 20px 20px;border-bottom:1px solid var(--gray-light);margin-bottom:15px}
+.sidebar-logo h2{font-family:'Tajawal',sans-serif;font-size:24px;font-weight:900;color:var(--gold);letter-spacing:2px}
+.sidebar-logo p{color:var(--gray);font-size:11px}
+.sidebar-nav{list-style:none}
+.sidebar-nav li{padding:11px 20px;cursor:pointer;transition:var(--transition);border-right:3px solid transparent;display:flex;align-items:center;gap:10px;font-weight:500;font-size:14px;color:var(--gray)}
+.sidebar-nav li:hover{background:var(--card);color:var(--gold)}
+.sidebar-nav li.active{background:var(--card);color:var(--gold);border-right-color:var(--gold)}
+.sidebar-nav li i{width:18px;text-align:center}
+.main-content{flex:1;margin-right:240px;padding:25px;min-height:100vh}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px;flex-wrap:wrap;gap:12px}
+.topbar h2{font-family:'Tajawal',sans-serif;font-size:24px;font-weight:900;color:var(--white)}
+.topbar-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.user-chip{background:var(--card);border:1px solid var(--gold);padding:6px 14px;border-radius:20px;font-size:12px;display:flex;align-items:center;gap:8px}
+.mobile-toggle{display:none;background:var(--card);border:1px solid var(--gold);color:var(--white);padding:8px 12px;border-radius:6px;cursor:pointer;font-size:16px}
+
+/* Stats */
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:15px;margin-bottom:25px}
+.stat-card{background:var(--card);border:1px solid var(--gray-light);border-radius:12px;padding:20px;transition:var(--transition);position:relative;overflow:hidden}
+.stat-card:hover{transform:translateY(-3px);border-color:var(--gold);box-shadow:var(--shadow)}
+.stat-icon{width:45px;height:45px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:12px}
+.stat-icon.gold{background:rgba(201,169,97,.2);color:var(--gold)}
+.stat-icon.green{background:rgba(16,185,129,.2);color:var(--success)}
+.stat-icon.blue{background:rgba(59,130,246,.2);color:var(--info)}
+.stat-icon.orange{background:rgba(245,158,11,.2);color:var(--warning)}
+.stat-value{font-size:28px;font-weight:900;margin-bottom:3px;color:var(--white)}
+.stat-label{color:var(--gray);font-size:13px}
+
+/* Panel */
+.panel{background:var(--card);border:1px solid var(--gray-light);border-radius:12px;padding:20px;margin-bottom:20px}
+.panel-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px;flex-wrap:wrap;gap:10px}
+.panel-header h3{font-size:18px;font-weight:700;color:var(--white)}
+.filter-row{display:flex;gap:8px;flex-wrap:wrap}
+.filter-row select,.filter-row input{padding:8px 12px;background:var(--dark);border:1px solid var(--gray-light);border-radius:6px;color:var(--white);font-family:'Cairo';font-size:13px}
+
+/* Table */
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th{background:var(--dark);color:var(--gold);padding:12px;text-align:right;font-size:13px;font-weight:700;border-bottom:2px solid var(--gold)}
+td{padding:12px;border-bottom:1px solid var(--gray-light);font-size:13px;color:var(--white)}
+tr:hover td{background:rgba(201,169,97,.05)}
+table img{width:45px;height:45px;object-fit:cover;border-radius:6px}
+.status-badge{padding:4px 10px;border-radius:15px;font-size:11px;font-weight:700;display:inline-block}
+.status-pending{background:rgba(245,158,11,.2);color:var(--warning)}
+.status-processing{background:rgba(59,130,246,.2);color:var(--info)}
+.status-shipped{background:rgba(168,85,247,.2);color:#a855f7}
+.status-delivered{background:rgba(16,185,129,.2);color:var(--success)}
+.status-cancelled{background:rgba(239,68,68,.2);color:var(--error)}
+.order-id{color:var(--gold);font-weight:700;font-family:monospace}
+
+/* Modal */
+.modal{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.8);z-index:2000;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(5px)}
 .modal.active{display:flex}
-.modal-content{background:var(--dark-light);border:2px solid var(--gold);border-radius:12px;padding:30px;max-width:500px;width:100%;max-height:90vh;overflow-y:auto}
-.toast-container{position:fixed;top:20px;right:20px;z-index:3000}
-.toast{background:var(--dark-light);border:1px solid var(--gold);color:var(--white);padding:12px 18px;border-radius:8px;margin-bottom:8px;display:flex;align-items:center;gap:10px;box-shadow:var(--shadow-lg);animation:slideIn .3s ease;font-size:14px}
+.modal-content{background:var(--card);border:1px solid var(--gold);border-radius:12px;padding:25px;max-width:550px;width:100%;max-height:90vh;overflow-y:auto}
+.modal-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}
+.modal-header h2{font-family:'Tajawal',sans-serif;color:var(--gold)}
+.close-btn{background:none;border:none;font-size:22px;cursor:pointer;color:var(--white)}
+.detail-row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--gray-light);flex-wrap:wrap;gap:8px}
+.detail-row:last-child{border-bottom:none}
+.detail-label{color:var(--gray);font-size:13px}
+.detail-value{font-weight:700;color:var(--white)}
+
+/* Toast */
+.toast-container{position:fixed;top:15px;left:15px;z-index:3000}
+.toast{background:var(--card);border:1px solid var(--gold);color:var(--white);padding:12px 18px;border-radius:8px;margin-bottom:8px;display:flex;align-items:center;gap:8px;box-shadow:var(--shadow-lg);animation:slideIn .3s ease;font-size:13px}
 .toast.success{border-color:var(--success)}
 .toast.error{border-color:var(--error)}
-@keyframes slideIn{from{transform:translateX(100%);opacity:0}to{transform:translateX(0);opacity:1}}
-.loader{position:fixed;top:0;left:0;right:0;bottom:0;background:var(--dark);display:flex;align-items:center;justify-content:center;z-index:9999;transition:opacity .5s}
-.loader.hidden{opacity:0;pointer-events:none}
-.loader-logo{font-family:'Tajawal',sans-serif;font-size:48px;font-weight:900;color:var(--gold);letter-spacing:3px}
-.whatsapp-float{position:fixed;bottom:25px;left:25px;width:55px;height:55px;background:#25d366;color:var(--white);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;text-decoration:none;box-shadow:var(--shadow-lg);z-index:100;transition:var(--transition)}
-.whatsapp-float:hover{transform:scale(1.1)}
-.footer{background:var(--dark-light);border-top:1px solid var(--gold);padding:50px 0 20px;margin-top:60px}
-.footer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:30px;margin-bottom:30px}
-.footer h3{font-family:'Tajawal',sans-serif;margin-bottom:15px;color:var(--gold);font-size:18px}
-.footer p{color:var(--gray);margin-bottom:8px;font-size:14px}
-.footer a{color:var(--gray);text-decoration:none;display:block;margin-bottom:8px;cursor:pointer;transition:var(--transition);font-size:14px}
-.footer a:hover{color:var(--gold)}
-.footer-bottom{text-align:center;padding-top:20px;border-top:1px solid var(--gray-light);color:var(--gray);font-size:13px}
-.product-detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px}
-.cart-checkout-grid{display:grid;grid-template-columns:2fr 1fr;gap:25px}
-.breadcrumb{display:flex;align-items:center;gap:8px;margin-bottom:20px;color:var(--gray);font-size:13px;flex-wrap:wrap}
-.breadcrumb a{color:var(--gold);cursor:pointer}
-.breadcrumb a:hover{text-decoration:underline}
-.form-group{margin-bottom:12px}
-.form-group label{display:block;margin-bottom:5px;font-weight:500;color:var(--white)}
-.form-group input,.form-group textarea,.form-group select{width:100%;padding:12px;background:var(--dark);border:1px solid var(--gray-light);border-radius:6px;color:var(--white);font-family:'Cairo';font-size:14px;min-height:42px}
-.form-group input:focus,.form-group textarea:focus,.form-group select:focus{outline:none;border-color:var(--gold)}
-.info-card{background:var(--dark-light);border:1px solid var(--gray-light);border-radius:12px;padding:25px;margin-bottom:20px}
-.info-card h3{color:var(--gold);margin-bottom:15px;font-size:20px}
-.info-card p{color:var(--gray);line-height:1.8;margin-bottom:10px}
-.info-card ul{list-style:none;padding:0}
-.info-card ul li{padding:8px 0;color:var(--gray);border-bottom:1px solid var(--gray-light);display:flex;align-items:flex-start;gap:10px}
-.info-card ul li::before{content:'✓';color:var(--gold);font-weight:700;flex-shrink:0}
-.info-card ul li:last-child{border-bottom:none}
-.settings-card{background:var(--dark-light);border:1px solid var(--gray-light);border-radius:12px;padding:25px;margin-bottom:20px}
-.settings-card h3{color:var(--gold);margin-bottom:15px;display:flex;align-items:center;gap:10px}
-.settings-option{display:flex;justify-content:space-between;align-items:center;padding:15px;background:var(--dark);border-radius:8px;margin-bottom:10px;flex-wrap:wrap;gap:10px}
-.settings-option label{color:var(--white);font-weight:500}
-.settings-option select,.settings-option button{padding:8px 15px;background:var(--gold);color:var(--dark);border:none;border-radius:6px;font-family:'Cairo';font-weight:700;cursor:pointer}
-.sell-form-card{background:var(--dark-light);border:2px solid var(--gold);border-radius:12px;padding:30px;margin-bottom:20px}
-.sell-form-card h3{color:var(--gold);margin-bottom:20px;font-size:22px}
-.sell-benefits{background:var(--dark-light);border:1px solid var(--gray-light);border-radius:12px;padding:25px}
-.sell-benefits h3{color:var(--gold);margin-bottom:15px}
-.sell-benefits ul{list-style:none;padding:0}
-.sell-benefits li{padding:10px 0;color:var(--gray);display:flex;align-items:center;gap:10px}
-.sell-benefits li i{color:var(--gold)}
-.faq-item{background:var(--dark-light);border:1px solid var(--gray-light);border-radius:10px;margin-bottom:12px;overflow:hidden}
-.faq-question{padding:18px 20px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-weight:700;color:var(--white);transition:var(--transition)}
-.faq-question:hover{background:var(--card-hover);color:var(--gold)}
-.faq-question i{transition:var(--transition);color:var(--gold)}
-.faq-question.active i{transform:rotate(180deg)}
-.faq-answer{max-height:0;overflow:hidden;transition:max-height .3s ease;padding:0 20px}
-.faq-answer.active{max-height:500px;padding:0 20px 18px}
-.faq-answer p{color:var(--gray);line-height:1.8;font-size:14px}
-@media(max-width:768px){.hamburger{display:flex}.nav{display:none}.header-top{font-size:11px;padding:8px 10px}.logo{font-size:20px}.logo img{width:35px;height:35px}.header-inner{padding:10px 15px}.hero{height:400px}.hero-text h1{font-size:30px}.hero-text p{font-size:14px}.features-grid{grid-template-columns:repeat(2,1fr);gap:15px}.categories-grid{grid-template-columns:1fr;gap:15px}.category-card{height:220px}.products-grid{grid-template-columns:repeat(2,1fr);gap:15px}.cart-sidebar{width:100%;left:-100%}.footer-grid{grid-template-columns:1fr;gap:25px}.whatsapp-float{width:48px;height:48px;font-size:22px;bottom:20px;left:20px}.loader-logo{font-size:36px}.product-detail-grid,.cart-checkout-grid{grid-template-columns:1fr!important;gap:20px!important}.section{padding:50px 0}.section-title h2{font-size:26px}}
-@media(max-width:480px){.hero-text h1{font-size:24px}.hero-text p{font-size:13px}.btn{padding:12px 24px;font-size:13px}.products-grid{grid-template-columns:1fr}.product-image{height:200px}.price-current{font-size:18px}}
+@keyframes slideIn{from{transform:translateX(-100%);opacity:0}to{transform:translateX(0);opacity:1}}
+
+@media(max-width:992px){.sidebar{right:-240px;transition:var(--transition)}.sidebar.active{right:0}.main-content{margin-right:0}.mobile-toggle{display:block}}
+@media(max-width:600px){.stats-grid{grid-template-columns:1fr 1fr}.stat-value{font-size:22px}.main-content{padding:15px}}
 </style>
 </head>
 <body>
-<div class="loader" id="loader"><div class="loader-logo">QORIX</div></div>
 
-<div class="header-top" id="headerTop">🎮 خصم 25% على جميع الحسابات بكود GAME25 • تسليم فوري خلال دقائق</div>
-
-<header class="header-main">
-  <div class="header-inner">
-    <button class="hamburger" onclick="toggleMobileNav()"><i class="fas fa-bars"></i></button>
-    <div class="logo" onclick="navigate('home')">
-      <img src="https://i.postimg.cc/6385jq9S/Whats-App-Image-2026-12-17-at-7-03-18-PM.jpg" alt="Qorix">
-      <div>Qor<span>ix</span><span class="logo-sub" data-i18n="logoSub">متجر حسابات الألعاب</span></div>
-    </div>
-    <nav class="nav" id="mainNav"></nav>
-    <div class="header-icons">
-      <button class="lang-btn" onclick="toggleLanguage()" id="langBtn">EN</button>
-      <button class="icon-btn" onclick="navigate('shop')"><i class="fas fa-search"></i></button>
-      <button class="icon-btn" onclick="goToUserArea()" id="userBtn"><i class="far fa-user"></i></button>
-      <button class="icon-btn" onclick="toggleCart()"><i class="fas fa-shopping-bag"></i><span class="cart-badge" id="cartBadge">0</span></button>
-    </div>
+<div class="login-wrap" id="loginWrap">
+  <div class="login-box">
+    <div class="login-logo"><h1>QORIX</h1><p>لوحة التحكم الإدارية 🔐</p></div>
+    <form onsubmit="handleLogin(event)">
+      <div class="form-group"><label>البريد الإلكتروني</label><input type="email" id="loginEmail" required value="admin@qorix.com"></div>
+      <div class="form-group"><label>كلمة المرور</label><input type="password" id="loginPass" required value="qorixAdmin2026!"></div>
+      <button type="submit" class="btn" style="width:100%"><i class="fas fa-sign-in-alt"></i> دخول</button>
+    </form>
   </div>
-</header>
+</div>
 
-<div class="overlay" id="overlay" onclick="toggleMobileNav()"></div>
-<nav class="mobile-nav" id="mobileNav">
-  <button class="mobile-nav-close" onclick="toggleMobileNav()">✕</button>
-  <a onclick="navigate('home');toggleMobileNav()" data-i18n="navHome">🏠 الرئيسية</a>
-  <a onclick="navigate('shop');toggleMobileNav()" data-i18n="navShop">🎮 جميع الحسابات</a>
-  <a onclick="filterByCategory('free-fire');toggleMobileNav()">🔥 فري فاير</a>
-  <a onclick="filterByCategory('pubg');toggleMobileNav()">🎯 ببجي</a>
-  <a onclick="filterByCategory('roblox');toggleMobileNav()">🟥 روبلوكس</a>
-  <a onclick="navigate('sell');toggleMobileNav()" data-i18n="navSell">💰 بيع حسابك</a>
-  <a onclick="navigate('about');toggleMobileNav()" data-i18n="navAbout">ℹ️ من نحن</a>
-  <a onclick="navigate('faq');toggleMobileNav()" data-i18n="navFaq">❓ أسئلة شائعة</a>
-  <a onclick="navigate('contact');toggleMobileNav()" data-i18n="navContact">📞 تواصل معنا</a>
-  <a onclick="navigate('settings');toggleMobileNav()" data-i18n="navSettings">⚙️ الإعدادات</a>
-  <a onclick="goToUserArea();toggleMobileNav()" data-i18n="navAccount">👤 حسابي</a>
-</nav>
-
-<div id="app"></div>
-
-<div class="cart-sidebar" id="cartSidebar">
-  <div class="cart-header"><h2 data-i18n="cartTitle">سلة الطلبات</h2><button class="close-btn" onclick="toggleCart()">✕</button></div>
-  <div class="cart-items" id="cartItems"></div>
-  <div class="cart-footer">
-    <div class="cart-total"><span data-i18n="total">الإجمالي:</span><span id="cartTotal">$0</span></div>
-    <button class="checkout-btn" onclick="navigate('checkout')" data-i18n="checkout">إتمام الطلب</button>
-  </div>
+<div class="dash-wrap" id="dashWrap">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo"><h2>QORIX</h2><p>Admin Panel</p></div>
+    <ul class="sidebar-nav">
+      <li class="active" onclick="switchTab('dashboard',this)"><i class="fas fa-chart-line"></i> نظرة عامة</li>
+      <li onclick="switchTab('orders',this)"><i class="fas fa-box"></i> الطلبات</li>
+      <li onclick="switchTab('products',this)"><i class="fas fa-gamepad"></i> الحسابات</li>
+      <li onclick="switchTab('categories',this)"><i class="fas fa-tags"></i> التصنيفات</li>
+      <li onclick="switchTab('users',this)"><i class="fas fa-users"></i> العملاء</li>
+      <li onclick="switchTab('coupons',this)"><i class="fas fa-ticket-alt"></i> كوبونات</li>
+      <li onclick="switchTab('messages',this)"><i class="fas fa-envelope"></i> الرسائل</li>
+      <li onclick="switchTab('newsletter',this)"><i class="fas fa-newspaper"></i> النشرة</li>
+      <li onclick="switchTab('settings',this)"><i class="fas fa-cog"></i> الإعدادات</li>
+      <li onclick="adminLogout()" style="margin-top:10px;border-top:1px solid var(--gray-light);padding-top:15px"><i class="fas fa-sign-out-alt"></i> خروج</li>
+    </ul>
+  </aside>
+  <main class="main-content">
+    <div class="topbar">
+      <div style="display:flex;align-items:center;gap:12px">
+        <button class="mobile-toggle" onclick="document.getElementById('sidebar').classList.toggle('active')"><i class="fas fa-bars"></i></button>
+        <h2 id="pageTitle">نظرة عامة</h2>
+      </div>
+      <div class="topbar-actions">
+        <div class="user-chip"><i class="fas fa-user-shield" style="color:var(--gold)"></i><span id="adminName">Admin</span></div>
+        <a href="index.html" class="btn btn-sm btn-outline"><i class="fas fa-external-link-alt"></i> المتجر</a>
+      </div>
+    </div>
+    <div id="tabContent"></div>
+  </main>
 </div>
 
 <div class="modal" id="modal"><div class="modal-content" id="modalContent"></div></div>
 <div class="toast-container" id="toastContainer"></div>
 
-<a href="https://wa.me/962797140742" target="_blank" class="whatsapp-float"><i class="fab fa-whatsapp"></i></a>
-
-<footer class="footer">
-  <div class="container">
-    <div class="footer-grid">
-      <div>
-        <h3>Qorix</h3>
-        <p data-i18n="footerDesc">متجر حسابات الألعاب الأول في المنطقة</p>
-        <p data-i18n="footerTrust">حسابات موثوقة بأسعار منافسة</p>
-      </div>
-      <div>
-        <h3 data-i18n="footerLinks">روابط سريعة</h3>
-        <a onclick="navigate('home')" data-i18n="navHome">الرئيسية</a>
-        <a onclick="navigate('shop')" data-i18n="navShop">جميع الحسابات</a>
-        <a onclick="navigate('sell')" data-i18n="navSell">بيع حسابك</a>
-        <a onclick="navigate('about')" data-i18n="navAbout">من نحن</a>
-        <a onclick="navigate('faq')" data-i18n="navFaq">أسئلة شائعة</a>
-        <a onclick="navigate('privacy')" data-i18n="navPrivacy">سياسة الخصوصية</a>
-        <a onclick="navigate('settings')" data-i18n="navSettings">الإعدادات</a>
-      </div>
-      <div>
-        <h3 data-i18n="footerCategories">أقسام الحسابات</h3>
-        <a onclick="filterByCategory('free-fire')">🔥 فري فاير</a>
-        <a onclick="filterByCategory('pubg')">🎯 ببجي موبايل</a>
-        <a onclick="filterByCategory('roblox')">🟥 روبلوكس</a>
-        <a onclick="filterByCategory('other-games')">🎲 حسابات أخرى</a>
-      </div>
-      <div>
-        <h3 data-i18n="navContact">تواصل معنا</h3>
-        <p>📞 <a href="tel:+962797140742" style="display:inline;color:var(--gray)">+962 797140742</a></p>
-        <p>✉️ <a href="mailto:Qorix81@gmail.com" style="display:inline;color:var(--gray)">Qorix81@gmail.com</a></p>
-        <p>📍 <span data-i18n="location">الأردن</span></p>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <p>© 2026 Qorix. <span data-i18n="rights">جميع الحقوق محفوظة.</span></p>
-    </div>
-  </div>
-</footer>
-
 <script>
-const API_URL='https://velora-backend-gz1i.onrender.com/api';
-const PHONE='962797140742';
-let state={cart:JSON.parse(localStorage.getItem('qorix_cart'))||[],user:JSON.parse(localStorage.getItem('qorix_user'))||null,products:[],categories:[],currentPage:'home',filters:{category:'',search:'',sort:''}};
+const API='https://velora-backend-gz1i.onrender.com/api';
+let token=localStorage.getItem('qorix_admin_token')||null;
+let adminUser=JSON.parse(localStorage.getItem('qorix_admin_user')||'null');
+let allOrders=[],allProducts=[],allCategories=[],allUsers=[],allCoupons=[],allMessages=[],allSubscribers=[];
 
-// ===== نظام الترجمة =====
-const translations={
-  ar:{
-    logoSub:'متجر حسابات الألعاب',
-    headerTop:'🎮 خصم 25% على جميع الحسابات بكود GAME25 • تسليم فوري خلال دقائق',
-    navHome:'🏠 الرئيسية',navShop:'🎮 جميع الحسابات',navSell:'💰 بيع حسابك',
-    navAbout:'ℹ️ من نحن',navFaq:'❓ أسئلة شائعة',navContact:'📞 تواصل معنا',
-    navSettings:'⚙️ الإعدادات',navAccount:'👤 حسابي',navPrivacy:'سياسة الخصوصية',
-    cartTitle:'سلة الطلبات',total:'الإجمالي:',checkout:'إتمام الطلب',
-    footerDesc:'متجر حسابات الألعاب الأول في المنطقة',footerTrust:'حسابات موثوقة بأسعار منافسة',
-    footerLinks:'روابط سريعة',footerCategories:'أقسام الحسابات',location:'الأردن',rights:'جميع الحقوق محفوظة.',
-    heroSubtitle:'QORIX | متجر حسابات الألعاب',
-    heroTitle1:'احصل على حسابك',heroTitle2:'المفضل',heroTitle3:'بأسعار منافسة',
-    heroDesc:'حسابات فري فاير، ببجي، روبلوكس والمزيد بأسعار منافسة وتسليم فوري وآمن 100%',
-    heroBtn:'تصفح الحسابات الآن',
-    feature1Title:'حسابات آمنة 100%',feature1Desc:'مضمونة وموثوقة',
-    feature2Title:'تسليم فوري',feature2Desc:'خلال دقائق',
-    feature3Title:'دعم فني 24/7',feature3Desc:'عبر واتساب',
-    feature4Title:'ضمان استرجاع',feature4Desc:'خلال 24 ساعة',
-    shopByCategory:'تسوق حسب الفئة',chooseGame:'اختر اللعبة اللي تحبها',
-    bestSellers:'الأكثر مبيعاً',bestSellersDesc:'الحسابات الأكثر طلباً من عملائنا',
-    allAccounts:'جميع الحسابات',allAccountsDesc:'تصفح كل الحسابات المتاحة',
-    browseAccounts:'تصفح الحسابات',backToAccounts:'العودة للحسابات',
-    addToCart:'أضف للسلة',emptyCart:'السلة فارغة',browseAndAdd:'تصفح الحسابات وأضف ما يناسبك',
-    checkoutTitle:'إتمام الطلب',yourData:'بياناتك',fullName:'الاسم الكامل *',
-    email:'البريد الإلكتروني *',phone:'رقم الهاتف / واتساب *',notes:'ملاحظات (اختياري)',
-    orderSummary:'ملخص الطلب',confirmOrder:'تأكيد الطلب',
-    login:'تسجيل الدخول',register:'حساب جديد',loginTitle:'تسجيل الدخول',
-    registerTitle:'إنشاء حساب جديد',password:'كلمة المرور',enter:'دخول',
-    createAccount:'إنشاء الحساب',contactReset:'تواصل معنا لإعادة تعيين كلمة المرور',
-    profile:'الملف الشخصي',personalInfo:'البيانات الشخصية',saveChanges:'حفظ التغييرات',
-    myOrders:'طلباتي',logout:'تسجيل الخروج',noOrders:'لا توجد طلبات',
-    contactUs:'تواصل معنا',sendMessage:'إرسال',contactMethods:'وسائل التواصل',
-    trackOrder:'تتبع طلبك',enterOrderId:'أدخل رقم الطلب لمتابعة حالته',
-    orderIdPlaceholder:'مثال: STQ-123456',track:'تتبع الطلب',
-    myOrdersTitle:'طلباتي',myOrdersDesc:'جميع طلباتك مسجلة هنا',
-    trackByNumber:'تتبع برقم الطلب',
-    aboutTitle:'من نحن',privacyTitle:'سياسة الخصوصية',faqTitle:'أسئلة شائعة',
-    faqDesc:'إجابات لأكثر الأسئلة شيوعاً',
-    settingsTitle:'الإعدادات',settingsDesc:'تخصيص تجربتك على Qorix',
-    language:'اللغة',languageDesc:'اختر لغة الموقع',arabic:'العربية',english:'English',
-    theme:'المظهر',themeDesc:'اختر مظهر الموقع',dark:'داكن',light:'فاتح',
-    notifications:'الإشعارات',notificationsDesc:'إدارة إشعارات البريد',
-    sellAccount:'بيع حسابك',sellTitle:'بيع حسابك على Qorix',
-    sellSubtitle:'حول حسابك إلى كاش بسرعة وأمان',
-    sellDesc:'عندك حساب لعبة مميز ومحتاج فلوس؟ احط حسابك على Qorix واحنا هنبيعه لك بأفضل سعر! نوفر لك منصة آمنة وموثوقة لبيع حساباتك.',
-    howItWorks:'كيف يعمل؟',
-    step1:'املأ النموذج',step1Desc:'أدخل بيانات الحساب (اللعبة، المستوى، السعر المطلوب)',
-    step2:'مراجعة الفريق',step2Desc:'فريقنا يراجع الحساب ويتأكد من جودته',
-    step3:'نشر الحساب',step3Desc:'ننشر الحساب على المتجر بأفضل صورة',
-    step4:'البيع والتسليم',step4Desc:'لما يتباع، نحولك الفلوس مباشرة',
-    sellFormTitle:'بيانات الحساب',game:'اللعبة *',accountLevel:'مستوى الحساب *',
-    accountDesc:'وصف الحساب *',requestedPrice:'السعر المطلوب ($) *',
-    yourName:'اسمك *',yourPhone:'رقم واتساب *',yourEmail:'بريدك الإلكتروني *',
-    accountImages:'صور الحساب (روابط)',submitSell:'إرسال الحساب للمراجعة',
-    sellBenefits:'لماذا تبيع على Qorix?',
-    benefit1:'وصول لآلاف المشترين',benefit2:'أمان كامل للبيانات',
-    benefit3:'دفع سريع وآمن',benefit4:'دعم فني متواصل',
-    benefit5:'عمولة منخفضة',benefit6:'تسويق احترافي للحساب',
-    sellSuccess:'تم إرسال حسابك بنجاح!',sellSuccessDesc:'سيراجعه فريقنا ويتواصل معك خلال 24 ساعة.',
-    loginRequired:'يجب تسجيل الدخول أولاً',
-    addedToCart:'تمت إضافة الحساب للسلة',removedFromCart:'تم حذف الحساب من السلة',
-    orderSuccess:'شكراً لطلبكم! 🎉',orderReceived:'تم استلام طلبكم بنجاح',
-    orderNumber:'رقم الطلب:',waitSupport:'الرجاء انتظار رد الدعم الفني',
-    contactWithin24:'سيتم التواصل معك خلال 24 ساعة عبر واتساب',
-    contactWhatsApp:'تواصل واتساب',backHome:'العودة للرئيسية',
-    search:'ابحث عن حساب...',allCategories:'كل الفئات',
-    defaultSort:'الترتيب الافتراضي',priceLow:'السعر: من الأقل للأعلى',
-    priceHigh:'السعر: من الأعلى للأقل',
-    noProducts:'لا توجد حسابات متاحة حالياً',noBestSellers:'لا توجد حسابات الأكثر مبيعاً حالياً'
-  },
-  en:{
-    logoSub:'Gaming Accounts Store',
-    headerTop:'🎮 25% OFF all accounts with code GAME25 • Instant delivery',
-    navHome:'🏠 Home',navShop:'🎮 All Accounts',navSell:'💰 Sell Account',
-    navAbout:'ℹ️ About Us',navFaq:'❓ FAQ',navContact:'📞 Contact',
-    navSettings:'⚙️ Settings',navAccount:'👤 My Account',navPrivacy:'Privacy Policy',
-    cartTitle:'Shopping Cart',total:'Total:',checkout:'Checkout',
-    footerDesc:'The #1 gaming accounts store in the region',footerTrust:'Trusted accounts at competitive prices',
-    footerLinks:'Quick Links',footerCategories:'Account Categories',location:'Jordan',rights:'All rights reserved.',
-    heroSubtitle:'QORIX | Gaming Accounts Store',
-    heroTitle1:'Get Your',heroTitle2:'Favorite',heroTitle3:'Account at Best Prices',
-    heroDesc:'Free Fire, PUBG, Roblox accounts and more at competitive prices with instant and 100% secure delivery',
-    heroBtn:'Browse Accounts Now',
-    feature1Title:'100% Safe Accounts',feature1Desc:'Guaranteed & Trusted',
-    feature2Title:'Instant Delivery',feature2Desc:'Within minutes',
-    feature3Title:'24/7 Support',feature3Desc:'Via WhatsApp',
-    feature4Title:'Refund Guarantee',feature4Desc:'Within 24 hours',
-    shopByCategory:'Shop by Category',chooseGame:'Choose your favorite game',
-    bestSellers:'Best Sellers',bestSellersDesc:'Most requested accounts from our customers',
-    allAccounts:'All Accounts',allAccountsDesc:'Browse all available accounts',
-    browseAccounts:'Browse Accounts',backToAccounts:'Back to Accounts',
-    addToCart:'Add to Cart',emptyCart:'Cart is empty',browseAndAdd:'Browse accounts and add what suits you',
-    checkoutTitle:'Checkout',yourData:'Your Information',fullName:'Full Name *',
-    email:'Email *',phone:'Phone / WhatsApp *',notes:'Notes (optional)',
-    orderSummary:'Order Summary',confirmOrder:'Confirm Order',
-    login:'Login',register:'Register',loginTitle:'Login',
-    registerTitle:'Create New Account',password:'Password',enter:'Login',
-    createAccount:'Create Account',contactReset:'Contact us to reset password',
-    profile:'Profile',personalInfo:'Personal Information',saveChanges:'Save Changes',
-    myOrders:'My Orders',logout:'Logout',noOrders:'No orders yet',
-    contactUs:'Contact Us',sendMessage:'Send',contactMethods:'Contact Methods',
-    trackOrder:'Track Order',enterOrderId:'Enter order number to track',
-    orderIdPlaceholder:'Example: STQ-123456',track:'Track Order',
-    myOrdersTitle:'My Orders',myOrdersDesc:'All your orders are here',
-    trackByNumber:'Track by Order Number',
-    aboutTitle:'About Us',privacyTitle:'Privacy Policy',faqTitle:'FAQ',
-    faqDesc:'Answers to the most common questions',
-    settingsTitle:'Settings',settingsDesc:'Customize your Qorix experience',
-    language:'Language',languageDesc:'Choose website language',arabic:'العربية',english:'English',
-    theme:'Theme',themeDesc:'Choose website appearance',dark:'Dark',light:'Light',
-    notifications:'Notifications',notificationsDesc:'Manage email notifications',
-    sellAccount:'Sell Your Account',sellTitle:'Sell Your Account on Qorix',
-    sellSubtitle:'Turn your account into cash quickly and safely',
-    sellDesc:'Have a great gaming account and need money? List it on Qorix and we\'ll sell it for you at the best price! We provide a secure and trusted platform.',
-    howItWorks:'How it works?',
-    step1:'Fill the form',step1Desc:'Enter account details (game, level, requested price)',
-    step2:'Team review',step2Desc:'Our team reviews and verifies the account',
-    step3:'Publish',step3Desc:'We publish the account on the store',
-    step4:'Sale & Delivery',step4Desc:'Once sold, we transfer the money to you',
-    sellFormTitle:'Account Details',game:'Game *',accountLevel:'Account Level *',
-    accountDesc:'Account Description *',requestedPrice:'Requested Price ($) *',
-    yourName:'Your Name *',yourPhone:'Your WhatsApp *',yourEmail:'Your Email *',
-    accountImages:'Account Images (links)',submitSell:'Submit Account for Review',
-    sellBenefits:'Why sell on Qorix?',
-    benefit1:'Reach thousands of buyers',benefit2:'Complete data security',
-    benefit3:'Fast & safe payment',benefit4:'Continuous support',
-    benefit5:'Low commission',benefit6:'Professional marketing',
-    sellSuccess:'Account submitted successfully!',sellSuccessDesc:'Our team will review and contact you within 24 hours.',
-    loginRequired:'Please login first',
-    addedToCart:'Account added to cart',removedFromCart:'Account removed from cart',
-    orderSuccess:'Thank you for your order! 🎉',orderReceived:'Order received successfully',
-    orderNumber:'Order Number:',waitSupport:'Please wait for support response',
-    contactWithin24:'We will contact you within 24 hours via WhatsApp',
-    contactWhatsApp:'Contact via WhatsApp',backHome:'Back to Home',
-    search:'Search account...',allCategories:'All Categories',
-    defaultSort:'Default Sort',priceLow:'Price: Low to High',
-    priceHigh:'Price: High to Low',
-    noProducts:'No accounts available',noBestSellers:'No best sellers yet'
-  }
-};
-
-function t(key){const lang=localStorage.getItem('lang')||'ar';return translations[lang]?.[key]||translations.ar[key]||key}
-function applyTranslations(){document.querySelectorAll('[data-i18n]').forEach(el=>{const key=el.getAttribute('data-i18n');if(translations[localStorage.getItem('lang')||'ar'][key])el.textContent=t(key)})}
-function toggleLanguage(){const current=localStorage.getItem('lang')||'ar';const newLang=current==='ar'?'en':'ar';localStorage.setItem('lang',newLang);applyLanguage();location.reload()}
-function applyLanguage(){const lang=localStorage.getItem('lang')||'ar';document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';document.getElementById('langBtn').textContent=lang==='ar'?'EN':'عربي';document.getElementById('headerTop').textContent=t('headerTop');applyTranslations();renderNav()}
-
-window.addEventListener('load',()=>{setTimeout(()=>document.getElementById('loader').classList.add('hidden'),800);applyLanguage();loadCategories();loadProducts();updateCartUI();updateAuthUI();renderPage('home')});
-
-function toggleMobileNav(){document.getElementById('mobileNav').classList.toggle('active');document.getElementById('overlay').classList.toggle('active')}
-function navigate(page,data=null){state.currentPage=page;renderPage(page,data);window.scrollTo(0,0);document.getElementById('cartSidebar')?.classList.remove('active');document.getElementById('mobileNav')?.classList.remove('active');document.getElementById('overlay')?.classList.remove('active');document.getElementById('modal')?.classList.remove('active')}
-function goToUserArea(){if(state.user){navigate('profile')}else{navigate('auth')}}
-
-function renderPage(page,data=null){const app=document.getElementById('app');switch(page){case'home':app.innerHTML=renderHomePage();setTimeout(()=>{renderCategories();renderBestSellers();renderAllProducts()},200);break;case'shop':app.innerHTML=renderShopPage();setTimeout(()=>renderShopProducts(),200);break;case'product':app.innerHTML=renderProductPage(data);break;case'cart':app.innerHTML=renderCartPage();break;case'checkout':if(!state.user){showToast(t('loginRequired'),'error');navigate('auth');return}app.innerHTML=renderCheckoutPage();break;case'auth':if(state.user){navigate('profile');return}app.innerHTML=renderAuthPage();break;case'profile':if(!state.user){navigate('auth');return}app.innerHTML=renderProfilePage();break;case'orders':if(!state.user){navigate('auth');return}app.innerHTML=renderOrdersPage();loadMyOrders();break;case'order-status':app.innerHTML=renderOrderStatusPage(data);loadOrderStatus(data);break;case'track':app.innerHTML=renderTrackPage();if(state.user)setTimeout(()=>loadMyOrdersTrack(),100);break;case'contact':app.innerHTML=renderContactPage();break;case'about':app.innerHTML=renderAboutPage();break;case'privacy':app.innerHTML=renderPrivacyPage();break;case'faq':app.innerHTML=renderFAQPage();break;case'sell':app.innerHTML=renderSellPage();break;case'settings':app.innerHTML=renderSettingsPage();break;default:app.innerHTML=renderHomePage()}}
-
-function renderHomePage(){return`
-<section class="hero">
-  <div class="hero-bg"></div>
-  <div class="hero-overlay"></div>
-  <div class="hero-content">
-    <div class="hero-text">
-      <div class="subtitle">${t('heroSubtitle')}</div>
-      <h1>${t('heroTitle1')} <span>${t('heroTitle2')}</span><br>${t('heroTitle3')}</h1>
-      <p>${t('heroDesc')}</p>
-      <button class="btn btn-lg" onclick="navigate('shop')">${t('heroBtn')}</button>
-    </div>
-  </div>
-</section>
-<section class="features-bar">
-  <div class="features-grid">
-    <div class="feature-item"><i class="fas fa-shield-alt"></i><div><span>${t('feature1Title')}</span><small>${t('feature1Desc')}</small></div></div>
-    <div class="feature-item"><i class="fas fa-bolt"></i><div><span>${t('feature2Title')}</span><small>${t('feature2Desc')}</small></div></div>
-    <div class="feature-item"><i class="fas fa-headset"></i><div><span>${t('feature3Title')}</span><small>${t('feature3Desc')}</small></div></div>
-    <div class="feature-item"><i class="fas fa-undo"></i><div><span>${t('feature4Title')}</span><small>${t('feature4Desc')}</small></div></div>
-  </div>
-</section>
-<section class="section"><div class="container"><div class="section-title"><h2>${t('shopByCategory')}</h2><div class="line"></div><p>${t('chooseGame')}</p></div><div class="categories-grid" id="categoriesGrid"></div></div></section>
-<section class="section" style="background:var(--dark-light)"><div class="container"><div class="section-title"><h2>${t('bestSellers')}</h2><div class="line"></div><p>${t('bestSellersDesc')}</p></div><div class="products-grid" id="bestSellers"></div></div></section>
-<section class="section"><div class="container"><div class="section-title"><h2>${t('allAccounts')}</h2><div class="line"></div><p>${t('allAccountsDesc')}</p></div><div class="products-grid" id="allProducts"></div></div></section>`}
-
-function renderSellPage(){return`<section class="section"><div class="container" style="max-width:1000px">
-<div class="breadcrumb"><a onclick="navigate('home')"><i class="fas fa-home"></i> ${t('navHome')}</a><i class="fas fa-chevron-left" style="font-size:10px"></i><span style="color:var(--white)">${t('sellAccount')}</span></div>
-<div class="info-card" style="text-align:center;padding:40px">
-  <h2 style="font-family:'Tajawal';font-size:36px;color:var(--gold);margin-bottom:15px">${t('sellTitle')}</h2>
-  <p style="font-size:18px;color:var(--white);margin-bottom:10px">${t('sellSubtitle')}</p>
-  <p style="color:var(--gray);max-width:700px;margin:0 auto">${t('sellDesc')}</p>
-</div>
-<div class="info-card">
-  <h3><i class="fas fa-cogs" style="margin-left:10px"></i>${t('howItWorks')}</h3>
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px;margin-top:15px">
-    <div style="background:var(--dark);padding:20px;border-radius:10px;border:1px solid var(--gray-light)">
-      <div style="width:40px;height:40px;background:var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--dark);font-weight:900;margin-bottom:10px">1</div>
-      <h4 style="color:var(--white);margin-bottom:8px">${t('step1')}</h4>
-      <p style="color:var(--gray);font-size:13px">${t('step1Desc')}</p>
-    </div>
-    <div style="background:var(--dark);padding:20px;border-radius:10px;border:1px solid var(--gray-light)">
-      <div style="width:40px;height:40px;background:var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--dark);font-weight:900;margin-bottom:10px">2</div>
-      <h4 style="color:var(--white);margin-bottom:8px">${t('step2')}</h4>
-      <p style="color:var(--gray);font-size:13px">${t('step2Desc')}</p>
-    </div>
-    <div style="background:var(--dark);padding:20px;border-radius:10px;border:1px solid var(--gray-light)">
-      <div style="width:40px;height:40px;background:var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--dark);font-weight:900;margin-bottom:10px">3</div>
-      <h4 style="color:var(--white);margin-bottom:8px">${t('step3')}</h4>
-      <p style="color:var(--gray);font-size:13px">${t('step3Desc')}</p>
-    </div>
-    <div style="background:var(--dark);padding:20px;border-radius:10px;border:1px solid var(--gray-light)">
-      <div style="width:40px;height:40px;background:var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--dark);font-weight:900;margin-bottom:10px">4</div>
-      <h4 style="color:var(--white);margin-bottom:8px">${t('step4')}</h4>
-      <p style="color:var(--gray);font-size:13px">${t('step4Desc')}</p>
-    </div>
-  </div>
-</div>
-<div class="sell-form-card">
-  <h3><i class="fas fa-file-alt" style="margin-left:10px"></i>${t('sellFormTitle')}</h3>
-  <form onsubmit="submitSellForm(event)">
-    <div class="form-group"><label>${t('game')}</label><select name="game" required><option value="">--</option><option>Free Fire</option><option>PUBG Mobile</option><option>Roblox</option><option>Fortnite</option><option>Call of Duty Mobile</option><option>Valorant</option><option>Other</option></select></div>
-    <div class="form-group"><label>${t('accountLevel')}</label><input type="text" name="level" required></div>
-    <div class="form-group"><label>${t('accountDesc')}</label><textarea name="description" rows="4" required></textarea></div>
-    <div class="form-group"><label>${t('requestedPrice')}</label><input type="number" name="price" required min="1" step="0.01"></div>
-    <div class="form-group"><label>${t('yourName')}</label><input type="text" name="sellerName" required></div>
-    <div class="form-group"><label>${t('yourPhone')}</label><input type="tel" name="sellerPhone" required></div>
-    <div class="form-group"><label>${t('yourEmail')}</label><input type="email" name="sellerEmail" required></div>
-    <div class="form-group"><label>${t('accountImages')}</label><textarea name="images" rows="2" placeholder="https://..."></textarea></div>
-    <button type="submit" class="btn btn-block"><i class="fas fa-paper-plane"></i> ${t('submitSell')}</button>
-  </form>
-</div>
-<div class="sell-benefits">
-  <h3><i class="fas fa-star" style="margin-left:10px"></i>${t('sellBenefits')}</h3>
-  <ul>
-    <li><i class="fas fa-check-circle"></i>${t('benefit1')}</li>
-    <li><i class="fas fa-check-circle"></i>${t('benefit2')}</li>
-    <li><i class="fas fa-check-circle"></i>${t('benefit3')}</li>
-    <li><i class="fas fa-check-circle"></i>${t('benefit4')}</li>
-    <li><i class="fas fa-check-circle"></i>${t('benefit5')}</li>
-    <li><i class="fas fa-check-circle"></i>${t('benefit6')}</li>
-  </ul>
-</div>
-</div></section>`}
-
-async function submitSellForm(e){e.preventDefault();const fd=new FormData(e.target);const data={game:fd.get('game'),level:fd.get('level'),description:fd.get('description'),price:parseFloat(fd.get('price')),sellerName:fd.get('sellerName'),sellerPhone:fd.get('sellerPhone'),sellerEmail:fd.get('sellerEmail'),images:fd.get('images').split('\n').filter(x=>x.trim())};try{await apiRequest('/sell-account',{method:'POST',body:JSON.stringify(data)});showModal(t('sellSuccess'),t('sellSuccessDesc'));e.target.reset()}catch(err){const msg=document.getElementById('modalContent');msg.innerHTML=`<div style="text-align:center;padding:30px 20px"><div style="width:90px;height:90px;background:var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 20px"><i class="fas fa-check" style="font-size:45px;color:var(--white)"></i></div><h2 style="font-family:'Tajawal';margin-bottom:12px;color:var(--gold)">${t('sellSuccess')}</h2><p style="color:var(--gray);margin-bottom:20px">${t('sellSuccessDesc')}</p><a href="https://wa.me/${PHONE}?text=${encodeURIComponent('Hello Qorix 👋\n\nI want to sell my account:\nGame: '+data.game+'\nLevel: '+data.level+'\nPrice: $'+data.price+'\n\nPlease contact me')}" target="_blank" class="btn" style="background:#25d366"><i class="fab fa-whatsapp"></i> ${t('contactWhatsApp')}</a></div>`;document.getElementById('modal').classList.add('active')}}
-
-function renderSettingsPage(){const lang=localStorage.getItem('lang')||'ar';return`<section class="section"><div class="container" style="max-width:700px">
-<div class="breadcrumb"><a onclick="navigate('home')"><i class="fas fa-home"></i> ${t('navHome')}</a><i class="fas fa-chevron-left" style="font-size:10px"></i><span style="color:var(--white)">${t('settingsTitle')}</span></div>
-<div class="section-title"><h2>${t('settingsTitle')}</h2><div class="line"></div><p>${t('settingsDesc')}</p></div>
-<div class="settings-card">
-  <h3><i class="fas fa-globe"></i>${t('language')}</h3>
-  <p style="color:var(--gray);margin-bottom:15px;font-size:13px">${t('languageDesc')}</p>
-  <div class="settings-option">
-    <label>${t('language')}</label>
-    <select onchange="changeLang(this.value)">
-      <option value="ar" ${lang==='ar'?'selected':''}>${t('arabic')}</option>
-      <option value="en" ${lang==='en'?'selected':''}>${t('english')}</option>
-    </select>
-  </div>
-</div>
-<div class="settings-card">
-  <h3><i class="fas fa-palette"></i>${t('theme')}</h3>
-  <p style="color:var(--gray);margin-bottom:15px;font-size:13px">${t('themeDesc')}</p>
-  <div class="settings-option">
-    <label>${t('theme')}</label>
-    <select><option>${t('dark')}</option></select>
-  </div>
-</div>
-<div class="settings-card">
-  <h3><i class="fas fa-bell"></i>${t('notifications')}</h3>
-  <p style="color:var(--gray);margin-bottom:15px;font-size:13px">${t('notificationsDesc')}</p>
-  <div class="settings-option">
-    <label>Email</label>
-    <select><option>Enabled</option><option>Disabled</option></select>
-  </div>
-  <div class="settings-option">
-    <label>WhatsApp</label>
-    <select><option>Enabled</option><option>Disabled</option></select>
-  </div>
-</div>
-<div class="settings-card">
-  <h3><i class="fas fa-info-circle"></i>Qorix v1.0</h3>
-  <p style="color:var(--gray);font-size:13px">© 2026 Qorix. ${t('rights')}</p>
-</div>
-</div></section>`}
-
-function changeLang(lang){localStorage.setItem('lang',lang);applyLanguage();showToast('Language updated ✓')}
-
-function renderAboutPage(){return`<section class="section"><div class="container" style="max-width:900px">
-<div class="breadcrumb"><a onclick="navigate('home')"><i class="fas fa-home"></i> ${t('navHome')}</a><i class="fas fa-chevron-left" style="font-size:10px"></i><span style="color:var(--white)">${t('aboutTitle')}</span></div>
-<div class="info-card" style="text-align:center;padding:40px">
-  <img src="https://i.postimg.cc/6385jq9S/Whats-App-Image-2026-12-17-at-7-03-18-PM.jpg" alt="Qorix" style="width:120px;height:120px;border-radius:16px;margin:0 auto 20px;box-shadow:0 0 30px rgba(201,169,97,.5)">
-  <h2 style="font-family:'Tajawal';font-size:36px;color:var(--gold);margin-bottom:15px">Qorix</h2>
-  <p style="font-size:18px;color:var(--white);margin-bottom:10px">${t('footerDesc')}</p>
-  <p style="color:var(--gray)">${t('footerTrust')}</p>
-</div>
-<div class="info-card">
-  <h3><i class="fas fa-bullseye" style="margin-left:10px"></i>${t('aboutTitle')}</h3>
-  <p>Qorix is a specialized online store for selling gaming accounts at different levels and competitive prices. We provide a safe and smooth shopping experience for all gaming enthusiasts in the Arab region.</p>
-  <p>We start our journey aiming to be the first destination for every player looking for a unique account at a reasonable price.</p>
-</div>
-<div class="info-card">
-  <h3><i class="fas fa-star" style="margin-left:10px"></i>Why Choose Qorix?</h3>
-  <ul>
-    <li>100% original accounts with full warranty</li>
-    <li>Instant delivery within minutes</li>
-    <li>Competitive prices unmatched in the market</li>
-    <li>24/7 technical support via WhatsApp</li>
-    <li>24-hour refund guarantee</li>
-    <li>Multiple secure payment methods</li>
-    <li>Wide selection: Free Fire, PUBG, Roblox, and more</li>
-  </ul>
-</div>
-<div class="info-card">
-  <h3><i class="fas fa-rocket" style="margin-left:10px"></i>Our Vision</h3>
-  <p>To become the #1 most trusted gaming accounts store in the Arab region, providing the best shopping experience for our customers.</p>
-</div>
-</div></section>`}
-
-function renderPrivacyPage(){return`<section class="section"><div class="container" style="max-width:900px">
-<div class="breadcrumb"><a onclick="navigate('home')"><i class="fas fa-home"></i> ${t('navHome')}</a><i class="fas fa-chevron-left" style="font-size:10px"></i><span style="color:var(--white)">${t('privacyTitle')}</span></div>
-<div class="info-card">
-  <h2 style="font-family:'Tajawal';font-size:28px;color:var(--gold);margin-bottom:20px">${t('privacyTitle')}</h2>
-  <p style="color:var(--gray);margin-bottom:20px">Last updated: December 2026</p>
-  <p>At Qorix, we respect your privacy and are committed to protecting your personal data. This policy explains how we collect, use, and protect your information.</p>
-</div>
-<div class="info-card">
-  <h3><i class="fas fa-database" style="margin-left:10px"></i>1. Information We Collect</h3>
-  <ul>
-    <li><strong>Account Info:</strong> Name, email, phone number</li>
-    <li><strong>Order Info:</strong> Shipping and payment details</li>
-    <li><strong>Technical Info:</strong> Device, browser, IP address</li>
-    <li><strong>Cookies:</strong> To improve browsing experience</li>
-  </ul>
-</div>
-<div class="info-card">
-  <h3><i class="fas fa-cog" style="margin-left:10px"></i>2. How We Use Your Info</h3>
-  <ul>
-    <li>Process orders and deliver accounts</li>
-    <li>Contact you about orders or inquiries</li>
-    <li>Send offers (with your consent only)</li>
-    <li>Improve our services</li>
-    <li>Protect against fraud</li>
-  </ul>
-</div>
-<div class="info-card">
-  <h3><i class="fas fa-lock" style="margin-left:10px"></i>3. Data Protection</h3>
-  <p>We use advanced encryption. We never share your info with third parties except:</p>
-  <ul>
-    <li>With your explicit consent</li>
-    <li>To fulfill legal obligations</li>
-    <li>With payment providers (for transactions only)</li>
-  </ul>
-</div>
-<div class="info-card">
-  <h3><i class="fas fa-user-shield" style="margin-left:10px"></i>4. Your Rights</h3>
-  <ul>
-    <li>Access your data anytime</li>
-    <li>Modify or update your data</li>
-    <li>Request account deletion</li>
-    <li>Unsubscribe from newsletter</li>
-  </ul>
-</div>
-<div class="info-card">
-  <h3><i class="fas fa-envelope" style="margin-left:10px"></i>5. Contact Us</h3>
-  <ul>
-    <li>Email: Qorix81@gmail.com</li>
-    <li>WhatsApp: +962 797140742</li>
-  </ul>
-</div>
-</div></section>`}
-
-function renderFAQPage(){return`<section class="section"><div class="container" style="max-width:900px">
-<div class="breadcrumb"><a onclick="navigate('home')"><i class="fas fa-home"></i> ${t('navHome')}</a><i class="fas fa-chevron-left" style="font-size:10px"></i><span style="color:var(--white)">${t('faqTitle')}</span></div>
-<div class="section-title"><h2>${t('faqTitle')}</h2><div class="line"></div><p>${t('faqDesc')}</p></div>
-<div id="faqContainer">
-  <div class="faq-item"><div class="faq-question" onclick="toggleFaq(this)">How do I receive the account after purchase?<i class="fas fa-chevron-down"></i></div><div class="faq-answer"><p>After payment confirmation, account credentials (username & password) will be sent to your email or WhatsApp within minutes. In some cases, delivery may take up to 24 hours.</p></div></div>
-  <div class="faq-item"><div class="faq-question" onclick="toggleFaq(this)">Are the accounts safe and guaranteed?<i class="fas fa-chevron-down"></i></div><div class="faq-answer"><p>Yes, all our accounts are 100% original and guaranteed. We provide replacement or refund within 24 hours if there's any issue.</p></div></div>
-  <div class="faq-item"><div class="faq-question" onclick="toggleFaq(this)">What payment methods are available?<i class="fas fa-chevron-down"></i></div><div class="faq-answer"><p>We accept bank transfer (IBAN) as the main method. Soon we'll add credit cards and other e-wallets.</p></div></div>
-  <div class="faq-item"><div class="faq-question" onclick="toggleFaq(this)">Can I change account details after purchase?<i class="fas fa-chevron-down"></i></div><div class="faq-answer"><p>Yes, we recommend changing the password and linked email immediately after receiving the account for full security.</p></div></div>
-  <div class="faq-item"><div class="faq-question" onclick="toggleFaq(this)">What if I forget account credentials?<i class="fas fa-chevron-down"></i></div><div class="faq-answer"><p>Contact support via WhatsApp with your order number, and we'll help you recover the credentials within hours.</p></div></div>
-  <div class="faq-item"><div class="faq-question" onclick="toggleFaq(this)">Can I get a refund after purchase?<i class="fas fa-chevron-down"></i></div><div class="faq-answer"><p>Yes, you can request a refund within 24 hours if there's an issue and the account hasn't been used. After 24 hours or usage, no refund is possible.</p></div></div>
-  <div class="faq-item"><div class="faq-question" onclick="toggleFaq(this)">Do accounts work on all devices?<i class="fas fa-chevron-down"></i></div><div class="faq-answer"><p>Yes, accounts work on all devices (Android, iPhone, PC) depending on the game. Make sure to choose the right account for your device.</p></div></div>
-  <div class="faq-item"><div class="faq-question" onclick="toggleFaq(this)">How to contact support?<i class="fas fa-chevron-down"></i></div><div class="faq-answer"><p>Contact us via WhatsApp at +962 797140742 or email Qorix81@gmail.com. We usually reply within minutes.</p></div></div>
-  <div class="faq-item"><div class="faq-question" onclick="toggleFaq(this)">Do you offer discounts for loyal customers?<i class="fas fa-chevron-down"></i></div><div class="faq-answer"><p>Yes! We provide periodic discount coupons (like GAME25 for 25% off). Follow us on social media for the latest offers.</p></div></div>
-  <div class="faq-item"><div class="faq-question" onclick="toggleFaq(this)">Can I sell my old account to you?<i class="fas fa-chevron-down"></i></div><div class="faq-answer"><p>Yes! Visit our "Sell Your Account" page and submit your account details. Our team will review and contact you within 24 hours.</p></div></div>
-</div>
-</div></section>`}
-
-function renderShopPage(){return`<section class="section"><div class="container"><div class="section-title"><h2>${t('allAccounts')}</h2><div class="line"></div><p>${t('allAccountsDesc')}</p></div><div class="products-grid" id="shopProducts"></div></div></section>`}
-
-function renderProductPage(product){if(!product)return'<div class="container section"><h2>Account not found</h2></div>';const discount=product.oldPrice>0?Math.round((1-product.price/product.oldPrice)*100):0;return`<section class="section"><div class="container"><div class="breadcrumb"><a onclick="navigate('home')"><i class="fas fa-home"></i> ${t('navHome')}</a><i class="fas fa-chevron-left" style="font-size:10px"></i><a onclick="navigate('shop')">${t('navShop')}</a><i class="fas fa-chevron-left" style="font-size:10px"></i><span style="color:var(--white)">${product.name}</span></div><button class="btn btn-outline" onclick="navigate('shop')" style="margin-bottom:25px;width:fit-content"><i class="fas fa-arrow-right"></i> ${t('backToAccounts')}</button><div class="product-detail-grid"><div><img src="${product.images[0]}" alt="${product.name}" style="width:100%;border-radius:12px;box-shadow:var(--shadow-lg)"></div><div>${product.badge?`<span class="product-badge ${product.badge}">${getBadgeText(product.badge)}</span>`:''}<h1 style="font-family:'Tajawal';font-size:30px;margin:15px 0;color:var(--white)">${product.name}</h1><div class="product-rating">${'★'.repeat(Math.floor(product.rating))}${'☆'.repeat(5-Math.floor(product.rating))}<span style="color:var(--gray);margin-right:10px">(${product.reviews})</span></div><div class="product-price" style="margin:20px 0"><span class="price-current">$${product.price}</span>${product.oldPrice>0?`<span class="price-old">$${product.oldPrice}</span><span class="discount-tag">-${discount}%</span>`:''}</div><p style="color:var(--gray);margin-bottom:20px;line-height:1.8">${product.description}</p>${product.features?`<ul class="features-list">${product.features.map(f=>`<li>${f}</li>`).join('')}</ul>`:''}${product.note?`<div style="background:rgba(201,169,97,.1);border:1px solid var(--gold);border-radius:8px;padding:12px;font-size:13px;color:var(--gold);margin-top:15px"><i class="fas fa-info-circle"></i> ${product.note}</div>`:''}<div style="margin-top:25px"><button class="btn btn-block" onclick='addToCartFromProduct(${JSON.stringify(product)})'><i class="fas fa-shopping-bag"></i> ${t('addToCart')}</button></div></div></div></div></section>`}
-
-function renderCartPage(){if(state.cart.length===0)return`<section class="section"><div class="container" style="text-align:center;padding:60px 20px"><i class="fas fa-shopping-bag" style="font-size:80px;color:var(--gray-light);margin-bottom:20px"></i><h2 style="margin-bottom:20px;color:var(--white)">${t('emptyCart')}</h2><p style="color:var(--gray);margin-bottom:30px">${t('browseAndAdd')}</p><button class="btn" onclick="navigate('shop')">${t('browseAccounts')}</button></div></section>`;const total=state.cart.reduce((s,i)=>s+i.price*i.quantity,0);return`<section class="section"><div class="container"><h2 style="font-family:'Tajawal';margin-bottom:30px;color:var(--white)">${t('cartTitle')}</h2><div class="cart-checkout-grid"><div>${state.cart.map(item=>`<div style="display:flex;gap:15px;padding:15px;background:var(--dark-light);border:1px solid var(--gray-light);border-radius:10px;margin-bottom:12px"><img src="${item.images[0]}" alt="${item.name}" style="width:80px;height:80px;object-fit:cover;border-radius:8px;flex-shrink:0"><div style="flex:1;min-width:0"><h3 style="margin-bottom:8px;color:var(--white);word-break:break-word;font-size:15px">${item.name}</h3><p style="color:var(--gold);font-weight:700;margin-bottom:8px">$${item.price}</p><div style="display:flex;align-items:center;gap:8px"><button onclick="updateCartQty('${item._id}',-1)" class="qty-btn">-</button><span style="color:var(--white)">${item.quantity}</span><button onclick="updateCartQty('${item._id}',1)" class="qty-btn">+</button><button onclick="removeFromCart('${item._id}')" class="remove-btn" style="margin-right:auto"><i class="fas fa-trash"></i></button></div></div></div>`).join('')}</div><div style="background:var(--dark-light);border:2px solid var(--gold);padding:25px;border-radius:10px;height:fit-content"><h3 style="margin-bottom:15px;color:var(--gold)">${t('orderSummary')}</h3><div style="display:flex;justify-content:space-between;margin-bottom:12px;color:var(--white)"><span>${t('total')}</span><span>$${total}</span></div><hr style="margin:15px 0;border-color:var(--gray-light)"><div style="display:flex;justify-content:space-between;font-size:20px;font-weight:900;margin-bottom:15px;color:var(--gold)"><span>${t('total')}</span><span>$${total}</span></div><button class="btn btn-block" onclick="navigate('checkout')">${t('checkout')}</button></div></div></div></section>`}
-
-function renderCheckoutPage(){const total=state.cart.reduce((s,i)=>s+i.price*i.quantity,0);return`<section class="section"><div class="container"><h2 style="font-family:'Tajawal';margin-bottom:30px;color:var(--white)">${t('checkoutTitle')}</h2><div class="cart-checkout-grid"><form id="checkoutForm" onsubmit="submitOrder(event)" style="background:var(--dark-light);border:1px solid var(--gray-light);padding:25px;border-radius:10px"><h3 style="margin-bottom:15px;color:var(--gold)">${t('yourData')}</h3><div class="form-group"><label>${t('fullName')}</label><input type="text" name="name" value="${state.user.name}" required></div><div class="form-group"><label>${t('email')}</label><input type="email" name="email" value="${state.user.email}" required></div><div class="form-group"><label>${t('phone')}</label><input type="tel" name="phone" value="${state.user.phone}" required></div><div class="form-group"><label>${t('notes')}</label><textarea name="notes" rows="3"></textarea></div><button type="submit" class="btn btn-block" style="margin-top:20px"><i class="fas fa-check-circle"></i> ${t('confirmOrder')}</button></form><div style="background:var(--dark-light);border:2px solid var(--gold);padding:25px;border-radius:10px;height:fit-content"><h3 style="margin-bottom:15px;color:var(--gold)">${t('orderSummary')}</h3>${state.cart.map(item=>`<div style="display:flex;gap:12px;margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid var(--gray-light)"><img src="${item.images[0]}" style="width:55px;height:55px;object-fit:cover;border-radius:6px;flex-shrink:0"><div style="flex:1;min-width:0"><h4 style="font-size:13px;margin-bottom:3px;color:var(--white);word-break:break-word">${item.name}</h4><p style="color:var(--gray);font-size:12px">${item.quantity} × $${item.price}</p></div></div>`).join('')}<hr style="margin:15px 0;border-color:var(--gray-light)"><div style="display:flex;justify-content:space-between;font-size:18px;font-weight:900;color:var(--gold)"><span>${t('total')}</span><span>$${total}</span></div></div></div></div></section>`}
-
-function renderAuthPage(){return`<section class="section"><div class="container" style="max-width:450px"><div style="background:var(--dark-light);border:1px solid var(--gray-light);padding:35px;border-radius:12px"><div style="display:flex;gap:10px;margin-bottom:25px;border-bottom:2px solid var(--gray-light)"><button class="btn" id="loginTab" onclick="switchAuthTab('login')" style="flex:1;border-radius:0">${t('login')}</button><button class="btn btn-outline" id="registerTab" onclick="switchAuthTab('register')" style="flex:1;border-radius:0">${t('register')}</button></div><div id="loginForm"><h2 style="font-family:'Tajawal';margin-bottom:25px;text-align:center;color:var(--gold)">${t('loginTitle')}</h2><form onsubmit="handleLogin(event)"><div class="form-group"><label>${t('email')}</label><input type="email" name="email" required></div><div class="form-group"><label>${t('password')}</label><input type="password" name="password" required></div><button type="submit" class="btn btn-block">${t('enter')}</button><div style="text-align:center;margin-top:12px;color:var(--gray);font-size:13px">${t('contactReset')}</div></form></div><div id="registerForm" style="display:none"><h2 style="font-family:'Tajawal';margin-bottom:25px;text-align:center;color:var(--gold)">${t('registerTitle')}</h2><form onsubmit="handleRegister(event)"><div class="form-group"><label>${t('fullName')}</label><input type="text" name="name" required></div><div class="form-group"><label>${t('email')}</label><input type="email" name="email" required></div><div class="form-group"><label>${t('phone')}</label><input type="tel" name="phone" required></div><div class="form-group"><label>${t('password')}</label><input type="password" name="password" required minlength="6"></div><button type="submit" class="btn btn-block">${t('createAccount')}</button></form></div></div></div></section>`}
-
-function renderProfilePage(){return`<section class="section"><div class="container" style="max-width:550px"><h2 style="font-family:'Tajawal';margin-bottom:25px;color:var(--white)">${t('profile')}</h2><div style="background:var(--dark-light);border:1px solid var(--gray-light);padding:25px;border-radius:12px;margin-bottom:20px"><h3 style="margin-bottom:15px;color:var(--gold)">${t('personalInfo')}</h3><form onsubmit="updateProfile(event)"><div class="form-group"><label>${t('fullName')}</label><input type="text" name="name" value="${state.user.name}" required></div><div class="form-group"><label>${t('email')}</label><input type="email" name="email" value="${state.user.email}" required></div><div class="form-group"><label>${t('phone')}</label><input type="tel" name="phone" value="${state.user.phone}" required></div><button type="submit" class="btn btn-block">${t('saveChanges')}</button></form></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:15px"><button class="btn" onclick="navigate('orders')" style="padding:25px"><i class="fas fa-box" style="font-size:22px;display:block;margin-bottom:8px"></i>${t('myOrders')}</button><button class="btn btn-outline" onclick="handleLogout()" style="padding:25px"><i class="fas fa-sign-out-alt" style="font-size:22px;display:block;margin-bottom:8px"></i>${t('logout')}</button></div></div></section>`}
-
-function renderOrdersPage(){return`<section class="section"><div class="container"><h2 style="font-family:'Tajawal';margin-bottom:25px;color:var(--white)">${t('myOrders')}</h2><div id="ordersList"></div></div></section>`}
-
-function renderContactPage(){return`<section class="section"><div class="container" style="max-width:550px"><h2 style="font-family:'Tajawal';margin-bottom:25px;text-align:center;color:var(--white)">${t('contactUs')}</h2><div style="background:var(--dark-light);border:1px solid var(--gray-light);padding:30px;border-radius:12px"><form onsubmit="submitContact(event)"><div class="form-group"><label>${t('fullName')}</label><input type="text" name="name" required></div><div class="form-group"><label>${t('email')}</label><input type="email" name="email" required></div><div class="form-group"><label>${t('navContact')}</label><input type="text" name="subject" required></div><div class="form-group"><label>Message</label><textarea name="message" rows="5" required></textarea></div><button type="submit" class="btn btn-block">${t('sendMessage')}</button></form><div style="margin-top:25px;padding-top:25px;border-top:1px solid var(--gray-light)"><h3 style="margin-bottom:12px;color:var(--gold)">${t('contactMethods')}</h3><p style="color:var(--gray);margin-bottom:8px"><i class="fas fa-phone" style="color:var(--gold);margin-left:8px"></i> <a href="tel:+962797140742" style="color:var(--gray)">+962 797140742</a></p><p style="color:var(--gray);margin-bottom:8px"><i class="fas fa-envelope" style="color:var(--gold);margin-left:8px"></i> <a href="mailto:Qorix81@gmail.com" style="color:var(--gray)">Qorix81@gmail.com</a></p><p style="color:var(--gray)"><i class="fab fa-whatsapp" style="color:var(--gold);margin-left:8px"></i> <a href="https://wa.me/962797140742" target="_blank" style="color:var(--gray)">WhatsApp</a></p></div></div></div></section>`}
-
-function renderTrackPage(){if(state.user){return`<section class="section"><div class="container"><div class="section-title"><h2>${t('myOrdersTitle')} 📦</h2><div class="line"></div><p>${t('myOrdersDesc')}</p></div><div id="myOrdersList" style="max-width:800px;margin:0 auto"></div><div style="text-align:center;margin-top:25px"><button class="btn btn-outline" onclick="showManualTrack()"><i class="fas fa-search"></i> ${t('trackByNumber')}</button></div></div></section>`}else{return`<section class="section"><div class="container"><div class="section-title"><h2>${t('trackOrder')} 📦</h2><div class="line"></div><p>${t('enterOrderId')}</p></div><div style="background:var(--dark-light);border:1px solid var(--gray-light);padding:35px;border-radius:12px;max-width:550px;margin:0 auto;text-align:center"><form onsubmit="trackOrder(event)"><input type="text" id="trackOrderId" placeholder="${t('orderIdPlaceholder')}" required style="width:100%;padding:14px;background:var(--dark);border:2px solid var(--gray-light);border-radius:8px;color:var(--white);font-family:'Cairo';font-size:15px;margin-bottom:12px;text-align:center;letter-spacing:2px"><button type="submit" class="btn btn-block"><i class="fas fa-search"></i> ${t('track')}</button></form><div id="trackResult" style="margin-top:15px"></div></div></div></section>`}}
-
-function renderOrderStatusPage(orderId){return`<section class="section"><div class="container" style="max-width:750px"><button class="btn btn-outline" onclick="${state.user?"navigate('orders')":"navigate('track')"}" style="margin-bottom:20px;width:fit-content"><i class="fas fa-arrow-right"></i> Back</button><div id="orderStatusContent"><div style="text-align:center;padding:60px"><i class="fas fa-spinner fa-spin" style="font-size:40px;color:var(--gold)"></i></div></div></div></section>`}
-
-async function trackOrder(event){event.preventDefault();const orderId=document.getElementById('trackOrderId').value.trim();if(!orderId){showToast('Enter order ID','error');return}const resultDiv=document.getElementById('trackResult');resultDiv.innerHTML='<div style="text-align:center;padding:15px"><i class="fas fa-spinner fa-spin" style="font-size:25px;color:var(--gold)"></i></div>';try{const data=await apiRequest(`/orders/track/${orderId}`);resultDiv.innerHTML='';navigate('order-status',data.order._id)}catch(error){resultDiv.innerHTML=`<div style="background:rgba(239,68,68,.1);border:1px solid var(--error);padding:15px;border-radius:8px;color:var(--error);font-size:14px"><i class="fas fa-exclamation-triangle"></i> ${error.message||'Order not found'}</div>`}}
-
-async function loadOrderStatus(orderId){try{const data=await apiRequest(`/orders/${orderId}`);renderOrderStatusDetails(data.order)}catch(error){document.getElementById('orderStatusContent').innerHTML=`<div style="text-align:center;padding:40px;background:var(--dark-light);border:1px solid var(--gray-light);border-radius:12px"><i class="fas fa-exclamation-circle" style="font-size:45px;color:var(--error);margin-bottom:12px"></i><h3 style="color:var(--white)">Error</h3><p style="color:var(--gray)">${error.message}</p></div>`}}
-
-function renderOrderStatusDetails(order){const statusColors={'pending':'#f59e0b','processing':'#3b82f6','shipped':'#a855f7','delivered':'#10b981','cancelled':'#ef4444'};const statusText={'pending':'Pending','processing':'Processing','shipped':'Shipped','delivered':'Delivered','cancelled':'Cancelled'};const container=document.getElementById('orderStatusContent');container.innerHTML=`<div style="background:var(--dark-light);border:1px solid var(--gray-light);padding:25px;border-radius:12px;margin-bottom:20px"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:15px;flex-wrap:wrap;gap:10px"><div><h2 style="font-family:'Tajawal';color:var(--white);font-size:24px">Order #${order.orderId}</h2><p style="color:var(--gray);font-size:13px">📅 ${new Date(order.createdAt).toLocaleDateString('en-EG')}</p></div><span style="background:${statusColors[order.status]};color:white;padding:6px 18px;border-radius:20px;font-size:13px;font-weight:700">${statusText[order.status]}</span></div></div><div style="background:var(--dark-light);border:1px solid var(--gray-light);padding:25px;border-radius:12px;margin-bottom:20px"><h3 style="margin-bottom:15px;color:var(--gold)">🎮 Accounts</h3>${order.items.map(item=>`<div style="display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--gray-light)"><img src="${item.image}" style="width:65px;height:65px;object-fit:cover;border-radius:8px;flex-shrink:0"><div style="flex:1;min-width:0"><h4 style="font-size:14px;margin-bottom:5px;color:var(--white);word-break:break-word">${item.name}</h4><p style="color:var(--gray);font-size:13px">${item.quantity} × $${item.price}</p></div><p style="font-weight:900;color:var(--gold)">$${item.quantity*item.price}</p></div>`).join('')}<div style="margin-top:15px"><div style="display:flex;justify-content:space-between;padding:10px 0;color:var(--white)"><span>Subtotal:</span><span>$${order.subtotal}</span></div><div style="display:flex;justify-content:space-between;font-size:20px;font-weight:900;color:var(--gold)"><span>Total:</span><span>$${order.total}</span></div></div></div><div style="background:var(--dark-light);border:1px solid var(--gray-light);padding:25px;border-radius:12px;margin-bottom:20px"><h3 style="margin-bottom:15px;color:var(--gold)">📞 Contact Info</h3><div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--gray-light);color:var(--white);flex-wrap:wrap;gap:8px"><span style="color:var(--gray)">Name:</span><span>${order.customer.name}</span></div><div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--gray-light);color:var(--white);flex-wrap:wrap;gap:8px"><span style="color:var(--gray)">Phone:</span><span>${order.customer.phone}</span></div><div style="display:flex;justify-content:space-between;padding:10px 0;color:var(--white);flex-wrap:wrap;gap:8px"><span style="color:var(--gray)">Email:</span><span>${order.customer.email}</span></div></div><div style="display:flex;gap:12px;flex-wrap:wrap"><button class="btn" onclick="navigate('shop')"><i class="fas fa-shopping-bag"></i> Browse</button><button class="btn btn-outline" onclick="window.print()"><i class="fas fa-print"></i> Print</button></div>`}
-
-function getBadgeText(badge){const badges={'new':'New','sale':'Sale','best':'Best Seller'};return badges[badge]||badge}
-
-function showModal(title,msg){const m=document.getElementById('modalContent');m.innerHTML=`<div style="text-align:center;padding:30px 20px"><div style="width:90px;height:90px;background:var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 20px"><i class="fas fa-check" style="font-size:45px;color:var(--white)"></i></div><h2 style="font-family:'Tajawal';margin-bottom:12px;color:var(--gold)">${title}</h2><p style="color:var(--gray);margin-bottom:20px">${msg}</p><button class="btn" onclick="closeModal()">OK</button></div>`;document.getElementById('modal').classList.add('active')}
-
-function showToast(message,type='success'){const container=document.getElementById('toastContainer');const toast=document.createElement('div');toast.className=`toast ${type}`;toast.innerHTML=`<i class="fas fa-${type==='success'?'check-circle':'exclamation-circle'}"></i><span>${message}</span>`;container.appendChild(toast);setTimeout(()=>{toast.style.opacity='0';setTimeout(()=>toast.remove(),300)},3000)}
-
-function toggleCart(){document.getElementById('cartSidebar').classList.toggle('active')}
-
-async function apiRequest(endpoint,options={}){try{const response=await fetch(`${API_URL}${endpoint}`,{...options,headers:{'Content-Type':'application/json',...(state.user?.token?{'Authorization':`Bearer ${state.user.token}`}:{})}});const data=await response.json();if(!response.ok)throw new Error(data.message||'Error');return data}catch(error){showToast(error.message,'error');throw error}}
-
-async function loadCategories(){try{const data=await apiRequest('/categories');state.categories=data.categories;renderCategories()}catch(error){console.error('Error:',error)}}
-
-async function loadProducts(){try{const{category,search,sort}=state.filters;let url='/products?';if(category)url+=`category=${category}&`;if(search)url+=`search=${encodeURIComponent(search)}&`;if(sort)url+=`sort=${sort}&`;const data=await apiRequest(url);state.products=data.products;if(state.currentPage==='home'){renderBestSellers();renderAllProducts()}else if(state.currentPage==='shop')renderShopProducts()}catch(error){console.error('Error:',error)}}
-
-async function loadMyOrders(){try{const data=await apiRequest('/orders/my');renderOrders(data.orders)}catch(error){console.error('Error:',error)}}
-
-function renderCategories(){const grid=document.getElementById('categoriesGrid');if(!grid)return;const categoryImages={'free-fire':'https://images.unsplash.com/photo-1542751371-adc38448a05e?w=800','pubg':'https://images.unsplash.com/photo-1511512578047-dfb367046420?w=800','roblox':'https://images.unsplash.com/photo-1614294148960-9aa740632a87?w=800','other-games':'https://images.unsplash.com/photo-1493711662062-fa541adb3fc8?w=800'};grid.innerHTML=state.categories.map(cat=>`<div class="category-card" onclick="filterByCategory('${cat.slug||cat._id}')"><img src="${categoryImages[cat.slug]||cat.image}" alt="${cat.name}"><div class="category-overlay"><h3>${cat.name}</h3><p>${cat.description||''}</p><span class="category-btn">${t('browseAccounts')}</span></div></div>`).join('')}
-
-function renderBestSellers(){const grid=document.getElementById('bestSellers');if(!grid)return;const bestsellers=state.products.filter(p=>p.bestseller).slice(0,4);grid.innerHTML=bestsellers.length?bestsellers.map(product=>renderProductCard(product)).join(''):`<p style="text-align:center;color:var(--gray);grid-column:1/-1">${t('noBestSellers')}</p>`}
-
-function renderAllProducts(){const grid=document.getElementById('allProducts');if(!grid)return;grid.innerHTML=state.products.length?state.products.map(product=>renderProductCard(product)).join(''):`<p style="text-align:center;color:var(--gray);grid-column:1/-1">${t('noProducts')}</p>`}
-
-function renderShopProducts(){const grid=document.getElementById('shopProducts');if(!grid)return;grid.innerHTML=state.products.length?state.products.map(product=>renderProductCard(product)).join(''):`<p style="text-align:center;color:var(--gray);grid-column:1/-1">${t('noProducts')}</p>`}
-
-function renderProductCard(product){const discount=product.oldPrice>0?Math.round((1-product.price/product.oldPrice)*100):0;return`<div class="product-card"><div class="product-image" onclick='viewProduct(${JSON.stringify(product)})'><img src="${product.images[0]}" alt="${product.name}">${product.badge?`<span class="product-badge ${product.badge}">${getBadgeText(product.badge)}</span>`:''}</div><div class="product-info"><h3 onclick='viewProduct(${JSON.stringify(product)})'>${product.name}</h3><div class="product-rating">${'★'.repeat(Math.floor(product.rating))}${'☆'.repeat(5-Math.floor(product.rating))}<span style="color:var(--gray);font-size:12px">(${product.reviews})</span></div><div class="product-price"><span class="price-current">$${product.price}</span>${product.oldPrice>0?`<span class="price-old">$${product.oldPrice}</span><span class="discount-tag">-${discount}%</span>`:''}</div>${product.features?`<ul class="features-list">${product.features.slice(0,3).map(f=>`<li>${f}</li>`).join('')}</ul>`:''}<button class="add-to-cart-btn" onclick='addToCart(${JSON.stringify(product)})'><i class="fas fa-shopping-bag"></i> ${t('addToCart')}</button></div></div>`}
-
-function renderOrders(orders){const list=document.getElementById('ordersList');if(!list)return;if(orders.length===0){list.innerHTML=`<div style="text-align:center;padding:60px 20px;background:var(--dark-light);border:1px solid var(--gray-light);border-radius:12px"><i class="fas fa-box-open" style="font-size:70px;color:var(--gray-light);margin-bottom:15px"></i><h2 style="margin-bottom:15px;color:var(--white)">${t('noOrders')}</h2><button class="btn" onclick="navigate('shop')">${t('browseAccounts')}</button></div>`;return}const statusColors={'pending':'#f59e0b','processing':'#3b82f6','shipped':'#a855f7','delivered':'#10b981','cancelled':'#ef4444'};const statusText={'pending':'Pending','processing':'Processing','shipped':'Shipped','delivered':'Delivered','cancelled':'Cancelled'};list.innerHTML=orders.map(order=>`<div style="background:var(--dark-light);border:1px solid var(--gray-light);padding:20px;border-radius:12px;margin-bottom:15px"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:15px;flex-wrap:wrap;gap:10px"><div><h3 style="margin-bottom:5px;color:var(--white);font-size:17px">Order #${order.orderId}</h3><p style="color:var(--gray);font-size:13px">${new Date(order.createdAt).toLocaleDateString('en-EG')}</p></div><span style="background:${statusColors[order.status]};color:white;padding:5px 14px;border-radius:18px;font-size:12px;font-weight:700">${statusText[order.status]}</span></div><div style="border-top:1px solid var(--gray-light);padding-top:15px">${order.items.map(item=>`<div style="display:flex;gap:12px;margin-bottom:12px"><img src="${item.image}" style="width:60px;height:60px;object-fit:cover;border-radius:8px;flex-shrink:0"><div style="flex:1;min-width:0"><h4 style="font-size:13px;margin-bottom:3px;color:var(--white);word-break:break-word">${item.name}</h4><p style="color:var(--gray);font-size:12px">${item.quantity} × $${item.price}</p></div></div>`).join('')}</div><div style="border-top:1px solid var(--gray-light);padding-top:12px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px"><span style="font-weight:900;font-size:18px;color:var(--gold)">Total: $${order.total}</span><button class="btn" onclick="viewOrderDetails('${order._id}')" style="padding:8px 20px;font-size:13px"><i class="fas fa-truck"></i> Track</button></div></div>`).join('')}
-
-function addToCart(product){const existing=state.cart.find(item=>item._id===product._id);if(existing)existing.quantity++;else state.cart.push({_id:product._id,name:product.name,price:product.price,images:product.images,quantity:1});saveCart();updateCartUI();showToast(t('addedToCart'))}
-function addToCartFromProduct(product){const existing=state.cart.find(item=>item._id===product._id);if(existing)existing.quantity++;else state.cart.push({_id:product._id,name:product.name,price:product.price,images:product.images,quantity:1});saveCart();updateCartUI();showToast(t('addedToCart'));toggleCart()}
-function removeFromCart(productId){state.cart=state.cart.filter(item=>item._id!==productId);saveCart();updateCartUI();showToast(t('removedFromCart'))}
-function updateCartQty(productId,delta){const item=state.cart.find(item=>item._id===productId);if(item){item.quantity+=delta;if(item.quantity<1){removeFromCart(productId);return}saveCart();updateCartUI();if(state.currentPage==='cart')navigate('cart')}}
-function saveCart(){localStorage.setItem('qorix_cart',JSON.stringify(state.cart))}
-function updateCartUI(){const badge=document.getElementById('cartBadge');const cartItems=document.getElementById('cartItems');const cartTotal=document.getElementById('cartTotal');const totalItems=state.cart.reduce((s,i)=>s+i.quantity,0);const totalPrice=state.cart.reduce((s,i)=>s+i.price*i.quantity,0);if(badge)badge.textContent=totalItems;if(cartItems){if(state.cart.length===0)cartItems.innerHTML=`<div style="text-align:center;padding:40px 20px;color:var(--gray)"><i class="fas fa-shopping-bag" style="font-size:55px;margin-bottom:15px;opacity:.3"></i><p>${t('emptyCart')}</p></div>`;else cartItems.innerHTML=state.cart.map(item=>`<div class="cart-item"><img src="${item.images[0]}" alt="${item.name}"><div class="cart-item-info"><h4>${item.name}</h4><p class="price">$${item.price}</p><div class="qty-controls"><button class="qty-btn" onclick="updateCartQty('${item._id}',-1)">-</button><span>${item.quantity}</span><button class="qty-btn" onclick="updateCartQty('${item._id}',1)">+</button><button class="remove-btn" onclick="removeFromCart('${item._id}')"><i class="fas fa-trash"></i></button></div></div></div>`).join('')}if(cartTotal)cartTotal.textContent=`$${totalPrice}`}
-function updateAuthUI(){const userBtn=document.getElementById('userBtn');if(userBtn&&state.user)userBtn.innerHTML='<i class="fas fa-user-check" style="color:var(--gold)"></i>'}
-function switchAuthTab(tab){const loginForm=document.getElementById('loginForm');const registerForm=document.getElementById('registerForm');const loginTab=document.getElementById('loginTab');const registerTab=document.getElementById('registerTab');if(tab==='login'){loginForm.style.display='block';registerForm.style.display='none';loginTab.className='btn';registerTab.className='btn btn-outline'}else{loginForm.style.display='none';registerForm.style.display='block';loginTab.className='btn btn-outline';registerTab.className='btn'}}
-async function handleLogin(event){event.preventDefault();const formData=new FormData(event.target);try{const data=await apiRequest('/auth/login',{method:'POST',body:JSON.stringify({email:formData.get('email'),password:formData.get('password')})});state.user=data.user;state.user.token=data.token;localStorage.setItem('qorix_user',JSON.stringify(state.user));updateAuthUI();showToast('Login successful');navigate('home')}catch(error){console.error('Error:',error)}}
-async function handleRegister(event){event.preventDefault();const formData=new FormData(event.target);try{const data=await apiRequest('/auth/register',{method:'POST',body:JSON.stringify({name:formData.get('name'),email:formData.get('email'),phone:formData.get('phone'),password:formData.get('password')})});state.user=data.user;state.user.token=data.token;localStorage.setItem('qorix_user',JSON.stringify(state.user));updateAuthUI();showToast('Account created 🎉');navigate('home')}catch(error){console.error('Error:',error)}}
-function handleLogout(){state.user=null;localStorage.removeItem('qorix_user');updateAuthUI();showToast('Logged out');navigate('home')}
-async function updateProfile(event){event.preventDefault();const formData=new FormData(event.target);try{const data=await apiRequest('/auth/profile',{method:'PUT',body:JSON.stringify({name:formData.get('name'),email:formData.get('email'),phone:formData.get('phone')})});state.user={...state.user,...data.user};localStorage.setItem('qorix_user',JSON.stringify(state.user));showToast('Updated')}catch(error){console.error('Error:',error)}}
-async function submitOrder(event){event.preventDefault();const formData=new FormData(event.target);const total=state.cart.reduce((s,i)=>s+i.price*i.quantity,0);const orderData={customer:{name:formData.get('name'),email:formData.get('email'),phone:formData.get('phone'),city:'-',district:'-',address:'',notes:formData.get('notes')},items:state.cart.map(item=>({productId:item._id,name:item.name,image:item.images[0],quantity:item.quantity,price:item.price})),subtotal:total,shipping:0,discount:0,couponCode:null,total:total,paymentMethod:'cod'};try{const result=await apiRequest('/orders',{method:'POST',body:JSON.stringify(orderData)});state.cart=[];saveCart();updateCartUI();showOrderSuccessModal(result.order)}catch(error){console.error('Error:',error)}}
-function showOrderSuccessModal(order){const modal=document.getElementById('modal');const modalContent=document.getElementById('modalContent');const orderId=order?.orderId||'';modalContent.innerHTML=`<div style="text-align:center;padding:30px 20px"><div style="width:90px;height:90px;background:var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 20px"><i class="fas fa-check" style="font-size:45px;color:var(--white)"></i></div><h2 style="font-family:'Tajawal';margin-bottom:12px;color:var(--gold)">${t('orderSuccess')}</h2><p style="color:var(--gray);margin-bottom:15px;font-size:15px">${t('orderReceived')}</p><div style="background:var(--dark);border:1px solid var(--gold);border-radius:8px;padding:12px;margin-bottom:15px"><p style="color:var(--gray);font-size:13px;margin-bottom:5px">${t('orderNumber')}</p><p style="color:var(--gold);font-size:20px;font-weight:900;font-family:monospace;margin:0">${orderId}</p></div><p style="color:var(--white);font-size:15px;font-weight:600;margin-bottom:20px">${t('waitSupport')}</p><p style="color:var(--gray);font-size:13px;margin-bottom:20px">${t('contactWithin24')}</p><div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><a href="https://wa.me/${PHONE}?text=${encodeURIComponent('Hello Qorix 👋\n\nOrder: '+orderId+'\n\nPlease contact me')}" target="_blank" class="btn" style="background:#25d366"><i class="fab fa-whatsapp"></i> ${t('contactWhatsApp')}</a><button class="btn btn-outline" onclick="closeModal();navigate('home')">${t('backHome')}</button></div></div>`;modal.classList.add('active')}
+window.addEventListener('load',()=>{if(token&&adminUser){showDash();loadAll()}else{showLogin()}});
+function showLogin(){document.getElementById('loginWrap').style.display='flex';document.getElementById('dashWrap').classList.remove('active')}
+function showDash(){document.getElementById('loginWrap').style.display='none';document.getElementById('dashWrap').classList.add('active');document.getElementById('adminName').textContent=adminUser?.name||'Admin'}
+async function api(ep,opt={}){const r=await fetch(API+ep,{...opt,headers:{'Content-Type':'application/json','Authorization':'Bearer '+token,...(opt.headers||{})}});const d=await r.json();if(!r.ok)throw new Error(d.message||'خطأ');return d}
+function showToast(m,t='success'){const c=document.getElementById('toastContainer');const d=document.createElement('div');d.className='toast '+t;d.innerHTML=`<i class="fas fa-${t==='success'?'check-circle':'exclamation-circle'}"></i><span>${m}</span>`;c.appendChild(d);setTimeout(()=>{d.style.opacity='0';setTimeout(()=>d.remove(),300)},3000)}
+async function handleLogin(e){e.preventDefault();try{const d=await api('/auth/login',{method:'POST',body:JSON.stringify({email:document.getElementById('loginEmail').value,password:document.getElementById('loginPass').value})});if(d.user.role!=='admin'){showToast('هذا الحساب ليس أدمن','error');return}token=d.token;adminUser=d.user;localStorage.setItem('qorix_admin_token',token);localStorage.setItem('qorix_admin_user',JSON.stringify(adminUser));showDash();loadAll();showToast('أهلاً '+adminUser.name)}catch(err){showToast(err.message,'error')}}
+function adminLogout(){token=null;adminUser=null;localStorage.removeItem('qorix_admin_token');localStorage.removeItem('qorix_admin_user');showLogin()}
+function switchTab(tab,el){document.querySelectorAll('.sidebar-nav li').forEach(l=>l.classList.remove('active'));if(el)el.classList.add('active');const t={dashboard:'نظرة عامة',orders:'الطلبات',products:'الحسابات',categories:'التصنيفات',users:'العملاء',coupons:'كوبونات',messages:'الرسائل',newsletter:'النشرة',settings:'الإعدادات'};document.getElementById('pageTitle').textContent=t[tab]||tab;if(tab==='dashboard')renderDashboard();if(tab==='orders')renderOrders();if(tab==='products')renderProducts();if(tab==='categories')renderCategories();if(tab==='users')renderUsers();if(tab==='coupons')renderCoupons();if(tab==='messages')renderMessages();if(tab==='newsletter')renderNewsletter();if(tab==='settings')renderSettings();if(window.innerWidth<=992)document.getElementById('sidebar').classList.remove('active')}
+function statusBadge(s){const m={pending:['قيد المراجعة','pending'],processing:['قيد التجهيز','processing'],shipped:['تم الشحن','shipped'],delivered:['مكتمل','delivered'],cancelled:['ملغي','cancelled']};const [txt,c]=m[s]||['غير معروف','pending'];return `<span class="status-badge status-${c}">${txt}</span>`}
 function closeModal(){document.getElementById('modal').classList.remove('active')}
-function viewOrderDetails(orderId){navigate('order-status',orderId)}
-async function submitContact(event){event.preventDefault();const formData=new FormData(event.target);try{await apiRequest('/contact',{method:'POST',body:JSON.stringify({name:formData.get('name'),email:formData.get('email'),subject:formData.get('subject'),message:formData.get('message')})});showToast('Sent');event.target.reset()}catch(error){console.error('Error:',error)}}
-function filterByCategory(catSlug){const cat=state.categories.find(c=>c.slug===catSlug||c._id===catSlug);if(cat){state.filters.category=cat._id;navigate('shop');setTimeout(()=>renderShopProducts(),200)}}
-function viewProduct(product){navigate('product',product)}
-async function loadMyOrdersTrack(){if(!state.user)return;try{const data=await apiRequest('/orders/my');renderMyOrdersList(data.orders||[])}catch(error){}}
-function renderMyOrdersList(orders){const el=document.getElementById('myOrdersList');if(!el)return;if(orders.length===0){el.innerHTML=`<div style="text-align:center;padding:50px 20px;background:var(--dark-light);border:1px solid var(--gray-light);border-radius:12px"><i class="fas fa-box-open" style="font-size:70px;color:var(--gray-light);margin-bottom:15px"></i><h2 style="margin-bottom:15px;color:var(--white)">${t('noOrders')}</h2><button class="btn" onclick="navigate('shop')">${t('browseAccounts')}</button></div>`;return}const statusColors={'pending':'#f59e0b','processing':'#3b82f6','shipped':'#a855f7','delivered':'#10b981','cancelled':'#ef4444'};const statusText={'pending':'Pending','processing':'Processing','shipped':'Shipped','delivered':'Delivered','cancelled':'Cancelled'};el.innerHTML=orders.map(order=>`<div style="background:var(--dark-light);border:1px solid var(--gray-light);border-radius:12px;padding:20px;margin-bottom:15px;cursor:pointer" onclick="viewMyOrder('${order._id}')"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:10px"><div><h3 style="color:var(--white);margin-bottom:3px;font-size:16px">Order #${order.orderId}</h3><p style="color:var(--gray);font-size:12px">📅 ${new Date(order.createdAt).toLocaleDateString('en-EG')}</p></div><span style="background:${statusColors[order.status]};color:white;padding:5px 14px;border-radius:18px;font-size:12px;font-weight:700">${statusText[order.status]}</span></div><div style="display:flex;gap:10px;flex-wrap:wrap;padding-top:12px;border-top:1px solid var(--gray-light)">${order.items.map(item=>`<div style="display:flex;align-items:center;gap:8px;background:var(--dark);padding:6px 10px;border-radius:6px"><img src="${item.image}" style="width:35px;height:35px;object-fit:cover;border-radius:5px"><span style="color:var(--white);font-size:12px">${item.name}</span><span style="color:var(--gold);font-size:12px;font-weight:700">×${item.quantity}</span></div>`).join('')}</div><div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding-top:12px;border-top:1px solid var(--gray-light)"><span style="color:var(--gray);font-size:13px">${order.items.length} items</span><span style="font-size:18px;font-weight:900;color:var(--gold)">$${order.total}</span></div></div>`).join('')}
-function viewMyOrder(orderId){navigate('order-status',orderId)}
-function showManualTrack(){const el=document.getElementById('myOrdersList');el.innerHTML=`<div style="background:var(--dark-light);border:1px solid var(--gray-light);padding:30px;border-radius:12px;margin-top:15px;text-align:center"><h3 style="color:var(--gold);margin-bottom:15px">${t('trackByNumber')}</h3><form onsubmit="trackOrder(event)"><input type="text" id="trackOrderId" placeholder="${t('orderIdPlaceholder')}" required style="width:100%;padding:12px;background:var(--dark);border:2px solid var(--gray-light);border-radius:8px;color:var(--white);font-family:'Cairo';font-size:14px;margin-bottom:10px;text-align:center"><button type="submit" class="btn btn-block"><i class="fas fa-search"></i> ${t('track')}</button></form><div id="trackResult" style="margin-top:12px"></div></div>`}
-function toggleFaq(el){el.classList.toggle('active');el.nextElementSibling.classList.toggle('active')}
-function renderNav(){const nav=document.getElementById('mainNav');if(!nav)return;const lang=localStorage.getItem('lang')||'ar';if(lang==='en'){nav.innerHTML=`<a onclick="navigate('home')">Home</a><a onclick="navigate('shop')">Accounts</a><a onclick="filterByCategory('free-fire')">Free Fire</a><a onclick="filterByCategory('pubg')">PUBG</a><a onclick="filterByCategory('roblox')">Roblox</a><a onclick="navigate('sell')">Sell</a><a onclick="navigate('about')">About</a><a onclick="navigate('faq')">FAQ</a><a onclick="navigate('contact')">Contact</a>`}else{nav.innerHTML=`<a onclick="navigate('home')">الرئيسية</a><a onclick="navigate('shop')">الحسابات</a><a onclick="filterByCategory('free-fire')">فري فاير</a><a onclick="filterByCategory('pubg')">ببجي</a><a onclick="filterByCategory('roblox')">روبلوكس</a><a onclick="navigate('sell')">بيع حسابك</a><a onclick="navigate('about')">من نحن</a><a onclick="navigate('faq')">FAQ</a><a onclick="navigate('contact')">تواصل معنا</a>`}}
+
+async function loadAll(){try{const [orders,products,categories,users,coupons,messages,newsletter]=await Promise.all([api('/admin/orders').catch(()=>({orders:[]})),api('/products').catch(()=>({products:[]})),api('/categories').catch(()=>({categories:[]})),api('/admin/users').catch(()=>({users:[]})),api('/coupons').catch(()=>({coupons:[]})),api('/contact').catch(()=>({messages:[]})),api('/newsletter').catch(()=>({subscribers:[]}))]);allOrders=orders.orders||[];allProducts=products.products||[];allCategories=categories.categories||[];allUsers=users.users||[];allCoupons=coupons.coupons||[];allMessages=messages.messages||[];allSubscribers=newsletter.subscribers||[];renderDashboard()}catch(e){console.error(e)}}
+
+function renderDashboard(){const c=document.getElementById('tabContent');c.innerHTML=`<div class="stats-grid">
+<div class="stat-card"><div class="stat-icon gold"><i class="fas fa-box"></i></div><div class="stat-value">${allOrders.length}</div><div class="stat-label">إجمالي الطلبات</div></div>
+<div class="stat-card"><div class="stat-icon orange"><i class="fas fa-clock"></i></div><div class="stat-value">${allOrders.filter(o=>o.status==='pending').length}</div><div class="stat-label">قيد المراجعة</div></div>
+<div class="stat-card"><div class="stat-icon green"><i class="fas fa-check-circle"></i></div><div class="stat-value">${allOrders.filter(o=>o.status==='delivered').length}</div><div class="stat-label">مكتملة</div></div>
+<div class="stat-card"><div class="stat-icon green"><i class="fas fa-money-bill"></i></div><div class="stat-value">$${allOrders.filter(o=>o.status!=='cancelled').reduce((s,o)=>s+(o.total||0),0).toFixed(2)}</div><div class="stat-label">الإيرادات</div></div>
+<div class="stat-card"><div class="stat-icon gold"><i class="fas fa-users"></i></div><div class="stat-value">${allUsers.length}</div><div class="stat-label">العملاء</div></div>
+<div class="stat-card"><div class="stat-icon blue"><i class="fas fa-gamepad"></i></div><div class="stat-value">${allProducts.length}</div><div class="stat-label">الحسابات</div></div>
+</div>
+<div class="panel"><div class="panel-header"><h3>🎮 أحدث الطلبات</h3><button class="btn btn-sm" onclick="switchTab('orders',document.querySelectorAll('.sidebar-nav li')[1])">عرض الكل</button></div><div class="table-wrap"><table><thead><tr><th>الرقم</th><th>العميل</th><th>الإجمالي</th><th>الحالة</th><th>التاريخ</th></tr></thead><tbody>${allOrders.slice(0,5).map(o=>`<tr><td class="order-id">${o.orderId}</td><td>${o.customer?.name||'-'}</td><td>$${o.total}</td><td>${statusBadge(o.status)}</td><td>${new Date(o.createdAt).toLocaleDateString('ar-EG')}</td></tr>`).join('')||'<tr><td colspan="5" style="text-align:center;color:var(--gray)">لا توجد طلبات</td></tr>'}</tbody></table></div></div>`}
+
+function renderOrders(){const c=document.getElementById('tabContent');c.innerHTML=`<div class="panel"><div class="panel-header"><h3>🎮 جميع الطلبات</h3><div class="filter-row"><input type="text" id="orderSearch" placeholder="بحث..." oninput="filterOrders()"><select id="statusFilter" onchange="filterOrders()"><option value="">كل الحالات</option><option value="pending">قيد المراجعة</option><option value="processing">قيد التجهيز</option><option value="shipped">تم الشحن</option><option value="delivered">مكتمل</option><option value="cancelled">ملغي</option></select></div></div><div class="table-wrap"><table><thead><tr><th>الرقم</th><th>العميل</th><th>الحساب</th><th>الإجمالي</th><th>التاريخ</th><th>الحالة</th><th>إجراءات</th></tr></thead><tbody id="ordersTable"></tbody></table></div></div>`;filterOrders()}
+function filterOrders(){const s=(document.getElementById('orderSearch')?.value||'').toLowerCase();const st=document.getElementById('statusFilter')?.value||'';const t=document.getElementById('ordersTable');if(!t)return;const f=allOrders.filter(o=>(!st||o.status===st)&&(!s||o.orderId.toLowerCase().includes(s)||o.customer?.name?.toLowerCase().includes(s)));t.innerHTML=f.length?f.map(o=>`<tr><td class="order-id">${o.orderId}</td><td>${o.customer?.name||'-'}<br><small style="color:var(--gray)">${o.customer?.email||''}</small></td><td>${o.items?.map(i=>i.name).join(', ')||'-'}</td><td style="color:var(--gold);font-weight:700">$${o.total}</td><td>${new Date(o.createdAt).toLocaleDateString('ar-EG')}</td><td>${statusBadge(o.status)}</td><td><button class="btn btn-sm" onclick="viewOrder('${o._id}')"><i class="fas fa-eye"></i></button></td></tr>`).join(''):'<tr><td colspan="7" style="text-align:center;color:var(--gray)">لا توجد نتائج</td></tr>'}
+async function viewOrder(id){try{const o=allOrders.find(x=>x._id===id);if(!o){showToast('الطلب غير موجود','error');return}const m=document.getElementById('modalContent');m.innerHTML=`<div class="modal-header"><h2>طلب #${o.orderId}</h2><button class="close-btn" onclick="closeModal()">✕</button></div>
+<div class="detail-row"><span class="detail-label">الحالة</span><span>${statusBadge(o.status)}</span></div>
+<div class="detail-row"><span class="detail-label">العميل</span><span class="detail-value">${o.customer?.name}</span></div>
+<div class="detail-row"><span class="detail-label">البريد</span><span class="detail-value">${o.customer?.email}</span></div>
+<div class="detail-row"><span class="detail-label">الهاتف</span><span class="detail-value">${o.customer?.phone}</span></div>
+<div class="detail-row"><span class="detail-label">التاريخ</span><span class="detail-value">${new Date(o.createdAt).toLocaleString('ar-EG')}</span></div>
+<div style="margin:15px 0"><h4 style="color:var(--gold);margin-bottom:10px">الحسابات:</h4>${o.items.map(i=>`<div style="display:flex;gap:12px;padding:10px;background:var(--dark);border-radius:8px;margin-bottom:8px"><img src="${i.image}" style="width:45px;height:45px;object-fit:cover;border-radius:6px"><div style="flex:1"><strong>${i.name}</strong><br><small style="color:var(--gray)">${i.quantity} × $${i.price}</small></div></div>`).join('')}</div>
+<div class="detail-row" style="font-size:18px"><span>الإجمالي:</span><span class="detail-value" style="color:var(--gold)">$${o.total}</span></div>
+<div style="margin-top:15px"><label style="display:block;margin-bottom:8px;color:var(--gray)">تغيير الحالة:</label><div style="display:flex;gap:6px;flex-wrap:wrap">${['pending','processing','shipped','delivered','cancelled'].map(s=>`<button class="btn btn-sm ${o.status===s?'':'btn-outline'}" onclick="updateStatus('${o._id}','${s}')">${statusBadge(s).replace(/class="[^"]*"/,'')}</button>`).join('')}</div></div>`;document.getElementById('modal').classList.add('active')}catch(e){showToast(e.message,'error')}}
+async function updateStatus(id,status){try{await api('/admin/orders/'+id+'/status',{method:'PUT',body:JSON.stringify({status})});showToast('تم تحديث الحالة');const o=allOrders.find(x=>x._id===id);if(o)o.status=status;renderOrders();renderDashboard()}catch(e){showToast(e.message,'error')}}
+
+function renderProducts(){const c=document.getElementById('tabContent');c.innerHTML=`<div class="panel"><div class="panel-header"><h3>🎮 الحسابات (${allProducts.length})</h3><button class="btn btn-sm" onclick="showProductForm()"><i class="fas fa-plus"></i> إضافة</button></div><div class="table-wrap"><table><thead><tr><th>الصورة</th><th>الاسم</th><th>السعر</th><th>القديم</th><th>التصنيف</th><th>إجراءات</th></tr></thead><tbody>${allProducts.map(p=>{const cat=allCategories.find(c=>c._id===p.categoryId);return`<tr><td><img src="${p.images?.[0]||''}"></td><td>${p.name}</td><td style="color:var(--gold);font-weight:700">$${p.price}</td><td style="color:var(--gray);text-decoration:line-through">$${p.oldPrice||'-'}</td><td>${cat?.name||'-'}</td><td><button class="btn btn-sm btn-outline" onclick="showProductForm('${p._id}')"><i class="fas fa-edit"></i></button> <button class="btn btn-sm btn-danger" onclick="deleteProduct('${p._id}')"><i class="fas fa-trash"></i></button></td></tr>`}).join('')||'<tr><td colspan="6" style="text-align:center;color:var(--gray)">لا توجد حسابات</td></tr>'}</tbody></table></div></div>`}
+async function showProductForm(id=null){const m=document.getElementById('modalContent');let p={name:'',price:0,oldPrice:0,description:'',categoryId:'',badge:'',stock:999,features:[],note:''};if(id){const prod=allProducts.find(x=>x._id===id);if(prod)p={...prod}}m.innerHTML=`<div class="modal-header"><h2>${id?'تعديل':'إضافة'} حساب</h2><button class="close-btn" onclick="closeModal()">✕</button></div>
+<form onsubmit="saveProduct(event,'${id||''}')">
+<div class="form-group"><label>الاسم *</label><input type="text" name="name" value="${p.name}" required></div>
+<div class="form-group"><label>السعر *</label><input type="number" name="price" value="${p.price}" required min="0" step="0.01"></div>
+<div class="form-group"><label>السعر القديم</label><input type="number" name="oldPrice" value="${p.oldPrice||0}" min="0" step="0.01"></div>
+<div class="form-group"><label>الوصف *</label><textarea name="description" rows="2" required>${p.description||''}</textarea></div>
+<div class="form-group"><label>رابط الصورة *</label><input type="url" name="image" value="${p.images?.[0]||''}" required></div>
+<div class="form-group"><label>التصنيف</label><select name="categoryId"><option value="">-- اختر --</option>${allCategories.map(c=>`<option value="${c._id}" ${p.categoryId===c._id?'selected':''}>${c.name}</option>`).join('')}</select></div>
+<div class="form-group"><label>الشارة</label><select name="badge"><option value="" ${!p.badge?'selected':''}>بدون</option><option value="new" ${p.badge==='new'?'selected':''}>جديد</option><option value="sale" ${p.badge==='sale'?'selected':''}>خصم</option><option value="best" ${p.badge==='best'?'selected':''}>الأكثر مبيعاً</option></select></div>
+<div class="form-group"><label>المخزون</label><input type="number" name="stock" value="${p.stock||999}" min="0"></div>
+<button type="submit" class="btn" style="width:100%">${id?'حفظ':'إضافة'}</button>
+</form>`;document.getElementById('modal').classList.add('active')}
+async function saveProduct(e,id){e.preventDefault();const fd=new FormData(e.target);const data={name:fd.get('name'),price:parseFloat(fd.get('price')),oldPrice:parseFloat(fd.get('oldPrice'))||0,description:fd.get('description'),images:[fd.get('image')],categoryId:fd.get('categoryId')||undefined,stock:parseInt(fd.get('stock')),badge:fd.get('badge')};try{if(id){await api('/products/'+id,{method:'PUT',body:JSON.stringify(data)});showToast('تم التحديث')}else{await api('/products',{method:'POST',body:JSON.stringify(data)});showToast('تمت الإضافة')}closeModal();await loadAll();renderProducts()}catch(err){showToast(err.message,'error')}}
+async function deleteProduct(id){if(!confirm('حذف هذا الحساب؟'))return;try{await api('/products/'+id,{method:'DELETE'});showToast('تم الحذف');await loadAll();renderProducts()}catch(e){showToast(e.message,'error')}}
+
+function renderCategories(){const c=document.getElementById('tabContent');c.innerHTML=`<div class="panel"><div class="panel-header"><h3>🏷️ التصنيفات (${allCategories.length})</h3><button class="btn btn-sm" onclick="showCategoryForm()"><i class="fas fa-plus"></i> إضافة</button></div><div class="table-wrap"><table><thead><tr><th>الصورة</th><th>الاسم</th><th>Slug</th><th>إجراءات</th></tr></thead><tbody>${allCategories.map(cat=>`<tr><td><img src="${cat.image||''}"></td><td>${cat.name}</td><td style="font-family:monospace;color:var(--gold)">${cat.slug||'-'}</td><td><button class="btn btn-sm btn-outline" onclick="showCategoryForm('${cat._id}')"><i class="fas fa-edit"></i></button> <button class="btn btn-sm btn-danger" onclick="deleteCategory('${cat._id}')"><i class="fas fa-trash"></i></button></td></tr>`).join('')||'<tr><td colspan="4" style="text-align:center;color:var(--gray)">لا توجد تصنيفات</td></tr>'}</tbody></table></div></div>`}
+async function showCategoryForm(id=null){const m=document.getElementById('modalContent');let cat={name:'',slug:'',description:'',image:''};if(id){const c=allCategories.find(x=>x._id===id);if(c)cat={...c}}m.innerHTML=`<div class="modal-header"><h2>${id?'تعديل':'إضافة'} تصنيف</h2><button class="close-btn" onclick="closeModal()">✕</button></div>
+<form onsubmit="saveCategory(event,'${id||''}')">
+<div class="form-group"><label>الاسم *</label><input type="text" name="name" value="${cat.name}" required></div>
+<div class="form-group"><label>Slug *</label><input type="text" name="slug" value="${cat.slug||''}" required></div>
+<div class="form-group"><label>الوصف</label><textarea name="description" rows="2">${cat.description||''}</textarea></div>
+<div class="form-group"><label>رابط الصورة *</label><input type="url" name="image" value="${cat.image||''}" required></div>
+<button type="submit" class="btn" style="width:100%">${id?'حفظ':'إضافة'}</button>
+</form>`;document.getElementById('modal').classList.add('active')}
+async function saveCategory(e,id){e.preventDefault();const fd=new FormData(e.target);const data={name:fd.get('name'),slug:fd.get('slug'),description:fd.get('description'),image:fd.get('image')};try{if(id){await api('/categories/'+id,{method:'PUT',body:JSON.stringify(data)});showToast('تم التحديث')}else{await api('/categories',{method:'POST',body:JSON.stringify(data)});showToast('تمت الإضافة')}closeModal();await loadAll();renderCategories()}catch(err){showToast(err.message,'error')}}
+async function deleteCategory(id){if(!confirm('حذف هذا التصنيف؟'))return;try{await api('/categories/'+id,{method:'DELETE'});showToast('تم الحذف');await loadAll();renderCategories()}catch(e){showToast(e.message,'error')}}
+
+function renderUsers(){const c=document.getElementById('tabContent');c.innerHTML=`<div class="panel"><div class="panel-header"><h3>👥 العملاء (${allUsers.length})</h3></div><div class="table-wrap"><table><thead><tr><th>الاسم</th><th>البريد</th><th>الهاتف</th><th>الدور</th><th>التسجيل</th></tr></thead><tbody>${allUsers.map(u=>`<tr><td>${u.name}</td><td>${u.email}</td><td>${u.phone||'-'}</td><td>${u.role==='admin'?'<span style="color:var(--gold)">أدمن</span>':'عميل'}</td><td>${new Date(u.createdAt).toLocaleDateString('ar-EG')}</td></tr>`).join('')||'<tr><td colspan="5" style="text-align:center;color:var(--gray)">لا يوجد عملاء</td></tr>'}</tbody></table></div></div>`}
+
+function renderCoupons(){const c=document.getElementById('tabContent');c.innerHTML=`<div class="panel"><div class="panel-header"><h3>🎟️ كوبونات (${allCoupons.length})</h3><button class="btn btn-sm" onclick="showCouponForm()"><i class="fas fa-plus"></i> إضافة</button></div><div class="table-wrap"><table><thead><tr><th>الكود</th><th>النوع</th><th>القيمة</th><th>الاستخدامات</th><th>الحالة</th><th>إجراءات</th></tr></thead><tbody>${allCoupons.map(c=>`<tr><td><strong style="color:var(--gold)">${c.code}</strong></td><td>${c.type==='percentage'?'%':'مبلغ'}</td><td>${c.value}${c.type==='percentage'?'%':' $'}</td><td>${c.usedCount||0}/${c.usageLimit||'∞'}</td><td>${c.isActive?'<span style="color:var(--success)">نشط</span>':'<span style="color:var(--error)">معطل</span>'}</td><td><button class="btn btn-sm btn-danger" onclick="deleteCoupon('${c._id}')"><i class="fas fa-trash"></i></button></td></tr>`).join('')||'<tr><td colspan="6" style="text-align:center;color:var(--gray)">لا توجد كوبونات</td></tr>'}</tbody></table></div></div>`}
+async function showCouponForm(){const m=document.getElementById('modalContent');m.innerHTML=`<div class="modal-header"><h2>إضافة كوبون</h2><button class="close-btn" onclick="closeModal()">✕</button></div>
+<form onsubmit="saveCoupon(event)">
+<div class="form-group"><label>الكود *</label><input type="text" name="code" required style="text-transform:uppercase"></div>
+<div class="form-group"><label>النوع *</label><select name="type" required><option value="percentage">نسبة مئوية (%)</option><option value="fixed">مبلغ ثابت ($)</option></select></div>
+<div class="form-group"><label>القيمة *</label><input type="number" name="value" required min="1" step="0.01"></div>
+<div class="form-group"><label>الحد الأدنى للطلب ($)</label><input type="number" name="minOrder" min="0" value="0" step="0.01"></div>
+<div class="form-group"><label>الحد الأقصى للاستخدام</label><input type="number" name="usageLimit" min="1" value="1000"></div>
+<button type="submit" class="btn" style="width:100%">إضافة</button>
+</form>`;document.getElementById('modal').classList.add('active')}
+async function saveCoupon(e){e.preventDefault();const fd=new FormData(e.target);const data={code:fd.get('code').toUpperCase(),type:fd.get('type'),value:parseFloat(fd.get('value')),minOrder:parseFloat(fd.get('minOrder'))||0,usageLimit:parseInt(fd.get('usageLimit'))||1000,usedCount:0,isActive:true,expiryDate:'2027-12-31'};try{await api('/coupons',{method:'POST',body:JSON.stringify(data)});showToast('تمت إضافة الكوبون');closeModal();await loadAll();renderCoupons()}catch(err){showToast(err.message,'error')}}
+async function deleteCoupon(id){if(!confirm('حذف هذا الكوبون؟'))return;try{await api('/coupons/'+id,{method:'DELETE'});showToast('تم الحذف');await loadAll();renderCoupons()}catch(e){showToast(e.message,'error')}}
+
+function renderMessages(){const c=document.getElementById('tabContent');c.innerHTML=`<div class="panel"><div class="panel-header"><h3>💬 الرسائل (${allMessages.length})</h3></div><div class="table-wrap"><table><thead><tr><th>الاسم</th><th>البريد</th><th>الموضوع</th><th>الرسالة</th><th>التاريخ</th></tr></thead><tbody>${allMessages.map(m=>`<tr><td>${m.name||'-'}</td><td>${m.email||'-'}</td><td>${m.subject||'-'}</td><td style="max-width:250px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${m.message||''}">${m.message||'-'}</td><td>${m.createdAt?new Date(m.createdAt).toLocaleDateString('ar-EG'):'-'}</td></tr>`).join('')||'<tr><td colspan="5" style="text-align:center;color:var(--gray)">لا توجد رسائل</td></tr>'}</tbody></table></div></div>`}
+
+function renderNewsletter(){const c=document.getElementById('tabContent');c.innerHTML=`<div class="stats-grid" style="margin-bottom:20px"><div class="stat-card"><div class="stat-icon blue"><i class="fas fa-envelope"></i></div><div class="stat-value">${allSubscribers.length}</div><div class="stat-label">إجمالي المشتركين</div></div></div><div class="panel"><div class="panel-header"><h3>📧 قائمة المشتركين</h3></div><div class="table-wrap"><table><thead><tr><th>#</th><th>البريد الإلكتروني</th><th>التاريخ</th></tr></thead><tbody>${allSubscribers.map((s,i)=>`<tr><td>${i+1}</td><td>${s.email}</td><td>${s.createdAt?new Date(s.createdAt).toLocaleDateString('ar-EG'):'-'}</td></tr>`).join('')||'<tr><td colspan="3" style="text-align:center;color:var(--gray)">لا يوجد مشتركون</td></tr>'}</tbody></table></div></div>`}
+
+function renderSettings(){const c=document.getElementById('tabContent');c.innerHTML=`<div class="panel"><div class="panel-header"><h3>⚙️ إعدادات الحساب</h3></div><form onsubmit="saveSettings(event)"><div class="form-group"><label>الاسم</label><input type="text" id="setName" value="${adminUser?.name||''}"></div><div class="form-group"><label>البريد الإلكتروني</label><input type="email" id="setEmail" value="${adminUser?.email||''}"></div><div class="form-group"><label>كلمة المرور الجديدة (اتركها فارغة لو مش عايز تغيرها)</label><input type="password" id="setPass" minlength="6" placeholder="••••••"></div><button type="submit" class="btn"><i class="fas fa-save"></i> حفظ التغييرات</button></form></div>`}
+async function saveSettings(e){e.preventDefault();try{const body={name:document.getElementById('setName').value,email:document.getElementById('setEmail').value};const pass=document.getElementById('setPass').value;if(pass)body.password=pass;const d=await api('/auth/profile',{method:'PUT',body:JSON.stringify(body)});adminUser={...adminUser,...d.user};localStorage.setItem('qorix_admin_user',JSON.stringify(adminUser));document.getElementById('adminName').textContent=adminUser.name;showToast('تم حفظ الإعدادات')}catch(err){showToast(err.message,'error')}}
+
+document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
 </script>
 </body>
 </html>
