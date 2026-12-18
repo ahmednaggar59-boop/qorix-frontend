@@ -3,17 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Qorix | لوحة التحكم المتكاملة</title>
-<link rel="icon" type="image/png" href="https://i.postimg.cc/6385jq9S/Whats-App-Image-2026-12-17-at-7-03-18-PM.jpg">
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<title>Qorix | لوحة التحكم</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Tajawal:wght@400;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <style>
-:root{--gold:#c9a961;--gold-dark:#a8873f;--gold-light:#e8d5a3;--dark:#0a0a0a;--dark-light:#1a1a1a;--card:#141414;--white:#fff;--gray:#888;--gray-light:#2a2a2a;--success:#10b981;--error:#ef4444;--warning:#f59e0b;--info:#3b82f6}
+:root{--gold:#c9a961;--gold-dark:#a8873f;--gold-light:#e8d5a3;--dark:#0a0a0a;--dark-light:#1a1a1a;--card:#141414;--white:#fff;--gray:#888;--gray-light:#2a2a2a;--success:#10b981;--error:#ef4444;--warning:#f59e0b;--info:#3b82f6;--shadow:0 4px 30px rgba(201,169,97,.15);--transition:all .3s ease}
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:'Cairo',sans-serif;background:var(--dark);color:var(--white);min-height:100vh}
 a{text-decoration:none;color:inherit}button,input,textarea,select{font-family:'Cairo'}
 
-/* LOGIN */
+/* Login */
 .login-page{min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--dark),#1a1008)}
 .login-box{background:var(--card);border:1px solid var(--gold);border-radius:20px;padding:45px;width:100%;max-width:440px;box-shadow:0 20px 60px rgba(201,169,97,.15)}
 .login-box .logo{text-align:center;font-size:32px;font-weight:900;color:var(--gold);margin-bottom:5px}
@@ -32,7 +31,7 @@ a{text-decoration:none;color:inherit}button,input,textarea,select{font-family:'C
 .err-msg{background:rgba(239,68,68,.1);border:1px solid var(--error);color:var(--error);padding:14px;border-radius:10px;margin-bottom:20px;font-size:13px;display:none;text-align:center}
 .err-msg.show{display:block}
 
-/* LAYOUT */
+/* Layout */
 .admin-layout{display:flex;min-height:100vh}
 .sidebar{width:260px;background:var(--dark-light);border-left:1px solid rgba(201,169,97,.3);padding:20px 0;position:fixed;right:0;top:0;bottom:0;overflow-y:auto;z-index:10}
 .sidebar .brand{text-align:center;padding:20px 20px 25px;border-bottom:1px solid var(--gray-light);margin-bottom:10px}
@@ -50,7 +49,7 @@ a{text-decoration:none;color:inherit}button,input,textarea,select{font-family:'C
 .user-badge{display:flex;align-items:center;gap:12px;background:var(--card);padding:8px 16px;border-radius:10px;border:1px solid var(--gray-light)}
 .user-badge .avatar{width:36px;height:36px;border-radius:50%;background:var(--gold);color:var(--dark);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:14px}
 
-/* STATS & TABLES */
+/* Stats & Tables */
 .stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;margin-bottom:30px}
 .stat-card{background:var(--card);border:1px solid var(--gray-light);border-radius:14px;padding:24px;transition:all .3s}
 .stat-card:hover{border-color:var(--gold);transform:translateY(-3px)}
@@ -80,7 +79,7 @@ tr:hover td{background:rgba(201,169,97,.04)}
 .toast.success{background:var(--success);color:#fff}
 .toast.error{background:var(--error);color:#fff}
 
-/* MODALS */
+/* Modals */
 .modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:1000;align-items:center;justify-content:center;padding:20px}
 .modal-overlay.show{display:flex}
 .modal-box{background:var(--card);border:1px solid var(--gold);border-radius:16px;width:100%;max-width:600px;max-height:90vh;overflow-y:auto;animation:modalIn .3s ease}
@@ -115,15 +114,13 @@ tr:hover td{background:rgba(201,169,97,.04)}
     <div class="brand"><div class="name">Qor<span>ix</span></div></div>
     <ul class="sidebar-menu">
       <li><a class="active" data-page="dashboard" onclick="showPage('dashboard',this)"><i class="fas fa-home"></i> الرئيسية</a></li>
-      <li><a data-page="products" onclick="showPage('products',this)"><i class="fas fa-box-open"></i> المنتجات</a></li>
+      <li><a data-page="products" onclick="showPage('products',this)"><i class="fas fa-box-open"></i> الحسابات</a></li>
       <li><a data-page="categories" onclick="showPage('categories',this)"><i class="fas fa-folder-open"></i> الأقسام</a></li>
       <li><a data-page="orders" onclick="showPage('orders',this)"><i class="fas fa-shopping-cart"></i> الطلبات</a></li>
-      <!-- ✅ صفحة طلبات بيع الحسابات -->
-      <li><a data-page="sell-requests" onclick="showPage('sell-requests',this)"><i class="fas fa-hand-holding-usd"></i> طلبات البيع</a></li>
-      <!-- ✅ صفحة رسائل الزباين -->
-      <li><a data-page="messages" onclick="showPage('messages',this)"><i class="fas fa-comments"></i> رسائل الزباين</a></li>
-      <li><a data-page="users" onclick="showPage('users',this)"><i class="fas fa-users"></i> المستخدمين</a></li>
+      <li><a data-page="users" onclick="showPage('users',this)"><i class="fas fa-users"></i> العملاء</a></li>
       <li><a data-page="coupons" onclick="showPage('coupons',this)"><i class="fas fa-ticket-alt"></i> الكوبونات</a></li>
+      <li><a data-page="messages" onclick="showPage('messages',this)"><i class="fas fa-envelope"></i> الرسائل</a></li>
+      <li><a data-page="newsletter" onclick="showPage('newsletter',this)"><i class="fas fa-newspaper"></i> النشرة البريدية</a></li>
       <li style="margin-top:20px"><a onclick="logout()"><i class="fas fa-sign-out-alt"></i> خروج</a></li>
     </ul>
   </aside>
@@ -137,25 +134,25 @@ tr:hover td{background:rgba(201,169,97,.04)}
     <!-- DASHBOARD -->
     <div class="page active" id="page-dashboard">
       <div class="stats-grid">
-        <div class="stat-card"><div class="icon"><i class="fas fa-box-open"></i></div><div class="value" id="statProducts">-</div><div class="label">المنتجات</div></div>
+        <div class="stat-card"><div class="icon"><i class="fas fa-box-open"></i></div><div class="value" id="statProducts">-</div><div class="label">الحسابات</div></div>
         <div class="stat-card"><div class="icon"><i class="fas fa-shopping-cart"></i></div><div class="value" id="statOrders">-</div><div class="label">الطلبات</div></div>
-        <div class="stat-card"><div class="icon"><i class="fas fa-hand-holding-usd"></i></div><div class="value" id="statSellRequests">-</div><div class="label">طلبات البيع</div></div>
-        <div class="stat-card"><div class="icon"><i class="fas fa-comments"></i></div><div class="value" id="statMessages">-</div><div class="label">الرسائل</div></div>
+        <div class="stat-card"><div class="icon"><i class="fas fa-users"></i></div><div class="value" id="statUsers">-</div><div class="label">العملاء</div></div>
+        <div class="stat-card"><div class="icon"><i class="fas fa-money-bill-wave"></i></div><div class="value" id="statRevenue">$0</div><div class="label">الإيرادات</div></div>
       </div>
     </div>
 
     <!-- PRODUCTS -->
     <div class="page" id="page-products">
       <div class="table-container">
-        <div class="table-header"><h3>المنتجات</h3><button class="btn btn-sm" onclick="openProductModal()">+ إضافة</button></div>
-        <div style="overflow-x:auto"><table><thead><tr><th>#</th><th>المنتج</th><th>القسم</th><th>السعر</th><th>إجراءات</th></tr></thead><tbody id="productsTable"></tbody></table></div>
+        <div class="table-header"><h3>إدارة الحسابات</h3><button class="btn btn-sm" onclick="openProductModal()">+ إضافة</button></div>
+        <div style="overflow-x:auto"><table><thead><tr><th>#</th><th>الاسم</th><th>القسم</th><th>السعر</th><th>إجراءات</th></tr></thead><tbody id="productsTable"></tbody></table></div>
       </div>
     </div>
 
     <!-- CATEGORIES -->
     <div class="page" id="page-categories">
       <div class="table-container">
-        <div class="table-header"><h3>الأقسام</h3><button class="btn btn-sm" onclick="openCategoryModal()">+ إضافة</button></div>
+        <div class="table-header"><h3>إدارة الأقسام</h3><button class="btn btn-sm" onclick="openCategoryModal()">+ إضافة</button></div>
         <div style="overflow-x:auto"><table><thead><tr><th>#</th><th>الاسم</th><th>Slug</th><th>إجراءات</th></tr></thead><tbody id="categoriesTable"></tbody></table></div>
       </div>
     </div>
@@ -163,31 +160,15 @@ tr:hover td{background:rgba(201,169,97,.04)}
     <!-- ORDERS -->
     <div class="page" id="page-orders">
       <div class="table-container">
-        <div class="table-header"><h3>الطلبات</h3></div>
+        <div class="table-header"><h3>إدارة الطلبات</h3></div>
         <div style="overflow-x:auto"><table><thead><tr><th>رقم</th><th>العميل</th><th>المبلغ</th><th>الحالة</th><th>التاريخ</th></tr></thead><tbody id="ordersTable"></tbody></table></div>
-      </div>
-    </div>
-
-    <!-- ✅ SELL REQUESTS PAGE -->
-    <div class="page" id="page-sell-requests">
-      <div class="table-container">
-        <div class="table-header"><h3><i class="fas fa-hand-holding-usd"></i> طلبات بيع الحسابات</h3></div>
-        <div style="overflow-x:auto"><table><thead><tr><th>#</th><th>اسم البائع</th><th>نوع اللعبة</th><th>التفاصيل</th><th>السعر المطلوب</th><th>التاريخ</th><th>إجراءات</th></tr></thead><tbody id="sellRequestsTable"><tr><td colspan="7" class="empty-state"><i class="fas fa-spinner fa-spin"></i><br>جاري التحميل...</td></tr></tbody></table></div>
-      </div>
-    </div>
-
-    <!-- ✅ MESSAGES PAGE -->
-    <div class="page" id="page-messages">
-      <div class="table-container">
-        <div class="table-header"><h3><i class="fas fa-comments"></i> رسائل الزباين</h3></div>
-        <div style="overflow-x:auto"><table><thead><tr><th>#</th><th>الاسم</th><th>البريد / الهاتف</th><th>الرسالة</th><th>التاريخ</th><th>إجراءات</th></tr></thead><tbody id="messagesTable"><tr><td colspan="6" class="empty-state"><i class="fas fa-spinner fa-spin"></i><br>جاري التحميل...</td></tr></tbody></table></div>
       </div>
     </div>
 
     <!-- USERS -->
     <div class="page" id="page-users">
       <div class="table-container">
-        <div class="table-header"><h3>المستخدمين</h3></div>
+        <div class="table-header"><h3>العملاء</h3></div>
         <div style="overflow-x:auto"><table><thead><tr><th>#</th><th>الاسم</th><th>البريد</th><th>الدور</th><th>التاريخ</th></tr></thead><tbody id="usersTable"></tbody></table></div>
       </div>
     </div>
@@ -200,17 +181,33 @@ tr:hover td{background:rgba(201,169,97,.04)}
       </div>
     </div>
 
+    <!-- MESSAGES -->
+    <div class="page" id="page-messages">
+      <div class="table-container">
+        <div class="table-header"><h3>رسائل الزباين</h3></div>
+        <div style="overflow-x:auto"><table><thead><tr><th>#</th><th>الاسم</th><th>البريد</th><th>الرسالة</th><th>التاريخ</th></tr></thead><tbody id="messagesTable"></tbody></table></div>
+      </div>
+    </div>
+
+    <!-- NEWSLETTER -->
+    <div class="page" id="page-newsletter">
+      <div class="table-container">
+        <div class="table-header"><h3>المشتركين في النشرة</h3></div>
+        <div style="overflow-x:auto"><table><thead><tr><th>#</th><th>البريد الإلكتروني</th><th>التاريخ</th></tr></thead><tbody id="newsletterTable"></tbody></table></div>
+      </div>
+    </div>
+
   </main>
 </div>
 
 <!-- PRODUCT MODAL -->
 <div class="modal-overlay" id="productModal">
   <div class="modal-box">
-    <div class="modal-head"><h3 id="productModalTitle">إضافة منتج</h3><button class="modal-close" onclick="closeProductModal()">×</button></div>
+    <div class="modal-head"><h3 id="productModalTitle">إضافة حساب</h3><button class="modal-close" onclick="closeProductModal()">×</button></div>
     <div class="modal-body">
       <form id="productForm">
         <input type="hidden" id="productId">
-        <div class="form-group"><label>اسم المنتج *</label><input type="text" id="productName" required></div>
+        <div class="form-group"><label>اسم الحساب *</label><input type="text" id="productName" required></div>
         <div class="form-row"><div class="form-group"><label>السعر *</label><input type="number" id="productPrice" required step="0.01"></div><div class="form-group"><label>السعر القديم</label><input type="number" id="productOldPrice" step="0.01"></div></div>
         <div class="form-group"><label>القسم *</label><select id="productCategory" required></select></div>
         <div class="form-group"><label>رابط الصورة</label><input type="url" id="productImage"></div>
@@ -254,7 +251,7 @@ tr:hover td{background:rgba(201,169,97,.04)}
 
 <script>
 const API = 'https://velora-backend-gz1i.onrender.com/api';
-let token = localStorage.getItem('qorix_token');
+let token = localStorage.getItem('qorix_admin_token');
 const H = () => ({'Content-Type':'application/json','Authorization':'Bearer '+token});
 const $ = id => document.getElementById(id);
 const toast = (msg, type='success') => { const t=$('toast'); t.textContent=msg; t.className='toast show '+type; setTimeout(()=>t.classList.remove('show'),3000); };
@@ -266,13 +263,13 @@ $('loginForm').addEventListener('submit', async e => {
     const res = await fetch(API+'/auth/login', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({email:$('loginEmail').value, password:$('loginPassword').value})});
     const d = await res.json(); console.log('LOGIN:', d);
     const t = d.token || d.data?.token; const u = d.user || d.data?.user;
-    if(t){ token=t; localStorage.setItem('qorix_token',token); currentUser=u||{name:'Admin'}; showAdmin(); }
-    else { $('loginError').textContent=d.message||'بيانات غير صحيحة'; $('loginError').classList.add('show'); }
+    if(t && u.role === 'admin'){ token=t; localStorage.setItem('qorix_admin_token',token); currentUser=u||{name:'Admin'}; showAdmin(); }
+    else { $('loginError').textContent=d.message||'بيانات غير صحيحة أو ليس أدمن'; $('loginError').classList.add('show'); }
   } catch(e){ $('loginError').textContent='خطأ في الاتصال'; $('loginError').classList.add('show'); }
 });
 
 function showAdmin(){ $('loginPage').style.display='none'; $('adminLayout').style.display='flex'; $('userName').textContent=currentUser?.name||'Admin'; loadDashboard(); }
-function logout(){ localStorage.removeItem('qorix_token'); location.reload(); }
+function logout(){ localStorage.removeItem('qorix_admin_token'); location.reload(); }
 
 // NAVIGATION
 function showPage(page, el){
@@ -280,22 +277,21 @@ function showPage(page, el){
   $('page-'+page).classList.add('active');
   document.querySelectorAll('.sidebar-menu a[data-page]').forEach(a=>a.classList.remove('active'));
   if(el) el.classList.add('active');
-  const titles={dashboard:'لوحة التحكم',products:'المنتجات',categories:'الأقسام',orders:'الطلبات','sell-requests':'طلبات البيع',messages:'رسائل الزباين',users:'المستخدمين',coupons:'الكوبونات'};
-  $('pageTitle').innerHTML='<i class="fas fa-'+(titles[page].includes('بيع')?'hand-holding-usd':titles[page].includes('رسائل')?'comments':'home')+'"></i> '+titles[page];
+  const titles={dashboard:'لوحة التحكم',products:'الحسابات',categories:'الأقسام',orders:'الطلبات',users:'العملاء',coupons:'الكوبونات',messages:'الرسائل',newsletter:'النشرة البريدية'};
+  $('pageTitle').innerHTML='<i class="fas fa-'+(titles[page].includes('حسابات')?'box-open':titles[page].includes('أقسام')?'folder-open':titles[page].includes('طلبات')?'shopping-cart':titles[page].includes('عملاء')?'users':titles[page].includes('كوبونات')?'ticket-alt':titles[page].includes('رسائل')?'envelope':titles[page].includes('نشرة')?'newspaper':'home')+'"></i> '+titles[page];
   if(page==='products')loadProducts(); if(page==='categories')loadCategories(); if(page==='orders')loadOrders();
-  if(page==='sell-requests')loadSellRequests(); if(page==='messages')loadMessages();
-  if(page==='users')loadUsers(); if(page==='coupons')loadCoupons();
+  if(page==='users')loadUsers(); if(page==='coupons')loadCoupons(); if(page==='messages')loadMessages(); if(page==='newsletter')loadNewsletter();
 }
 
 // DASHBOARD
 async function loadDashboard(){
   try{
-    const [p,c,o]=await Promise.all([fetch(API+'/products').then(r=>r.json()),fetch(API+'/categories').then(r=>r.json()),fetch(API+'/orders',{headers:H()}).then(r=>r.json()).catch(()=>({orders:[]}))]);
+    const [p,o,u]=await Promise.all([fetch(API+'/products').then(r=>r.json()),fetch(API+'/orders',{headers:H()}).then(r=>r.json()).catch(()=>({orders:[]})),fetch(API+'/users',{headers:H()}).then(r=>r.json()).catch(()=>({users:[]}))]);
     $('statProducts').textContent=(p.products||p.data||[]).length;
     $('statOrders').textContent=(o.orders||o.data||[]).length;
-    // Mock stats for new pages since backend route might not exist yet
-    $('statSellRequests').textContent='-'; 
-    $('statMessages').textContent='-';
+    $('statUsers').textContent=(u.users||u.data||[]).length;
+    const revenue = (o.orders||o.data||[]).filter(x=>x.status!=='cancelled').reduce((s,x)=>s+(x.total||0),0);
+    $('statRevenue').textContent = '$'+revenue.toFixed(2);
   }catch(e){console.error(e);}
 }
 
@@ -323,18 +319,6 @@ $('categoryForm').addEventListener('submit',async e=>{e.preventDefault();const b
 // ORDERS
 async function loadOrders(){try{const d=await fetch(API+'/orders',{headers:H()}).then(r=>r.json());const list=d.orders||d.data||[];$('ordersTable').innerHTML=list.length?list.map(o=>`<tr><td>#${(o._id||'').slice(-6)}</td><td>${o.user?.name||'-'}</td><td>$${o.total||0}</td><td><span class="badge-status badge-pending">${o.status||'جديد'}</span></td><td>${new Date(o.createdAt).toLocaleDateString('ar')}</td></tr>`).join(''):'<tr><td colspan="5" class="empty-state">لا توجد طلبات</td></tr>';}catch(e){}}
 
-// ✅ SELL REQUESTS (Mock Data until backend route exists)
-function loadSellRequests(){
-  // TODO: Replace with API call when backend route is ready: fetch(API+'/sell-requests',{headers:H()})
-  $('sellRequestsTable').innerHTML=`<tr><td colspan="7" class="empty-state"><i class="fas fa-info-circle"></i><br>سيتم ربط هذه الصفحة بالـ Backend قريباً<br>أو يمكنك إضافة Route جديد في السيرفر</td></tr>`;
-}
-
-// ✅ MESSAGES (Mock Data until backend route exists)
-function loadMessages(){
-  // TODO: Replace with API call when backend route is ready: fetch(API+'/contact',{headers:H()})
-  $('messagesTable').innerHTML=`<tr><td colspan="6" class="empty-state"><i class="fas fa-info-circle"></i><br>سيتم ربط هذه الصفحة بالـ Backend قريباً<br>أو يمكنك إضافة Route جديد في السيرفر</td></tr>`;
-}
-
 // USERS
 async function loadUsers(){try{const d=await fetch(API+'/users',{headers:H()}).then(r=>r.json());const list=d.users||d.data||[];$('usersTable').innerHTML=list.map((u,i)=>`<tr><td>${i+1}</td><td>${u.name||'-'}</td><td>${u.email}</td><td>${u.role}</td><td>${new Date(u.createdAt).toLocaleDateString('ar')}</td></tr>`).join('');}catch(e){}}
 
@@ -344,6 +328,12 @@ function openCouponModal(){$('couponModal').classList.add('show');$('couponForm'
 function closeCouponModal(){$('couponModal').classList.remove('show');}
 $('couponForm').addEventListener('submit',async e=>{e.preventDefault();const body={code:$('couponCode').value,discount:+$('couponDiscount').value,type:$('couponType').value};
   const r=await fetch(API+'/coupons',{method:'POST',headers:H(),body:JSON.stringify(body)});const d=await r.json();if(d.success){closeCouponModal();loadCoupons();toast('تم الحفظ ✅');}else toast(d.message,'error');});
+
+// MESSAGES
+async function loadMessages(){try{const d=await fetch(API+'/contact',{headers:H()}).then(r=>r.json());const list=d.messages||d.data||[];$('messagesTable').innerHTML=list.length?list.map((m,i)=>`<tr><td>${i+1}</td><td>${m.name||'-'}</td><td>${m.email||'-'}</td><td>${(m.message||'').substring(0,50)}...</td><td>${new Date(m.createdAt).toLocaleDateString('ar')}</td></tr>`).join(''):'<tr><td colspan="5" class="empty-state">لا توجد رسائل</td></tr>';}catch(e){}}
+
+// NEWSLETTER
+async function loadNewsletter(){try{const d=await fetch(API+'/newsletter',{headers:H()}).then(r=>r.json());const list=d.subscribers||d.data||[];$('newsletterTable').innerHTML=list.length?list.map((s,i)=>`<tr><td>${i+1}</td><td>${s.email}</td><td>${new Date(s.createdAt).toLocaleDateString('ar')}</td></tr>`).join(''):'<tr><td colspan="3" class="empty-state">لا يوجد مشتركين</td></tr>';}catch(e){}}
 
 // DELETE
 async function del(path,reload){if(!confirm('متأكد؟'))return;await fetch(API+path,{method:'DELETE',headers:H()});if(reload==='products')loadProducts();if(reload==='categories')loadCategories();if(reload==='coupons')loadCoupons();toast('تم الحذف ✅');}
