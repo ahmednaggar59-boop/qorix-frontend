@@ -62,7 +62,7 @@ tr:hover td{background:rgba(201,169,97,.05)}
 table img{width:50px;height:50px;object-fit:cover;border-radius:8px}
 .status-badge{padding:6px 14px;border-radius:20px;font-size:12px;font-weight:700;display:inline-block}
 .status-pending{background:rgba(245,158,11,.2);color:var(--warning)}
-.status-delivered{background:rgba(16,185,129,.2);color:var(--success)}
+.status-completed{background:rgba(16,185,129,.2);color:var(--success)}
 .status-cancelled{background:rgba(239,68,68,.2);color:var(--error)}
 .order-id{color:var(--primary);font-weight:700;font-family:monospace}
 
@@ -103,7 +103,8 @@ table img{width:50px;height:50px;object-fit:cover;border-radius:8px}
     <div class="sidebar-logo"><h2>QORIX</h2></div>
     <ul class="sidebar-nav">
       <li class="active" onclick="switchTab('dashboard',this)"><i class="fas fa-chart-line"></i> نظرة عامة</li>
-      <li onclick="switchTab('orders',this)"><i class="fas fa-box"></i> الطلبات</li>
+      <li onclick="switchTab('new-orders',this)"><i class="fas fa-shopping-bag"></i> طلبات الشراء</li>
+      <li onclick="switchTab('orders',this)"><i class="fas fa-box"></i> الطلبات القديمة</li>
       <li onclick="switchTab('products',this)"><i class="fas fa-gamepad"></i> الحسابات</li>
       <li onclick="switchTab('sell-requests',this)"><i class="fas fa-hand-holding-usd"></i> طلبات البيع</li>
       <li onclick="switchTab('categories',this)"><i class="fas fa-tags"></i> التصنيفات</li>
@@ -225,11 +226,18 @@ function adminLogout(){token=null;adminUser=null;localStorage.removeItem('qorix_
 function switchTab(tab,el){
   document.querySelectorAll('.sidebar-nav li').forEach(l=>l.classList.remove('active'));
   if(el)el.classList.add('active');
-  const t={dashboard:'نظرة عامة',orders:'الطلبات',products:'الحسابات','sell-requests':'طلبات البيع',categories:'التصنيفات',users:'العملاء',coupons:'كوبونات الخصم',messages:'الرسائل',newsletter:'النشرة البريدية'};
+  const t={dashboard:'نظرة عامة','new-orders':'طلبات الشراء',orders:'الطلبات',products:'الحسابات','sell-requests':'طلبات البيع',categories:'التصنيفات',users:'العملاء',coupons:'كوبونات الخصم',messages:'الرسائل',newsletter:'النشرة البريدية'};
   document.getElementById('pageTitle').textContent=t[tab]||tab;
-  if(tab==='dashboard')renderDashboard();if(tab==='orders')renderOrders();if(tab==='products')renderProducts();
-  if(tab==='sell-requests')renderSellRequests();if(tab==='categories')renderCategories();if(tab==='users')renderUsers();
-  if(tab==='coupons')renderCoupons();if(tab==='messages')renderMessages();if(tab==='newsletter')renderNewsletter();
+  if(tab==='dashboard')renderDashboard();
+  if(tab==='new-orders')renderNewOrders(); // ✅ تبويب طلبات الشراء الجديد
+  if(tab==='orders')renderOrders();
+  if(tab==='products')renderProducts();
+  if(tab==='sell-requests')renderSellRequests();
+  if(tab==='categories')renderCategories();
+  if(tab==='users')renderUsers();
+  if(tab==='coupons')renderCoupons();
+  if(tab==='messages')renderMessages();
+  if(tab==='newsletter')renderNewsletter();
 }
 function closeModal(){document.getElementById('modal').classList.remove('active')}
 
@@ -237,18 +245,23 @@ function closeModal(){document.getElementById('modal').classList.remove('active'
 async function loadAll(){
   try{
     const [orders,products,categories,users,coupons,messages,newsletter,sellReqs]=await Promise.all([
-      api('/admin/orders').catch(()=>({orders:[]})),
+      api('/admin/orders').catch(()=>({orders:[]})),       // ✅ طلبات الشراء الجديدة
       api('/products').catch(()=>({products:[]})),
       api('/categories').catch(()=>({categories:[]})),
       api('/admin/users').catch(()=>({users:[]})),
       api('/coupons').catch(()=>({coupons:[]})),
       api('/contact').catch(()=>({messages:[]})),
       api('/newsletter').catch(()=>({subscribers:[]})),
-      api('/sell-account').catch(()=>({requests:[]}))
+      api('/sell-account').catch(()=>({requests:[]}))      // ✅ طلبات البيع
     ]);
-    allOrders=orders.orders||[];allProducts=products.products||[];allCategories=categories.categories||[];
-    allUsers=users.users||[];allCoupons=coupons.coupons||[];allMessages=messages.messages||[];
-    allSubscribers=newsletter.subscribers||[];allSellRequests=sellReqs.requests||sellReqs.data||[];
+    allOrders=orders.orders||[];
+    allProducts=products.products||[];
+    allCategories=categories.categories||[];
+    allUsers=users.users||[];
+    allCoupons=coupons.coupons||[];
+    allMessages=messages.messages||[];
+    allSubscribers=newsletter.subscribers||[];
+    allSellRequests=sellReqs.requests||sellReqs.data||[];
     renderDashboard()
   }catch(e){console.error(e)}
 }
@@ -257,12 +270,78 @@ async function loadAll(){
 function renderDashboard(){
   const c=document.getElementById('tabContent');
   c.innerHTML=`<div class="stats-grid">
-    <div class="stat-card"><div class="stat-icon"><i class="fas fa-box"></i></div><div class="stat-value">${allOrders.length}</div><div class="stat-label">إجمالي الطلبات</div></div>
-    <div class="stat-card"><div class="stat-icon"><i class="fas fa-money-bill"></i></div><div class="stat-value">$${allOrders.filter(o=>o.status!=='cancelled').reduce((s,o)=>s+(o.total||0),0).toFixed(2)}</div><div class="stat-label">الإيرادات</div></div>
-    <div class="stat-card"><div class="stat-icon"><i class="fas fa-users"></i></div><div class="stat-value">${allUsers.length}</div><div class="stat-label">العملاء</div></div>
-    <div class="stat-card"><div class="stat-icon"><i class="fas fa-gamepad"></i></div><div class="stat-value">${allProducts.length}</div><div class="stat-label">الحسابات</div></div>
+    <div class="stat-card"><div class="stat-icon"><i class="fas fa-box"></i></div><div class="stat-value">${allOrders.length}</div><div class="stat-label">طلبات الشراء</div></div>
+    <div class="stat-card"><div class="stat-icon"><i class="fas fa-money-bill"></i></div><div class="stat-value">$${allOrders.reduce((s,o)=>s+(o.total||0),0).toFixed(2)}</div><div class="stat-label">إيرادات الشراء</div></div>
+    <div class="stat-card"><div class="stat-icon"><i class="fas fa-hand-holding-usd"></i></div><div class="stat-value">${allSellRequests.length}</div><div class="stat-label">طلبات البيع</div></div>
+    <div class="stat-card"><div class="stat-icon"><i class="fas fa-gamepad"></i></div><div class="stat-value">${allProducts.length}</div><div class="stat-label">الحسابات المعروضة</div></div>
   </div>
-  <div class="panel"><div class="panel-header"><h3>📦 أحدث الطلبات</h3></div><div class="table-wrap"><table><thead><tr><th>الرقم</th><th>العميل</th><th>الإجمالي</th><th>الحالة</th><th>التاريخ</th></tr></thead><tbody>${allOrders.slice(0,5).map(o=>`<tr><td class="order-id">${o.orderId}</td><td>${o.customer?.name||'-'}</td><td>$${o.total}</td><td><span class="status-badge status-${o.status}">${o.status}</span></td><td>${new Date(o.createdAt).toLocaleDateString('ar-EG')}</td></tr>`).join('')||'<tr><td colspan="5" style="text-align:center;color:var(--gray)">لا توجد طلبات</td></tr>'}</tbody></table></div></div>`
+  <div class="panel"><div class="panel-header"><h3>📦 أحدث طلبات الشراء</h3></div><div class="table-wrap"><table><thead><tr><th>الرقم</th><th>العميل</th><th>الإجمالي</th><th>الحالة</th><th>التاريخ</th></tr></thead><tbody>${allOrders.slice(0,5).map(o=>`<tr><td class="order-id">#${o.id||'N/A'}</td><td>${o.customer?.name||'-'}</td><td>$${o.total}</td><td><span class="status-badge status-${o.status}">${o.status==='completed'?'مكتمل':o.status==='cancelled'?'ملغي':'قيد الانتظار'}</span></td><td>${new Date(o.date||o.createdAt).toLocaleDateString('ar-EG')}</td></tr>`).join('')||'<tr><td colspan="5" style="text-align:center;color:var(--gray)">لا توجد طلبات شراء</td></tr>'}</tbody></table></div></div>`
+}
+
+// ===== NEW ORDERS (PURCHASE ORDERS) - ✅ التبويب الجديد =====
+function renderNewOrders(){
+  const c=document.getElementById('tabContent');
+  c.innerHTML=`
+    <div class="panel">
+      <div class="panel-header">
+        <h3>🛍️ طلبات الشراء (${allOrders.length})</h3>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>رقم الطلب</th>
+              <th>العميل</th>
+              <th>الهاتف</th>
+              <th>الإجمالي</th>
+              <th>الحالة</th>
+              <th>التاريخ</th>
+              <th>إجراءات</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${allOrders.map(o => `
+              <tr>
+                <td class="order-id">#${o.id || 'N/A'}</td>
+                <td>${o.customer?.name || '-'}</td>
+                <td>${o.customer?.phone || '-'}</td>
+                <td style="color:var(--primary);font-weight:700">$${o.total || 0}</td>
+                <td>
+                  <span class="status-badge status-${o.status || 'pending'}">
+                    ${o.status === 'completed' ? 'مكتمل' : o.status === 'cancelled' ? 'ملغي' : 'قيد الانتظار'}
+                  </span>
+                </td>
+                <td>${new Date(o.date || o.createdAt).toLocaleDateString('ar-EG')}</td>
+                <td>
+                  <button class="btn btn-sm btn-success" onclick="updateOrderStatus('${o._id || o.id}', 'completed')">
+                    <i class="fas fa-check"></i> إتمام
+                  </button>
+                  <button class="btn btn-sm btn-danger" onclick="deleteItem('/admin/orders/${o._id || o.id}', 'orders')">
+                    <i class="fas fa-trash"></i> حذف
+                  </button>
+                </td>
+              </tr>
+            `).join('') || '<tr><td colspan="7" style="text-align:center;color:var(--gray)">لا توجد طلبات شراء حالياً</td></tr>'}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+// تحديث حالة طلب الشراء
+async function updateOrderStatus(id, status) {
+  try {
+    await api('/admin/orders/' + id + '/status', {
+      method: 'PUT',
+      body: JSON.stringify({ status })
+    });
+    showToast(status === 'completed' ? 'تم إتمام الطلب بنجاح' : 'تم تحديث الحالة', 'success');
+    await loadAll();
+    renderNewOrders();
+  } catch (e) {
+    showToast(e.message || 'فشل التحديث', 'error');
+  }
 }
 
 // ===== SELL REQUESTS =====
@@ -276,7 +355,7 @@ function renderSellRequests(){
     <td>${r.level||'-'}</td>
     <td style="color:var(--success);font-weight:700">$${r.price||0}</td>
     <td><button class="btn btn-sm btn-outline" onclick="viewSellRequest('${r._id}')"><i class="fas fa-eye"></i> عرض التفاصيل</button></td>
-    <td>${new Date(r.createdAt).toLocaleDateString('ar-EG')}</td>
+    <td>${new Date(r.createdAt||r.date).toLocaleDateString('ar-EG')}</td>
     <td>
       <button class="btn btn-sm btn-success" onclick="updateSellStatus('${r._id}','approved')"><i class="fas fa-check"></i> قبول</button>
       <button class="btn btn-sm btn-danger" onclick="updateSellStatus('${r._id}','rejected')"><i class="fas fa-times"></i> رفض</button>
@@ -294,7 +373,7 @@ async function viewSellRequest(id){
     <div><strong>السعر المطلوب:</strong> $${r.price}</div>
     <div><strong>الوصف:</strong> ${r.description||'لا يوجد وصف'}</div>
     <div><strong>اسم البائع:</strong> ${r.sellerName}</div>
-    <div><strong>رقم الواتساب:</strong> <a href="https://wa.me/${r.sellerPhone}" target="_blank" style="color:var(--success)">${r.sellerPhone}</a></div>
+    <div><strong>رقم الواتساب:</strong> <a href="https://wa.me/+962797140742?text=مرحباً، بخصوص طلب بيع حساب ${r.game}" target="_blank" style="color:var(--success)">${r.sellerPhone}</a></div>
     <div><strong>البريد الإلكتروني:</strong> ${r.sellerEmail}</div>
     ${r.images?.length?`<div><strong>صور الحساب:</strong><div style="display:flex;gap:10px;margin-top:10px">${r.images.map(img=>`<img src="${img}" style="width:80px;height:80px;object-fit:cover;border-radius:8px;border:1px solid var(--gray-light)">`).join('')}</div></div>`:''}
   </div>`;
@@ -351,8 +430,8 @@ function renderMessages(){const c=document.getElementById('tabContent');c.innerH
 // ===== NEWSLETTER =====
 function renderNewsletter(){const c=document.getElementById('tabContent');c.innerHTML=`<div class="stats-grid" style="margin-bottom:20px"><div class="stat-card"><div class="stat-icon"><i class="fas fa-envelope"></i></div><div class="stat-value">${allSubscribers.length}</div><div class="stat-label">إجمالي المشتركين</div></div></div><div class="panel"><div class="panel-header"><h3>📧 قائمة المشتركين</h3></div><div class="table-wrap"><table><thead><tr><th>#</th><th>البريد الإلكتروني</th><th>التاريخ</th></tr></thead><tbody>${allSubscribers.map((s,i)=>`<tr><td>${i+1}</td><td>${s.email}</td><td>${new Date(s.createdAt).toLocaleDateString('ar-EG')}</td></tr>`).join('')||'<tr><td colspan="3" style="text-align:center;color:var(--gray)">لا يوجد مشتركون</td></tr>'}</tbody></table></div></div>`}
 
-// ===== ORDERS =====
-function renderOrders(){const c=document.getElementById('tabContent');c.innerHTML=`<div class="panel"><div class="panel-header"><h3>📦 جميع الطلبات</h3></div><div class="table-wrap"><table><thead><tr><th>الرقم</th><th>العميل</th><th>الإجمالي</th><th>الحالة</th><th>التاريخ</th></tr></thead><tbody>${allOrders.map(o=>`<tr><td class="order-id">${o.orderId}</td><td>${o.customer?.name||'-'}</td><td>$${o.total}</td><td><span class="status-badge status-${o.status}">${o.status}</span></td><td>${new Date(o.createdAt).toLocaleDateString('ar-EG')}</td></tr>`).join('')||'<tr><td colspan="5" style="text-align:center;color:var(--gray)">لا توجد طلبات</td></tr>'}</tbody></table></div></div>`}
+// ===== OLD ORDERS (LEGACY) =====
+function renderOrders(){const c=document.getElementById('tabContent');c.innerHTML=`<div class="panel"><div class="panel-header"><h3>📦 جميع الطلبات (القديمة)</h3></div><div class="table-wrap"><table><thead><tr><th>الرقم</th><th>العميل</th><th>الإجمالي</th><th>الحالة</th><th>التاريخ</th></tr></thead><tbody>${allOrders.map(o=>`<tr><td class="order-id">${o.orderId}</td><td>${o.customer?.name||'-'}</td><td>$${o.total}</td><td><span class="status-badge status-${o.status}">${o.status}</span></td><td>${new Date(o.createdAt).toLocaleDateString('ar-EG')}</td></tr>`).join('')||'<tr><td colspan="5" style="text-align:center;color:var(--gray)">لا توجد طلبات</td></tr>'}</tbody></table></div></div>`}
 
 // ===== FIXED DELETE HELPER =====
 async function deleteItem(path, reloadType) {
@@ -369,7 +448,7 @@ async function deleteItem(path, reloadType) {
     else if (reloadType === 'categories') renderCategories();
     else if (reloadType === 'coupons') renderCoupons();
     else if (reloadType === 'users') renderUsers();
-    else if (reloadType === 'orders') renderOrders();
+    else if (reloadType === 'orders') renderNewOrders(); // ✅ تحديث تبويب طلبات الشراء
     
   } catch (e) {
     console.error('Delete Error:', e);
