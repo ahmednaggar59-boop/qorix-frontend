@@ -311,7 +311,52 @@ window.addEventListener('load', async () => {
   if (token && adminUser) { showDash(); loadAll(); } else { showLogin(); }
 });
 
-document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
+document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});// ===== LOAD ALL DATA (FIXED FOR DATABASE SYNC & AUTH) =====
+async function loadAll(){
+  try{
+    console.log('🔄 Starting data fetch from database...');
+    
+    // ✅ تجربة مسارات متعددة للطلبات عشان نتأكد من جلبها
+    let ordersRes = await api('/admin/orders').catch(()=>null);
+    if (!ordersRes || !ordersRes.orders) {
+      console.warn('⚠️ /admin/orders failed, trying /orders...');
+      ordersRes = await api('/orders').catch(()=>null);
+    }
+    
+    const productsRes = await api('/products').catch(()=>null);
+    const categoriesRes = await api('/categories').catch(()=>null);
+    
+    // ✅ تجربة مسارات متعددة للمستخدمين
+    let usersRes = await api('/admin/users').catch(()=>null);
+    if (!usersRes || !usersRes.users) {
+      console.warn('⚠️ /admin/users failed, trying /users...');
+      usersRes = await api('/users').catch(()=>null);
+    }
+    
+    const couponsRes = await api('/coupons').catch(()=>null);
+    const messagesRes = await api('/contact').catch(()=>null);
+    const sellReqsRes = await api('/sell-account').catch(()=>null);
+
+    // ✅ طباعة النتائج في الـ Console عشان نشوف البيانات جاية ولا لا
+    console.log('📦 Orders Response:', ordersRes);
+    console.log('🎮 Products Response:', productsRes);
+    console.log('👥 Users Response:', usersRes);
+
+    // ✅ استخراج البيانات بأمان حتى لو الشكل مختلف
+    allOrders = ordersRes?.orders || ordersRes?.data || ordersRes || [];
+    allProducts = productsRes?.products || productsRes?.data || productsRes || [];
+    allCategories = categoriesRes?.categories || categoriesRes?.data || categoriesRes || [];
+    allUsers = usersRes?.users || usersRes?.data || usersRes || [];
+    allCoupons = couponsRes?.coupons || couponsRes?.data || couponsRes || [];
+    allMessages = messagesRes?.messages || messagesRes?.data || messagesRes || [];
+    allSellRequests = sellReqsRes?.requests || sellReqsRes?.data || sellReqsRes || [];
+
+    console.log(`✅ Data loaded: ${allOrders.length} orders, ${allProducts.length} products, ${allUsers.length} users`);
+    renderDashboard();
+  }catch(e){
+    console.error('❌ Error loading data:', e);
+  }
+}
 </script>
 </body>
 </html>
