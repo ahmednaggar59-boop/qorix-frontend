@@ -197,30 +197,59 @@ function switchTab(tab,el){
 }
 function closeModal(){document.getElementById('modal').classList.remove('active')}
 
-// ===== LOAD ALL DATA (FIXED FOR DATABASE SYNC) =====
+// ===== LOAD ALL DATA (FINAL FIX FOR UNDEFINED & CRASHES) =====
 async function loadAll(){
   try{
     console.log('🔄 Starting data fetch from database...');
+    
+    // ✅ جلب البيانات مع معالجة الأخطاء لكل طلب لوحده
     const [ordersRes, productsRes, categoriesRes, usersRes, couponsRes, messagesRes, sellReqsRes] = await Promise.all([
-      api('/admin/orders'), api('/products'), api('/categories'), api('/admin/users'),
-      api('/coupons'), api('/contact'), api('/sell-account')
+      api('/admin/orders').catch(()=>({})), 
+      api('/products').catch(()=>({})), 
+      api('/categories').catch(()=>({})), 
+      api('/admin/users').catch(()=>({})),
+      api('/coupons').catch(()=>({})), 
+      api('/contact').catch(()=>({})), 
+      api('/sell-account').catch(()=>({}))
     ]);
 
     console.log('📦 Orders:', ordersRes);
     console.log('🎮 Products:', productsRes);
     console.log('👥 Users:', usersRes);
 
-    allOrders = ordersRes?.orders || ordersRes?.data || [];
-    allProducts = productsRes?.products || productsRes?.data || [];
-    allCategories = categoriesRes?.categories || categoriesRes?.data || [];
-    allUsers = usersRes?.users || usersRes?.data || [];
-    allCoupons = couponsRes?.coupons || couponsRes?.data || [];
-    allMessages = messagesRes?.messages || messagesRes?.data || [];
-    allSellRequests = sellReqsRes?.requests || sellReqsRes?.data || [];
+    // ✅ استخراج البيانات بأمان وتحويل أي حاجة لمصفوفة
+    const extractArray = (res, key) => {
+      if (!res || typeof res !== 'object') return [];
+      if (Array.isArray(res)) return res;
+      if (res[key] && Array.isArray(res[key])) return res[key];
+      if (res.data && Array.isArray(res.data)) return res.data;
+      return [];
+    };
 
-    console.log(`✅ Data loaded: ${allOrders.length} orders, ${allProducts.length} products`);
+    allOrders = extractArray(ordersRes, 'orders');
+    allProducts = extractArray(productsRes, 'products');
+    allCategories = extractArray(categoriesRes, 'categories');
+    allUsers = extractArray(usersRes, 'users');
+    allCoupons = extractArray(couponsRes, 'coupons');
+    allMessages = extractArray(messagesRes, 'messages');
+    allSellRequests = extractArray(sellReqsRes, 'requests') || extractArray(sellReqsRes, 'data');
+
+    console.log(`✅ Data loaded: ${allOrders.length} orders, ${allProducts.length} products, ${allUsers.length} users`);
+    
+    // ✅ التأكد إن allOrders مصفوفة قبل ما نستخدم reduce
+    if (!Array.isArray(allOrders)) {
+      console.warn('⚠️ allOrders is not an array, resetting to []');
+      allOrders = [];
+    }
+    
     renderDashboard();
-  }catch(e){ console.error('❌ Error loading data:', e); }
+  }catch(e){
+    console.error('❌ Error loading data:', e);
+    // ✅ منع الـ Crash حتى لو حصل خطأ
+    allOrders = allOrders || [];
+    allProducts = allProducts || [];
+    renderDashboard();
+  }
 }
 
 function renderDashboard(){
