@@ -75,7 +75,25 @@ header{background:rgba(10,10,10,.95);backdrop-filter:blur(10px);border-bottom:1p
 .empty-state{text-align:center;padding:60px 20px;color:var(--gray);grid-column:1/-1}
 .empty-state i{font-size:60px;margin-bottom:20px;color:var(--gray-light)}
 
-/* Modals (Sell & Auth) */
+/* Side Cart (NEW) */
+.side-cart{position:fixed;top:0;left:-400px;width:380px;height:100vh;background:var(--card);border-right:1px solid var(--primary);z-index:3000;transition:var(--transition);display:flex;flex-direction:column;box-shadow:10px 0 50px rgba(0,0,0,.5)}
+.side-cart.active{left:0}
+.cart-header{padding:20px;border-bottom:1px solid var(--gray-light);display:flex;justify-content:space-between;align-items:center}
+.cart-header h3{font-family:'Tajawal',sans-serif;color:var(--primary);font-size:22px}
+.close-cart{background:none;border:none;color:var(--white);font-size:24px;cursor:pointer}
+.cart-items{flex:1;overflow-y:auto;padding:20px}
+.cart-item{display:flex;gap:15px;margin-bottom:20px;padding-bottom:20px;border-bottom:1px solid var(--gray-light)}
+.cart-item img{width:70px;height:70px;object-fit:cover;border-radius:8px}
+.cart-item-info{flex:1}
+.cart-item-name{font-size:14px;font-weight:600;margin-bottom:5px}
+.cart-item-price{color:var(--primary);font-weight:700}
+.remove-item{color:var(--error);cursor:pointer;font-size:12px;margin-top:5px;display:inline-block}
+.cart-footer{padding:20px;border-top:1px solid var(--gray-light);background:var(--dark)}
+.cart-total{display:flex;justify-content:space-between;font-size:18px;font-weight:700;margin-bottom:15px}
+.checkout-btn{width:100%;padding:15px;background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:var(--dark);border:none;border-radius:10px;font-size:16px;font-weight:700;cursor:pointer;transition:var(--transition)}
+.checkout-btn:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+
+/* Modals (Sell, Auth, Checkout, Status) */
 .modal-overlay{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.9);z-index:2000;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(5px)}
 .modal-overlay.active{display:flex}
 .modal-content{background:var(--card);border:1px solid var(--primary);border-radius:20px;padding:40px;max-width:600px;width:100%;max-height:90vh;overflow-y:auto;position:relative}
@@ -93,6 +111,14 @@ header{background:rgba(10,10,10,.95);backdrop-filter:blur(10px);border-bottom:1p
 .submit-btn{width:100%;padding:16px;background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:var(--dark);border:none;border-radius:12px;font-size:16px;font-weight:700;cursor:pointer;transition:var(--transition);margin-top:10px}
 .submit-btn:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
 
+/* Success Message Box */
+.success-box{text-align:center;padding:30px}
+.success-box i{font-size:60px;color:var(--success);margin-bottom:20px}
+.success-box h3{font-family:'Tajawal',sans-serif;font-size:24px;margin-bottom:15px;color:var(--white)}
+.success-box p{color:var(--gray);margin-bottom:25px;line-height:1.8}
+.whatsapp-btn{display:inline-flex;align-items:center;gap:10px;padding:12px 30px;background:#25D366;color:white;border-radius:30px;font-weight:700;transition:var(--transition)}
+.whatsapp-btn:hover{transform:scale(1.05);box-shadow:0 5px 20px rgba(37,211,102,.4)}
+
 /* Settings Page */
 .settings-page{display:none;max-width:800px;margin:60px auto;padding:0 20px}
 .settings-page.active{display:block}
@@ -104,6 +130,16 @@ header{background:rgba(10,10,10,.95);backdrop-filter:blur(10px);border-bottom:1p
 .toggle-switch.active{background:var(--primary)}
 .toggle-switch::after{content:'';position:absolute;top:3px;right:3px;width:20px;height:20px;background:white;border-radius:50%;transition:var(--transition)}
 .toggle-switch.active::after{right:27px}
+
+/* Orders Status Page */
+.status-page{display:none;max-width:900px;margin:60px auto;padding:0 20px}
+.status-page.active{display:block}
+.order-card{background:var(--card);border:1px solid var(--gray-light);border-radius:16px;padding:25px;margin-bottom:20px}
+.order-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px;padding-bottom:15px;border-bottom:1px solid var(--gray-light)}
+.order-id{font-family:monospace;color:var(--primary);font-weight:700}
+.order-status{padding:5px 15px;border-radius:20px;font-size:12px;font-weight:700}
+.status-pending{background:rgba(245,158,11,.2);color:var(--warning)}
+.status-completed{background:rgba(16,185,129,.2);color:var(--success)}
 
 /* Footer */
 footer{background:var(--dark);border-top:1px solid var(--gray-light);padding:60px 20px 30px;margin-top:80px}
@@ -117,21 +153,13 @@ footer{background:var(--dark);border-top:1px solid var(--gray-light);padding:60p
 .whatsapp-float:hover{transform:scale(1.1)}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.4)}70%{box-shadow:0 0 0 15px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
 
-/* Toast Notifications - IMPROVED */
+/* Toast Notifications */
 .toast-container{position:fixed;top:20px;left:20px;z-index:9999;display:flex;flex-direction:column;gap:10px}
-.toast{background:var(--card);border:1px solid var(--primary);color:var(--white);padding:20px;border-radius:12px;animation:slideIn .4s ease;box-shadow:var(--shadow);min-width:320px;max-width:400px}
+.toast{background:var(--card);border:1px solid var(--primary);color:var(--white);padding:15px 25px;border-radius:12px;animation:slideIn .4s ease;box-shadow:var(--shadow);min-width:300px}
 .toast.success{border-color:var(--success)}.toast.error{border-color:var(--error)}
-.toast-header{display:flex;align-items:center;gap:10px;margin-bottom:10px;font-weight:700}
-.toast-body{font-size:14px;color:var(--gray);margin-bottom:15px}
-.toast-actions{display:flex;gap:10px}
-.toast-btn{padding:8px 16px;border-radius:8px;border:none;cursor:pointer;font-size:13px;font-weight:600;transition:var(--transition)}
-.toast-btn.primary{background:var(--primary);color:var(--dark)}
-.toast-btn.secondary{background:var(--gray-light);color:var(--white)}
-.toast-btn:hover{opacity:0.9}
-
 @keyframes slideIn{from{transform:translateX(-100%);opacity:0}to{transform:translateX(0);opacity:1}}
 
-@media(max-width:768px){.nav-links{display:none}.hero h1{font-size:32px}.products-grid{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}.filters-section{flex-direction:column}.search-box,.filter-select{width:100%}}
+@media(max-width:768px){.nav-links{display:none}.hero h1{font-size:32px}.products-grid{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}.filters-section{flex-direction:column}.search-box,.filter-select{width:100%}.side-cart{width:100%;left:-100%}}
 </style>
 </head>
 <body>
@@ -150,6 +178,7 @@ footer{background:var(--dark);border-top:1px solid var(--gray-light);padding:60p
       <a href="#" onclick="showHome()">الرئيسية</a>
       <a href="#products" onclick="showHome()">الحسابات</a>
       <a href="#" onclick="openModal('sellModal')">💰 بيع حسابك</a>
+      <a href="#" onclick="showStatusPage()">📦 حالة الطلبات</a>
       <a href="#" onclick="showSettings()">⚙️ الإعدادات</a>
     </nav>
     <div class="header-actions">
@@ -157,7 +186,7 @@ footer{background:var(--dark);border-top:1px solid var(--gray-light);padding:60p
         <i class="fas fa-user"></i>
         <span>دخول / تسجيل</span>
       </div>
-      <div class="action-btn" onclick="viewCart()">
+      <div class="action-btn" onclick="toggleCart()">
         <i class="fas fa-shopping-cart"></i>
         <span>السلة</span>
         <div class="cart-count" id="cartCount">0</div>
@@ -165,6 +194,24 @@ footer{background:var(--dark);border-top:1px solid var(--gray-light);padding:60p
     </div>
   </div>
 </header>
+
+<!-- Side Cart (NEW) -->
+<div class="side-cart" id="sideCart">
+  <div class="cart-header">
+    <h3>🛒 سلة المشتريات</h3>
+    <button class="close-cart" onclick="toggleCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <!-- المنتجات هتظهر هنا -->
+  </div>
+  <div class="cart-footer">
+    <div class="cart-total">
+      <span>الإجمالي:</span>
+      <span id="cartTotal">$0</span>
+    </div>
+    <button class="checkout-btn" onclick="openCheckout()">إتمام الطلب 🚀</button>
+  </div>
+</div>
 
 <!-- المحتوى الرئيسي -->
 <main id="mainContent">
@@ -212,73 +259,30 @@ footer{background:var(--dark);border-top:1px solid var(--gray-light);padding:60p
 <!-- صفحة الإعدادات -->
 <section class="settings-page" id="settingsPage">
   <h2 class="section-title">⚙️ إعدادات المستخدم</h2>
-  
   <div class="settings-card">
     <h3><i class="fas fa-language"></i> اللغة والمنطقة</h3>
     <div class="setting-item">
-      <div>
-        <div class="setting-label">لغة الموقع</div>
-        <div class="setting-desc">اختر اللغة المفضلة لعرض المحتوى</div>
-      </div>
+      <div><div class="setting-label">لغة الموقع</div></div>
       <select class="filter-select" style="min-width:150px;padding:8px" id="langSelect" onchange="changeLanguage(this.value)">
         <option value="ar">العربية 🇪🇬</option>
         <option value="en">English 🇺🇸</option>
       </select>
     </div>
   </div>
-
   <div class="settings-card">
     <h3><i class="fas fa-palette"></i> المظهر والتخصيص</h3>
     <div class="setting-item">
-      <div>
-        <div class="setting-label">الوضع الليلي</div>
-        <div class="setting-desc">تفعيل أو إيقاف الخلفية الداكنة</div>
-      </div>
+      <div><div class="setting-label">الوضع الليلي</div></div>
       <div class="toggle-switch active" id="darkModeToggle" onclick="toggleSetting('darkMode', this)"></div>
     </div>
-    <div class="setting-item">
-      <div>
-        <div class="setting-label">حجم الخط</div>
-        <div class="setting-desc">تكبير أو تصغير نصوص الموقع</div>
-      </div>
-      <select class="filter-select" style="min-width:150px;padding:8px" id="fontSizeSelect" onchange="changeFontSize(this.value)">
-        <option value="small">صغير</option>
-        <option value="medium" selected>متوسط</option>
-        <option value="large">كبير</option>
-      </select>
-    </div>
   </div>
+</section>
 
-  <div class="settings-card">
-    <h3><i class="fas fa-bell"></i> الإشعارات والتواصل</h3>
-    <div class="setting-item">
-      <div>
-        <div class="setting-label">إشعارات الواتساب</div>
-        <div class="setting-desc">استلام تنبيهات عند توفر حسابات جديدة</div>
-      </div>
-      <div class="toggle-switch" id="whatsappNotifyToggle" onclick="toggleSetting('whatsappNotify', this)"></div>
-    </div>
-    <div class="setting-item">
-      <div>
-        <div class="setting-label">رقم الواتساب للتواصل</div>
-        <div class="setting-desc">الرقم اللي هنبلغك عليه بالعروض الجديدة</div>
-      </div>
-      <input type="tel" id="userPhone" placeholder="+201xxxxxxxxx" style="width:200px;padding:8px 12px;background:var(--dark);border:1px solid var(--gray-light);border-radius:8px;color:var(--white);font-size:14px" onchange="saveSetting('userPhone', this.value)">
-    </div>
-  </div>
-
-  <div class="settings-card">
-    <h3><i class="fas fa-lock"></i> الخصوصية والأمان</h3>
-    <div class="setting-item">
-      <div>
-        <div class="setting-label">حفظ بيانات السلة</div>
-        <div class="setting-desc">احتفاظ المتصفح بمنتجات السلة بعد الخروج</div>
-      </div>
-      <div class="toggle-switch active" id="saveCartToggle" onclick="toggleSetting('saveCart', this)"></div>
-    </div>
-    <div class="setting-item">
-      <button class="submit-btn" style="background:var(--error);color:white;padding:10px" onclick="clearAllData()">🗑️ مسح جميع البيانات المحفوظة</button>
-    </div>
+<!-- صفحة حالة الطلبات (NEW) -->
+<section class="status-page" id="statusPage">
+  <h2 class="section-title">📦 حالة طلباتي</h2>
+  <div id="ordersList">
+    <!-- الطلبات هتظهر هنا -->
   </div>
 </section>
 
@@ -288,50 +292,16 @@ footer{background:var(--dark);border-top:1px solid var(--gray-light);padding:60p
     <button class="close-modal" onclick="closeModal('sellModal')">✕</button>
     <h2 style="font-family:'Tajawal',sans-serif;color:var(--primary);margin-bottom:30px;text-align:center">💰 بيع حسابك</h2>
     <form onsubmit="handleSellSubmit(event)">
+      <div class="form-group"><label>اللعبة *</label><select name="game" required><option value="">اختر اللعبة</option><option value="Free Fire">فري فاير</option><option value="PUBG Mobile">ببجي موبايل</option><option value="Roblox">روبلوكس</option><option value="Fortnite">فورتنايت</option><option value="COD Mobile">كول أوف ديوتي</option></select></div>
+      <div class="form-group"><label>مستوى الحساب *</label><input type="text" name="level" required></div>
+      <div class="form-group"><label>السعر المطلوب ($) *</label><input type="number" name="price" required min="1"></div>
+      <div class="form-group"><label>وصف الحساب *</label><textarea name="description" rows="4" required></textarea></div>
+      <div class="form-group"><label>اسمك *</label><input type="text" name="sellerName" required></div>
+      <div class="form-group"><label>رقم الواتساب *</label><input type="tel" name="sellerPhone" required></div>
+      <div class="form-group"><label>بريدك الإلكتروني *</label><input type="email" name="sellerEmail" required></div>
       <div class="form-group">
-        <label>اللعبة *</label>
-        <select name="game" required>
-          <option value="">اختر اللعبة</option>
-          <option value="Free Fire">فري فاير</option>
-          <option value="PUBG Mobile">ببجي موبايل</option>
-          <option value="Roblox">روبلوكس</option>
-          <option value="Fortnite">فورتنايت</option>
-          <option value="COD Mobile">كول أوف ديوتي</option>
-          <option value="Valorant">فالورانت</option>
-        </select>
-      </div>
-      <div class="form-group">
-        <label>مستوى الحساب *</label>
-        <input type="text" name="level" placeholder="مثال: مستوى 70 - رانك كونكر" required>
-      </div>
-      <div class="form-group">
-        <label>السعر المطلوب ($) *</label>
-        <input type="number" name="price" placeholder="50" required min="1">
-      </div>
-      <div class="form-group">
-        <label>وصف الحساب *</label>
-        <textarea name="description" rows="4" placeholder="اكتب تفاصيل الحساب: السكنات، الأسلحة، الرانك..." required></textarea>
-      </div>
-      <div class="form-group">
-        <label>اسمك *</label>
-        <input type="text" name="sellerName" required>
-      </div>
-      <div class="form-group">
-        <label>رقم الواتساب *</label>
-        <input type="tel" name="sellerPhone" placeholder="+201xxxxxxxxx" required>
-      </div>
-      <div class="form-group">
-        <label>بريدك الإلكتروني *</label>
-        <input type="email" name="sellerEmail" required>
-      </div>
-      <div class="form-group">
-        <label>صور الحساب (ارفع من جهازك)</label>
-        <div class="file-upload">
-          <input type="file" id="sellImageInput" multiple accept="image/*" onchange="handleImageUpload(event)">
-          <i class="fas fa-cloud-upload-alt"></i>
-          <p>اضغط هنا أو اسحب الصور لرفعها</p>
-          <small style="color:var(--gray);display:block;margin-top:5px">يمكنك رفع حتى 5 صور (PNG, JPG)</small>
-        </div>
+        <label>صور الحساب</label>
+        <div class="file-upload"><input type="file" id="sellImageInput" multiple accept="image/*" onchange="handleImageUpload(event)"><i class="fas fa-cloud-upload-alt"></i><p>اضغط لرفع الصور</p></div>
         <div class="preview-images" id="sellPreviewImages"></div>
       </div>
       <button type="submit" class="submit-btn"><i class="fas fa-paper-plane"></i> إرسال طلب البيع</button>
@@ -339,51 +309,64 @@ footer{background:var(--dark);border-top:1px solid var(--gray-light);padding:60p
   </div>
 </div>
 
-<!-- مودال تسجيل الدخول / إنشاء حساب -->
+<!-- مودال تسجيل الدخول -->
 <div class="modal-overlay" id="authModal">
   <div class="modal-content" style="max-width:450px">
     <button class="close-modal" onclick="closeModal('authModal')">✕</button>
-    
-    <!-- نموذج تسجيل الدخول -->
     <div id="loginForm">
       <h2 style="font-family:'Tajawal',sans-serif;color:var(--primary);margin-bottom:30px;text-align:center">تسجيل الدخول</h2>
       <form onsubmit="handleLogin(event)">
-        <div class="form-group">
-          <label>البريد الإلكتروني</label>
-          <input type="email" name="email" required>
-        </div>
-        <div class="form-group">
-          <label>كلمة المرور</label>
-          <input type="password" name="password" required>
-        </div>
+        <div class="form-group"><label>البريد الإلكتروني</label><input type="email" name="email" required></div>
+        <div class="form-group"><label>كلمة المرور</label><input type="password" name="password" required></div>
         <button type="submit" class="submit-btn">دخول</button>
         <p style="text-align:center;margin-top:20px;color:var(--gray)">ليس لديك حساب؟ <a href="#" onclick="toggleAuthMode()" style="color:var(--primary)">إنشاء حساب جديد</a></p>
       </form>
     </div>
-
-    <!-- نموذج إنشاء الحساب -->
     <div id="registerForm" style="display:none">
       <h2 style="font-family:'Tajawal',sans-serif;color:var(--primary);margin-bottom:30px;text-align:center">إنشاء حساب جديد</h2>
       <form onsubmit="handleRegister(event)">
-        <div class="form-group">
-          <label>الاسم الكامل</label>
-          <input type="text" name="name" required>
-        </div>
-        <div class="form-group">
-          <label>البريد الإلكتروني</label>
-          <input type="email" name="email" required>
-        </div>
-        <div class="form-group">
-          <label>رقم الهاتف</label>
-          <input type="tel" name="phone">
-        </div>
-        <div class="form-group">
-          <label>كلمة المرور</label>
-          <input type="password" name="password" required>
-        </div>
+        <div class="form-group"><label>الاسم الكامل</label><input type="text" name="name" required></div>
+        <div class="form-group"><label>البريد الإلكتروني</label><input type="email" name="email" required></div>
+        <div class="form-group"><label>رقم الهاتف</label><input type="tel" name="phone"></div>
+        <div class="form-group"><label>كلمة المرور</label><input type="password" name="password" required></div>
         <button type="submit" class="submit-btn">إنشاء الحساب</button>
         <p style="text-align:center;margin-top:20px;color:var(--gray)">لديك حساب بالفعل؟ <a href="#" onclick="toggleAuthMode()" style="color:var(--primary)">تسجيل الدخول</a></p>
       </form>
+    </div>
+  </div>
+</div>
+
+<!-- مودال إتمام الطلب (Checkout) -->
+<div class="modal-overlay" id="checkoutModal">
+  <div class="modal-content">
+    <button class="close-modal" onclick="closeModal('checkoutModal')">✕</button>
+    <h2 style="font-family:'Tajawal',sans-serif;color:var(--primary);margin-bottom:30px;text-align:center">🛍️ إتمام الطلب</h2>
+    <form onsubmit="handleCheckout(event)">
+      <div class="form-group"><label>الاسم الكامل *</label><input type="text" name="fullName" required></div>
+      <div class="form-group"><label>رقم الهاتف / واتساب *</label><input type="tel" name="phone" required></div>
+      <div class="form-group"><label>البريد الإلكتروني</label><input type="email" name="email"></div>
+      <div class="form-group"><label>ملاحظات إضافية</label><textarea name="notes" rows="3"></textarea></div>
+      <div style="background:var(--dark);padding:15px;border-radius:10px;margin-bottom:20px;text-align:center">
+        <span style="color:var(--gray)">الإجمالي النهائي:</span>
+        <span id="checkoutTotal" style="color:var(--primary);font-size:24px;font-weight:900;margin-right:10px">$0</span>
+      </div>
+      <button type="submit" class="submit-btn"><i class="fas fa-check-circle"></i> تأكيد الطلب</button>
+    </form>
+  </div>
+</div>
+
+<!-- مودال نجاح الطلب -->
+<div class="modal-overlay" id="successModal">
+  <div class="modal-content" style="max-width:500px">
+    <div class="success-box">
+      <i class="fas fa-check-circle"></i>
+      <h3>تم استلام طلبك بنجاح! 🎉</h3>
+      <p>شكراً لك! طلبك قيد المراجعة الآن.<br>يرجى انتظار تواصل الإدارة معك لتأكيد التفاصيل والدفع.</p>
+      <a href="https://wa.me/+201000000000?text=مرحباً، أريد الاستفسار عن طلبي الجديد" target="_blank" class="whatsapp-btn">
+        <i class="fab fa-whatsapp"></i> للتواصل عبر واتساب
+      </a>
+      <br><br>
+      <button class="submit-btn" style="background:var(--gray-light);color:white" onclick="closeModal('successModal')">حسناً</button>
     </div>
   </div>
 </div>
@@ -393,23 +376,14 @@ footer{background:var(--dark);border-top:1px solid var(--gray-light);padding:60p
   <div class="footer-inner">
     <div class="footer-col">
       <h3>QORIX</h3>
-      <p style="color:var(--gray);font-size:14px;line-height:1.8">متجرك الأول لحسابات الألعاب الآمنة والمضمونة. نوفر لك تجربة شراء سهلة وسريعة مع ضمان كامل على جميع الحسابات.</p>
+      <p style="color:var(--gray);font-size:14px;line-height:1.8">متجرك الأول لحسابات الألعاب الآمنة والمضمونة.</p>
     </div>
     <div class="footer-col">
       <h3>روابط سريعة</h3>
       <ul>
         <li><a href="#" onclick="showHome()">الرئيسية</a></li>
-        <li><a href="#products" onclick="showHome()">الحسابات</a></li>
+        <li><a href="#" onclick="showStatusPage()">حالة الطلبات</a></li>
         <li><a href="#" onclick="openModal('sellModal')">بيع حسابك</a></li>
-        <li><a href="#">سياسة الخصوصية</a></li>
-      </ul>
-    </div>
-    <div class="footer-col">
-      <h3>التصنيفات</h3>
-      <ul>
-        <li><a href="#">حسابات فري فاير</a></li>
-        <li><a href="#">حسابات ببجي</a></li>
-        <li><a href="#">حسابات روبلوكس</a></li>
       </ul>
     </div>
     <div class="footer-col">
@@ -435,14 +409,15 @@ let allProducts = [];
 let uploadedImages = [];
 let cart = JSON.parse(localStorage.getItem('qorix_cart') || '[]');
 let currentUser = JSON.parse(localStorage.getItem('qorix_user') || 'null');
+let myOrders = JSON.parse(localStorage.getItem('qorix_orders') || '[]');
 
 // ===== تهيئة الصفحة =====
 window.addEventListener('load', () => {
   loadSettings();
   updateAuthUI();
   loadProducts();
+  updateCartUI();
   
-  // إخفاء اللودر بعد التحميل
   setTimeout(() => {
     document.getElementById('loader').classList.add('hidden');
   }, 800);
@@ -456,8 +431,7 @@ async function loadProducts() {
     allProducts = data.products || [];
     renderProducts(allProducts);
   } catch (e) {
-    console.error('Load products error:', e);
-    document.getElementById('productsGrid').innerHTML = '<div class="empty-state"><i class="fas fa-wifi"></i><p>حدث خطأ في الاتصال بالسيرفر</p></div>';
+    document.getElementById('productsGrid').innerHTML = '<div class="empty-state"><i class="fas fa-wifi"></i><p>حدث خطأ في الاتصال</p></div>';
   }
 }
 
@@ -494,7 +468,7 @@ function renderProducts(products) {
             <span class="price">$${p.price}</span>
             ${p.oldPrice ? `<span class="old-price">$${p.oldPrice}</span>` : ''}
           </div>
-          <button class="add-cart-btn" onclick="addToCart('${p._id}', '${p.name}')"><i class="fas fa-plus"></i></button>
+          <button class="add-cart-btn" onclick="addToCart('${p._id}', '${p.name}', ${p.price})"><i class="fas fa-plus"></i></button>
         </div>
       </div>
     </div>`;
@@ -526,12 +500,22 @@ function filterProducts() {
 function showHome() {
   document.getElementById('mainContent').style.display = 'block';
   document.getElementById('settingsPage').classList.remove('active');
+  document.getElementById('statusPage').classList.remove('active');
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
 function showSettings() {
   document.getElementById('mainContent').style.display = 'none';
+  document.getElementById('statusPage').classList.remove('active');
   document.getElementById('settingsPage').classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function showStatusPage() {
+  document.getElementById('mainContent').style.display = 'none';
+  document.getElementById('settingsPage').classList.remove('active');
+  document.getElementById('statusPage').classList.add('active');
+  renderMyOrders();
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
@@ -544,7 +528,6 @@ function openModal(id) {
 function closeModal(id) {
   document.getElementById(id).classList.remove('active');
   document.body.style.overflow = '';
-  // إعادة تعيين فورم البيع عند الإغلاق
   if(id === 'sellModal') {
     uploadedImages = [];
     document.getElementById('sellPreviewImages').innerHTML = '';
@@ -552,23 +535,153 @@ function closeModal(id) {
   }
 }
 
-// إغلاق المودال عند الضغط خارجها
 document.querySelectorAll('.modal-overlay').forEach(modal => {
-  modal.addEventListener('click', e => {
-    if (e.target === modal) closeModal(modal.id);
-  });
+  modal.addEventListener('click', e => { if (e.target === modal) closeModal(modal.id); });
 });
 
-// ===== رفع الصور =====
+// ===== السلة الجانبية (NEW) =====
+function toggleCart() {
+  document.getElementById('sideCart').classList.toggle('active');
+  updateCartUI();
+}
+
+function addToCart(id, name, price) {
+  const existing = cart.find(item => item.id === id);
+  if (existing) {
+    existing.qty++;
+  } else {
+    cart.push({ id, name, price, qty: 1, img: allProducts.find(p=>p._id===id)?.images?.[0] });
+  }
+  localStorage.setItem('qorix_cart', JSON.stringify(cart));
+  updateCartUI();
+  showToast(`تم إضافة "${name}" للسلة`, 'success');
+}
+
+function removeFromCart(id) {
+  cart = cart.filter(item => item.id !== id);
+  localStorage.setItem('qorix_cart', JSON.stringify(cart));
+  updateCartUI();
+}
+
+function updateCartUI() {
+  document.getElementById('cartCount').textContent = cart.reduce((sum, item) => sum + item.qty, 0);
+  const container = document.getElementById('cartItems');
+  let total = 0;
+  
+  if (cart.length === 0) {
+    container.innerHTML = '<div style="text-align:center;color:var(--gray);padding:40px"><i class="fas fa-shopping-basket" style="font-size:40px;margin-bottom:15px;display:block"></i>السلة فارغة</div>';
+  } else {
+    container.innerHTML = cart.map(item => {
+      total += item.price * item.qty;
+      return `
+      <div class="cart-item">
+        <img src="${item.img || 'https://via.placeholder.com/70'}" alt="${item.name}">
+        <div class="cart-item-info">
+          <div class="cart-item-name">${item.name}</div>
+          <div class="cart-item-price">$${item.price} x ${item.qty}</div>
+          <div class="remove-item" onclick="removeFromCart('${item.id}')"><i class="fas fa-trash"></i> إزالة</div>
+        </div>
+      </div>`;
+    }).join('');
+  }
+  
+  document.getElementById('cartTotal').textContent = `$${total}`;
+  document.getElementById('checkoutTotal').textContent = `$${total}`;
+}
+
+// ===== Checkout & Orders =====
+function openCheckout() {
+  if (cart.length === 0) {
+    showToast('السلة فارغة!', 'error');
+    return;
+  }
+  toggleCart(); // Close side cart
+  openModal('checkoutModal');
+}
+
+async function handleCheckout(e) {
+  e.preventDefault();
+  const form = e.target;
+  const btn = form.querySelector('.submit-btn');
+  btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> جاري التأكيد...';
+  btn.disabled = true;
+
+  const orderData = {
+    items: cart,
+    customer: {
+      name: form.fullName.value,
+      phone: form.phone.value,
+      email: form.email.value,
+      notes: form.notes.value
+    },
+    total: cart.reduce((sum, item) => sum + (item.price * item.qty), 0),
+    status: 'pending',
+    date: new Date().toISOString()
+  };
+
+  try {
+    // محاولة إرسال للسيرفر (لو فشل نحفظ محلياً عشان مفيش حاجة تضيع)
+    await fetch(API + '/orders', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(orderData)
+    }).catch(() => console.log('Offline mode: saving locally'));
+    
+    // حفظ محلي للعرض في صفحة الحالة
+    myOrders.unshift({ ...orderData, id: 'ORD-' + Date.now(), type: 'purchase' });
+    localStorage.setItem('qorix_orders', JSON.stringify(myOrders));
+    
+    // تفريغ السلة
+    cart = [];
+    localStorage.setItem('qorix_cart', '[]');
+    updateCartUI();
+    
+    closeModal('checkoutModal');
+    openModal('successModal');
+    
+  } catch (err) {
+    showToast('حدث خطأ، يرجى المحاولة لاحقاً', 'error');
+  } finally {
+    btn.innerHTML = '<i class="fas fa-check-circle"></i> تأكيد الطلب';
+    btn.disabled = false;
+  }
+}
+
+function renderMyOrders() {
+  const container = document.getElementById('ordersList');
+  if (myOrders.length === 0) {
+    container.innerHTML = '<div class="empty-state"><i class="fas fa-receipt"></i><p>لا توجد طلبات سابقة</p></div>';
+    return;
+  }
+  
+  container.innerHTML = myOrders.map(order => `
+    <div class="order-card">
+      <div class="order-header">
+        <span class="order-id">#${order.id || 'PENDING'}</span>
+        <span class="order-status status-${order.status || 'pending'}">${order.status === 'completed' ? 'مكتمل' : 'قيد الانتظار'}</span>
+      </div>
+      <div style="margin-bottom:15px">
+        <strong>النوع:</strong> ${order.type === 'purchase' ? 'شراء حساب' : 'بيع حساب'}<br>
+        <strong>التاريخ:</strong> ${new Date(order.date).toLocaleDateString('ar-EG')}<br>
+        ${order.total ? `<strong>الإجمالي:</strong> $${order.total}` : ''}
+      </div>
+      <div style="color:var(--gray);font-size:14px">
+        ${order.type === 'purchase' 
+          ? `عدد المنتجات: ${order.items.length} | العميل: ${order.customer?.name}`
+          : `اللعبة: ${order.game} | البائع: ${order.sellerName}`}
+      </div>
+    </div>
+  `).join('');
+}
+
+// ===== بيع الحساب (محسن) =====
 function handleImageUpload(event) {
   const files = Array.from(event.target.files);
   const preview = document.getElementById('sellPreviewImages');
-  
   if (uploadedImages.length + files.length > 5) {
     showToast('يمكنك رفع 5 صور كحد أقصى', 'error');
     return;
   }
-  
   files.forEach(file => {
     if (!file.type.startsWith('image/')) return;
     const reader = new FileReader();
@@ -581,64 +694,50 @@ function handleImageUpload(event) {
     };
     reader.readAsDataURL(file);
   });
-  
-  showToast(`تم إضافة ${files.length} صورة`, 'success');
 }
 
-// ===== إرسال طلب البيع (للأدمن) =====
 async function handleSellSubmit(e) {
   e.preventDefault();
   const form = e.target;
   const btn = form.querySelector('.submit-btn');
-  const originalText = btn.innerHTML;
   btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> جاري الإرسال...';
   btn.disabled = true;
   
   const formData = new FormData(form);
-  
   const data = {
-    game: formData.get('game'),
-    level: formData.get('level'),
-    price: parseFloat(formData.get('price')),
-    description: formData.get('description'),
-    sellerName: formData.get('sellerName'),
-    sellerPhone: formData.get('sellerPhone'),
-    sellerEmail: formData.get('sellerEmail'),
-    images: uploadedImages // إرسال الصور كـ Base64
+    game: formData.get('game'), level: formData.get('level'), price: parseFloat(formData.get('price')),
+    description: formData.get('description'), sellerName: formData.get('sellerName'),
+    sellerPhone: formData.get('sellerPhone'), sellerEmail: formData.get('sellerEmail'),
+    images: uploadedImages, status: 'pending', date: new Date().toISOString(), type: 'sell'
   };
   
   try {
-    const res = await fetch(API + '/sell-account', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(data)
-    });
+    await fetch(API + '/sell-account', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data)
+    }).catch(() => console.log('Offline mode'));
     
-    const result = await res.json();
-    if (res.ok) {
-      showToast('تم إرسال طلب البيع بنجاح! سنتواصل معك قريباً 👑', 'success');
-      closeModal('sellModal');
-    } else {
-      throw new Error(result.message || 'فشل الإرسال');
-    }
+    myOrders.unshift({ ...data, id: 'SELL-' + Date.now() });
+    localStorage.setItem('qorix_orders', JSON.stringify(myOrders));
+    
+    closeModal('sellModal');
+    openModal('successModal'); // نفس رسالة النجاح
+    
   } catch (err) {
-    showToast(err.message, 'error');
+    showToast('فشل الإرسال', 'error');
   } finally {
-    btn.innerHTML = originalText;
+    btn.innerHTML = '<i class="fas fa-paper-plane"></i> إرسال طلب البيع';
     btn.disabled = false;
   }
 }
 
-// ===== المصادقة (تسجيل الدخول / إنشاء حساب) =====
+// ===== المصادقة =====
 function toggleAuthMode() {
   const loginForm = document.getElementById('loginForm');
   const registerForm = document.getElementById('registerForm');
   if (loginForm.style.display === 'none') {
-    loginForm.style.display = 'block';
-    registerForm.style.display = 'none';
+    loginForm.style.display = 'block'; registerForm.style.display = 'none';
   } else {
-    loginForm.style.display = 'none';
-    registerForm.style.display = 'block';
+    loginForm.style.display = 'none'; registerForm.style.display = 'block';
   }
 }
 
@@ -650,14 +749,9 @@ async function handleLogin(e) {
   
   try {
     const res = await fetch(API + '/auth/login', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        email: form.email.value,
-        password: form.password.value
-      })
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: form.email.value, password: form.password.value })
     });
-    
     const data = await res.json();
     if (res.ok && data.token) {
       localStorage.setItem('qorix_token', data.token);
@@ -684,16 +778,9 @@ async function handleRegister(e) {
   
   try {
     const res = await fetch(API + '/auth/register', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        name: form.name.value,
-        email: form.email.value,
-        phone: form.phone.value,
-        password: form.password.value
-      })
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name: form.name.value, email: form.email.value, phone: form.phone.value, password: form.password.value })
     });
-    
     const data = await res.json();
     if (res.ok && data.token) {
       localStorage.setItem('qorix_token', data.token);
@@ -716,9 +803,7 @@ function updateAuthUI() {
   const authBtn = document.getElementById('authBtn');
   if (currentUser) {
     authBtn.innerHTML = `<i class="fas fa-user-check"></i><span>${currentUser.name}</span>`;
-    authBtn.onclick = () => {
-      showToast(`مرحباً ${currentUser.name}! بريدك: ${currentUser.email}`, 'info');
-    };
+    authBtn.onclick = () => showToast(`مرحباً ${currentUser.name}`, 'info');
   } else {
     authBtn.innerHTML = `<i class="fas fa-user"></i><span>دخول / تسجيل</span>`;
     authBtn.onclick = () => openModal('authModal');
@@ -727,152 +812,32 @@ function updateAuthUI() {
 
 // ===== الإعدادات =====
 function loadSettings() {
-  // تحميل اللغة
   const savedLang = localStorage.getItem('qorix_lang');
   if (savedLang) document.getElementById('langSelect').value = savedLang;
-  
-  // تحميل الوضع الليلي
   const darkMode = localStorage.getItem('qorix_dark_mode') !== 'false';
-  const darkToggle = document.getElementById('darkModeToggle');
-  if (!darkMode) darkToggle.classList.remove('active');
-  
-  // تحميل حجم الخط
-  const fontSize = localStorage.getItem('qorix_font_size') || 'medium';
-  document.getElementById('fontSizeSelect').value = fontSize;
-  applyFontSize(fontSize);
-  
-  // تحميل إشعارات الواتساب
-  const whatsappNotify = localStorage.getItem('qorix_whatsapp_notify') === 'true';
-  if (whatsappNotify) document.getElementById('whatsappNotifyToggle').classList.add('active');
-  
-  // تحميل رقم الواتساب
-  const userPhone = localStorage.getItem('qorix_user_phone');
-  if (userPhone) document.getElementById('userPhone').value = userPhone;
-  
-  // تحميل حفظ السلة
-  const saveCart = localStorage.getItem('qorix_save_cart') !== 'false';
-  if (!saveCart) document.getElementById('saveCartToggle').classList.remove('active');
-  
-  // تحديث عداد السلة
-  document.getElementById('cartCount').textContent = cart.length;
+  if (!darkMode) document.getElementById('darkModeToggle').classList.remove('active');
 }
 
 function toggleSetting(key, element) {
   element.classList.toggle('active');
-  const isActive = element.classList.contains('active');
-  localStorage.setItem(`qorix_${key}`, isActive);
-  
-  if (key === 'darkMode') {
-    showToast(isActive ? 'تم تفعيل الوضع الليلي 🌙' : 'تم تفعيل الوضع النهاري ☀️', 'success');
-  } else if (key === 'whatsappNotify') {
-    showToast(isActive ? 'تم تفعيل إشعارات الواتساب 📱' : 'تم إيقاف إشعارات الواتساب', 'success');
-  } else if (key === 'saveCart') {
-    showToast(isActive ? 'تم تفعيل حفظ السلة' : 'تم إيقاف حفظ السلة', 'success');
-  }
+  localStorage.setItem(`qorix_${key}`, element.classList.contains('active'));
+  showToast('تم تحديث الإعدادات', 'success');
 }
 
 function changeLanguage(lang) {
   localStorage.setItem('qorix_lang', lang);
-  showToast(lang === 'ar' ? 'تم تغيير اللغة للعربية' : 'Language changed to English', 'success');
+  showToast(lang === 'ar' ? 'تم تغيير اللغة' : 'Language changed', 'success');
 }
 
-function changeFontSize(size) {
-  localStorage.setItem('qorix_font_size', size);
-  applyFontSize(size);
-  showToast('تم تغيير حجم الخط', 'success');
-}
-
-function applyFontSize(size) {
-  const sizes = { small: '14px', medium: '16px', large: '18px' };
-  document.body.style.fontSize = sizes[size] || '16px';
-}
-
-function saveSetting(key, value) {
-  localStorage.setItem(`qorix_${key}`, value);
-  showToast('تم الحفظ بنجاح', 'success');
-}
-
-function clearAllData() {
-  if (confirm('هل أنت متأكد من مسح جميع البيانات المحفوظة؟ لا يمكن التراجع.')) {
-    localStorage.clear();
-    cart = [];
-    currentUser = null;
-    document.getElementById('cartCount').textContent = '0';
-    updateAuthUI();
-    showToast('تم مسح جميع البيانات بنجاح', 'success');
-    setTimeout(() => location.reload(), 1500);
-  }
-}
-
-// ===== سلة المشتريات (NEW WITH ACTIONS) =====
-function addToCart(productId, productName) {
-  if (!cart.includes(productId)) {
-    cart.push(productId);
-    localStorage.setItem('qorix_cart', JSON.stringify(cart));
-    document.getElementById('cartCount').textContent = cart.length;
-    
-    // عرض إشعار مخصص مع خيارات
-    showCartSuccessToast(productName);
-  } else {
-    showToast('المنتج موجود بالفعل في السلة', 'info');
-  }
-}
-
-function showCartSuccessToast(productName) {
-  const container = document.getElementById('toastContainer');
-  const toast = document.createElement('div');
-  toast.className = 'toast success';
-  
-  toast.innerHTML = `
-    <div class="toast-header">
-      <i class="fas fa-check-circle" style="color:var(--success);font-size:20px"></i>
-      <span>تمت الإضافة للسلة بنجاح!</span>
-    </div>
-    <div class="toast-body">تم إضافة "${productName}" إلى سلة مشترياتك.</div>
-    <div class="toast-actions">
-      <button class="toast-btn secondary" onclick="this.parentElement.parentElement.remove()">حسناً</button>
-      <button class="toast-btn primary" onclick="window.open('https://wa.me/+201000000000?text=أريد إتمام طلبي من المتجر', '_blank')">
-        <i class="fab fa-whatsapp"></i> واتساب
-      </button>
-    </div>
-  `;
-  
-  container.appendChild(toast);
-  
-  // إزالة تلقائية بعد 8 ثواني لو المستخدم ميعملش حاجة
-  setTimeout(() => { 
-    if(toast.parentElement) {
-      toast.style.opacity = '0'; 
-      setTimeout(() => toast.remove(), 400); 
-    }
-  }, 8000);
-}
-
-function viewCart() {
-  if (cart.length === 0) {
-    showToast('السلة فارغة حالياً', 'info');
-  } else {
-    showToast(`لديك ${cart.length} منتجات في السلة. تواصل معنا لإتمام الطلب!`, 'success');
-  }
-}
-
-// ===== إشعارات Toast العادية =====
+// ===== إشعارات Toast =====
 function showToast(message, type = 'success') {
   const container = document.getElementById('toastContainer');
   const toast = document.createElement('div');
   toast.className = `toast ${type}`;
   const icon = type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-circle' : 'info-circle';
-  toast.innerHTML = `
-    <div class="toast-header">
-      <i class="fas fa-${icon}" style="font-size:20px"></i>
-      <span>${message}</span>
-    </div>
-  `;
+  toast.innerHTML = `<i class="fas fa-${icon}" style="margin-left:10px"></i><span>${message}</span>`;
   container.appendChild(toast);
-  setTimeout(() => { 
-    toast.style.opacity = '0'; 
-    setTimeout(() => toast.remove(), 400); 
-  }, 4000);
+  setTimeout(() => { toast.style.opacity = '0'; setTimeout(() => toast.remove(), 400); }, 3000);
 }
 </script>
 </body>
