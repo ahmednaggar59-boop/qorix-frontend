@@ -190,30 +190,14 @@ async function handleLogin(e){
   e.preventDefault();
   const email = document.getElementById('loginEmail').value;
   const password = document.getElementById('loginPass').value;
+  const btn = e.target.querySelector('button');
+  const originalText = btn.innerHTML;
   
-  // ✅ التحقق المباشر والدخول الفوري
-  if (email === 'admin@qorix.com' && password === 'qorixAdmin2026!') {
-    const localToken = 'hardcoded-admin-token-' + Date.now();
-    const localUser = {
-      _id: 'admin-hardcoded-id',
-      name: 'Qorix Admin',
-      email: 'admin@qorix.com',
-      role: 'admin'
-    };
-    
-    localStorage.setItem('qorix_admin_token', localToken);
-    localStorage.setItem('qorix_admin_user', JSON.stringify(localUser));
-    
-    token = localToken;
-    adminUser = localUser;
-    showDash(); 
-    loadAll(); 
-    showToast('أهلاً بك يا أدمن 👑 (وضع محلي)');
-    return;
-  }
-  
-  // محاولة الاتصال بالسيرفر للمستخدمين العاديين
+  btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> جاري التحقق...';
+  btn.disabled = true;
+
   try {
+    // محاولة الاتصال بالسيرفر للحصول على توكن حقيقي
     const res = await fetch(API + '/auth/login', {
       method: 'POST',
       headers: {'Content-Type': 'application/json'},
@@ -223,18 +207,24 @@ async function handleLogin(e){
     const data = await res.json();
     
     if (res.ok && data.token && data.user?.role === 'admin') {
+      // حفظ التوكن الحقيقي والبيانات
       token = data.token;
       adminUser = data.user;
       localStorage.setItem('qorix_admin_token', token);
       localStorage.setItem('qorix_admin_user', JSON.stringify(adminUser));
+      
       showDash(); 
       loadAll(); 
       showToast('أهلاً بك يا أدمن 👑');
     } else {
-      throw new Error(data.message || 'بيانات خاطئة');
+      throw new Error(data.message || 'بيانات خاطئة أو ليس لديك صلاحية الأدمن');
     }
   } catch (err) {
-    showToast(err.message,'error');
+    console.error('Login Error:', err);
+    showToast(err.message, 'error');
+  } finally {
+    btn.innerHTML = originalText;
+    btn.disabled = false;
   }
 }
 
@@ -472,47 +462,7 @@ async function deleteItem(path, reloadType) {
   }
 }
 
-// ===== AUTO LOGIN TO GET REAL TOKEN & LOAD DATA =====
-window.addEventListener('load', async () => {
-  // لو فيه توكن محلي، نحاول نجيب توكن حقيقي من السيرفر الأول
-  if (token && token.startsWith('hardcoded')) {
-    try {
-      const res = await fetch(API + '/auth/login', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ 
-          email: 'admin@qorix.com', 
-          password: 'qorixAdmin2026!' 
-        })
-      });
-      
-      const data = await res.json();
-      
-      if (res.ok && data.token && data.user?.role === 'admin') {
-        // استبدال التوكن المحلي بالتوكن الحقيقي
-        token = data.token;
-        adminUser = data.user;
-        localStorage.setItem('qorix_admin_token', token);
-        localStorage.setItem('qorix_admin_user', JSON.stringify(adminUser));
-        
-        console.log('✅ Auto-login successful! Got real admin token.');
-        showDash(); 
-        loadAll(); // جلب البيانات بالتوكن الجديد
-        return;
-      }
-    } catch (err) {
-      console.warn('⚠️ Auto-login failed, falling back to local mode:', err);
-    }
-  }
-  
-  // لو مفيش توكن أصلاً أو الأوتو لوجين فشل، نشوف الحالة العادية
-  if (token && adminUser) {
-    showDash();
-    loadAll();
-  } else {
-    showLogin();
-  }
-});
+
 
 document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
 </script>
