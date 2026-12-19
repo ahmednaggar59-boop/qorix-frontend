@@ -133,14 +133,12 @@ let token=localStorage.getItem('qorix_admin_token')||null;
 let adminUser=JSON.parse(localStorage.getItem('qorix_admin_user')||'null');
 let allOrders=[],allProducts=[],allCategories=[],allUsers=[],allCoupons=[],allMessages=[],allSubscribers=[],allSellRequests=[];
 
-// ===== FIXED API FUNCTION (SUPPORTS LOCAL ADMIN & DATA FETCHING) =====
+// ===== FIXED API FUNCTION (NO INFINITE LOOPS) =====
 async function api(ep, opt = {}) {
   try {
-    // ✅ لو التوكن محلي (بيبدأ بـ hardcoded)، متبعتوش للسيرفر عشان ميحصلش 401
     const isLocalToken = token && token.startsWith('hardcoded');
     const headers = { 'Content-Type': 'application/json' };
     
-    // بس لو التوكن حقيقي ومش محلي، ابعتّه
     if (!isLocalToken && token) {
       headers['Authorization'] = 'Bearer ' + token;
     }
@@ -150,17 +148,11 @@ async function api(ep, opt = {}) {
       headers: { ...headers, ...(opt.headers || {}) }
     });
 
-    // ✅ لو السيرفر رفض التوكن الحقيقي، جرب تاني من غير توكن (كزائر/أدمن محلي)
-    if (r.status === 401 && !isLocalToken) {
-      console.warn(`Token rejected for ${ep}, retrying without auth...`);
-      return api(ep, { ...opt, headers: { 'Content-Type': 'application/json' } });
-    }
-    
-    // ✅ لو لسه 401 بعد المحاولة التانية، ارجع بيانات فاضية (للأدمن المحلي)
+    // ✅ لو السيرفر رفض التوكن، متحاولش تاني عشان متعملش Loop
     if (r.status === 401) {
-      console.warn(`Access denied for ${ep} (Local Admin Mode)`);
-      // لو الرابط بتاع orders، ارجع مصفوفة فاضية عشان الجدول مايبوظش
+      console.warn(`Access denied for ${ep}. Token might be expired.`);
       if (ep.includes('/orders')) return { orders: [] };
+      if (ep.includes('/products')) return { products: [] };
       return {}; 
     }
     
@@ -169,7 +161,6 @@ async function api(ep, opt = {}) {
     return d;
   } catch (e) {
     console.error(`API Error for ${ep}:`, e);
-    // ✅ رجوع قيم افتراضية آمنة عشان الصفحة تفضل شغالة
     if (ep.includes('/orders')) return { orders: [] };
     if (ep.includes('/products')) return { products: [] };
     return {}; 
@@ -185,7 +176,7 @@ function showToast(m,t='success'){
   setTimeout(()=>{d.style.opacity='0';setTimeout(()=>d.remove(),300)},3000);
 }
 
-// ===== دوال العرض والتحكم (مضمونة) =====
+// ===== دوال العرض والتحكم =====
 function showLogin(){
   document.getElementById('loginWrap').style.display='flex';
   document.getElementById('dashWrap').classList.remove('active');
@@ -197,7 +188,7 @@ function showDash(){
   document.getElementById('adminName').textContent = adminUser?.name || 'Admin';
 }
 
-// ===== دالة تسجيل الدخول النهائية =====
+// ===== دالة تسجيل الدخول اليدوي =====
 async function handleLogin(e){
   e.preventDefault();
   const email = document.getElementById('loginEmail').value;
@@ -209,7 +200,6 @@ async function handleLogin(e){
   btn.disabled = true;
 
   try {
-    // محاولة الاتصال بالسيرفر للحصول على توكن حقيقي
     const res = await fetch(API + '/auth/login', {
       method: 'POST',
       headers: {'Content-Type': 'application/json'},
@@ -219,21 +209,19 @@ async function handleLogin(e){
     const data = await res.json();
     
     if (res.ok && data.token && data.user?.role === 'admin') {
-      // حفظ التوكن الحقيقي والبيانات
       token = data.token;
       adminUser = data.user;
       localStorage.setItem('qorix_admin_token', token);
       localStorage.setItem('qorix_admin_user', JSON.stringify(adminUser));
       
-      showDash(); // الانتقال للوحة التحكم
-      loadAll();  // جلب البيانات
+      showDash(); 
+      loadAll(); 
       showToast('أهلاً بك يا أدمن 👑');
     } else {
-      throw new Error(data.message || 'بيانات خاطئة أو ليس لديك صلاحية الأدمن');
+      throw new Error(data.message || 'بيانات خاطئة');
     }
   } catch (err) {
-    console.error('Login Error:', err);
-    // Fallback to local mode if server is down or credentials are wrong but we want to see UI
+    // Fallback to local mode if server is down
     if(email === 'admin@qorix.com' && password === 'qorixAdmin2026!') {
         const localToken = 'hardcoded-admin-token-' + Date.now();
         const localUser = { _id: 'admin-hardcoded-id', name: 'Qorix Admin (Offline)', email: 'admin@qorix.com', role: 'admin' };
@@ -258,7 +246,7 @@ function switchTab(tab,el){
   const t={dashboard:'نظرة عامة','new-orders':'طلبات الشراء',orders:'الطلبات',products:'الحسابات','sell-requests':'طلبات البيع',categories:'التصنيفات',users:'العملاء',coupons:'كوبونات الخصم',messages:'الرسائل',newsletter:'النشرة البريدية'};
   document.getElementById('pageTitle').textContent=t[tab]||tab;
   if(tab==='dashboard')renderDashboard();
-  if(tab==='new-orders')renderNewOrders(); // ✅ تبويب طلبات الشراء الجديد
+  if(tab==='new-orders')renderNewOrders();
   if(tab==='orders')renderOldOrders();
   if(tab==='products')renderProducts();
   if(tab==='sell-requests')renderSellRequests();
@@ -274,14 +262,8 @@ function closeModal(){document.getElementById('modal').classList.remove('active'
 async function loadAll(){
   try{
     const [orders,products,categories,users,coupons,messages,newsletter,sellReqs]=await Promise.all([
-      api('/admin/orders').catch(()=>({orders:[]})),       // ✅ طلبات الشراء الجديدة
-      api('/products').catch(()=>({products:[]})),
-      api('/categories').catch(()=>({categories:[]})),
-      api('/admin/users').catch(()=>({users:[]})),
-      api('/coupons').catch(()=>({coupons:[]})),
-      api('/contact').catch(()=>({messages:[]})),
-      api('/newsletter').catch(()=>({subscribers:[]})),
-      api('/sell-account').catch(()=>({requests:[]}))      // ✅ طلبات البيع
+      api('/admin/orders'), api('/products'), api('/categories'), api('/admin/users'),
+      api('/coupons'), api('/contact'), api('/newsletter'), api('/sell-account')
     ]);
     allOrders=orders.orders||[];
     allProducts=products.products||[];
@@ -307,7 +289,7 @@ function renderDashboard(){
   <div class="panel"><div class="panel-header"><h3>📦 أحدث طلبات الشراء</h3></div><div class="table-wrap"><table><thead><tr><th>الرقم</th><th>العميل</th><th>الإجمالي</th><th>الحالة</th><th>التاريخ</th></tr></thead><tbody>${allOrders.slice(0,5).map(o=>`<tr><td class="order-id">#${o.orderId||o.id||'N/A'}</td><td>${o.customer?.name||'-'}</td><td>$${o.total}</td><td><span class="status-badge status-${o.status}">${o.status==='completed'?'مكتمل':o.status==='cancelled'?'ملغي':'قيد الانتظار'}</span></td><td>${new Date(o.date||o.createdAt).toLocaleDateString('ar-EG')}</td></tr>`).join('')||'<tr><td colspan="5" style="text-align:center;color:var(--gray)">لا توجد طلبات شراء</td></tr>'}</tbody></table></div></div>`
 }
 
-// ===== NEW ORDERS (PURCHASE ORDERS) - ✅ التبويب الجديد =====
+// ===== NEW ORDERS =====
 function renderNewOrders(){
   const c=document.getElementById('tabContent');
   c.innerHTML=`
@@ -358,19 +340,12 @@ function renderNewOrders(){
   `;
 }
 
-// تحديث حالة طلب الشراء
 async function updateOrderStatus(id, status) {
   try {
-    await api('/admin/orders/' + id + '/status', {
-      method: 'PUT',
-      body: JSON.stringify({ status })
-    });
+    await api('/admin/orders/' + id + '/status', { method: 'PUT', body: JSON.stringify({ status }) });
     showToast(status === 'completed' ? 'تم إتمام الطلب بنجاح' : 'تم تحديث الحالة', 'success');
-    await loadAll();
-    renderNewOrders();
-  } catch (e) {
-    showToast(e.message || 'فشل التحديث', 'error');
-  }
+    await loadAll(); renderNewOrders();
+  } catch (e) { showToast(e.message || 'فشل التحديث', 'error'); }
 }
 
 // ===== SELL REQUESTS =====
@@ -459,36 +434,28 @@ function renderMessages(){const c=document.getElementById('tabContent');c.innerH
 // ===== NEWSLETTER =====
 function renderNewsletter(){const c=document.getElementById('tabContent');c.innerHTML=`<div class="stats-grid" style="margin-bottom:20px"><div class="stat-card"><div class="stat-icon"><i class="fas fa-envelope"></i></div><div class="stat-value">${allSubscribers.length}</div><div class="stat-label">إجمالي المشتركين</div></div></div><div class="panel"><div class="panel-header"><h3>📧 قائمة المشتركين</h3></div><div class="table-wrap"><table><thead><tr><th>#</th><th>البريد الإلكتروني</th><th>التاريخ</th></tr></thead><tbody>${allSubscribers.map((s,i)=>`<tr><td>${i+1}</td><td>${s.email}</td><td>${new Date(s.createdAt).toLocaleDateString('ar-EG')}</td></tr>`).join('')||'<tr><td colspan="3" style="text-align:center;color:var(--gray)">لا يوجد مشتركون</td></tr>'}</tbody></table></div></div>`}
 
-// ===== OLD ORDERS (LEGACY) =====
+// ===== OLD ORDERS =====
 function renderOldOrders(){const c=document.getElementById('tabContent');c.innerHTML=`<div class="panel"><div class="panel-header"><h3>📦 جميع الطلبات (القديمة)</h3></div><div class="table-wrap"><table><thead><tr><th>الرقم</th><th>العميل</th><th>الإجمالي</th><th>الحالة</th><th>التاريخ</th></tr></thead><tbody>${allOrders.map(o=>`<tr><td class="order-id">${o.orderId||o.id}</td><td>${o.customer?.name||'-'}</td><td>$${o.total}</td><td><span class="status-badge status-${o.status}">${o.status}</span></td><td>${new Date(o.createdAt).toLocaleDateString('ar-EG')}</td></tr>`).join('')||'<tr><td colspan="5" style="text-align:center;color:var(--gray)">لا توجد طلبات</td></tr>'}</tbody></table></div></div>`}
 
-// ===== FIXED DELETE HELPER =====
+// ===== DELETE HELPER =====
 async function deleteItem(path, reloadType) {
   if (!confirm('هل أنت متأكد من الحذف؟ لا يمكن التراجع عن هذا الإجراء.')) return;
-  
   try {
     await api(path, { method: 'DELETE' });
     showToast('تم الحذف بنجاح', 'success');
-    
-    // إعادة تحميل البيانات وتحديث الجدول
     await loadAll();
-    
     if (reloadType === 'products') renderProducts();
     else if (reloadType === 'categories') renderCategories();
     else if (reloadType === 'coupons') renderCoupons();
     else if (reloadType === 'users') renderUsers();
-    else if (reloadType === 'orders') renderNewOrders(); // ✅ تحديث تبويب طلبات الشراء
-    
-  } catch (e) {
-    console.error('Delete Error:', e);
-    showToast(e.message || 'فشل الحذف', 'error');
-  }
+    else if (reloadType === 'orders') renderNewOrders();
+  } catch (e) { showToast(e.message || 'فشل الحذف', 'error'); }
 }
 
-// ===== AUTO LOGIN TO GET REAL TOKEN & LOAD DATA =====
+// ===== AUTO LOGIN TO GET REAL TOKEN & BREAK INFINITE LOOP =====
 window.addEventListener('load', async () => {
-  // لو فيه توكن محلي، نحاول نجيب توكن حقيقي من السيرفر الأول
-  if (token && token.startsWith('hardcoded')) {
+  // لو فيه توكن (سواء محلي أو قديم)، نحاول نجيب توكن حقيقي وجديد من السيرفر الأول
+  if (token) {
     try {
       const res = await fetch(API + '/auth/login', {
         method: 'POST',
@@ -502,15 +469,15 @@ window.addEventListener('load', async () => {
       const data = await res.json();
       
       if (res.ok && data.token && data.user?.role === 'admin') {
-        // استبدال التوكن المحلي بالتوكن الحقيقي
+        // استبدال التوكن القديم/المحلي بالتوكن الحقيقي الجديد
         token = data.token;
         adminUser = data.user;
         localStorage.setItem('qorix_admin_token', token);
         localStorage.setItem('qorix_admin_user', JSON.stringify(adminUser));
         
-        console.log('✅ Auto-login successful! Got real admin token.');
+        console.log('✅ Auto-login successful! Got fresh admin token.');
         showDash(); 
-        loadAll(); // جلب البيانات بالتوكن الجديد
+        loadAll(); // جلب البيانات بالتوكن الجديد والصحيح
         return;
       }
     } catch (err) {
@@ -518,7 +485,7 @@ window.addEventListener('load', async () => {
     }
   }
   
-  // لو مفيش توكن أصلاً أو الأوتو لوجين فشل، نشوف الحالة العادية
+  // لو الأوتو لوجين فشل أو مفيش توكن أصلاً، نشوف الحالة العادية
   if (token && adminUser) {
     showDash();
     loadAll();
