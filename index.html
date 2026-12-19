@@ -589,7 +589,7 @@ function updateCartUI() {
   document.getElementById('checkoutTotal').textContent = `$${total}`;
 }
 
-// ===== Checkout & Orders =====
+// ===== Checkout & Orders (PRO VERSION) =====
 function openCheckout() {
   if (cart.length === 0) {
     showToast('السلة فارغة!', 'error');
@@ -603,16 +603,18 @@ async function handleCheckout(e) {
   e.preventDefault();
   const form = e.target;
   const btn = form.querySelector('.submit-btn');
-  btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> جاري التأكيد...';
+  const originalText = btn.innerHTML;
+  
+  btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> جاري تأكيد الطلب...';
   btn.disabled = true;
 
   const orderData = {
     items: cart,
     customer: {
-      name: form.fullName.value,
-      phone: form.phone.value,
-      email: form.email.value,
-      notes: form.notes.value
+      name: form.fullName.value.trim(),
+      phone: form.phone.value.trim(),
+      email: form.email.value?.trim() || '',
+      notes: form.notes.value?.trim() || ''
     },
     total: cart.reduce((sum, item) => sum + (item.price * item.qty), 0),
     status: 'pending',
@@ -620,18 +622,28 @@ async function handleCheckout(e) {
   };
 
   try {
-    // محاولة إرسال للسيرفر (لو فشل نحفظ محلياً عشان مفيش حاجة تضيع)
-    await fetch(API + '/orders', {
+    // ✅ إرسال للسيرفر مع معالجة الأخطاء بذكاء
+    const response = await fetch(API + '/orders', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(orderData)
-    }).catch(() => console.log('Offline mode: saving locally'));
+    });
+
+    if (!response.ok) throw new Error('فشل الاتصال بالسيرفر');
     
-    // حفظ محلي للعرض في صفحة الحالة
-    myOrders.unshift({ ...orderData, id: 'ORD-' + Date.now(), type: 'purchase' });
+    const result = await response.json();
+    if (!result.success) throw new Error(result.message || 'حدث خطأ غير متوقع');
+
+    // ✅ حفظ محلي كـ Backup آمن
+    myOrders.unshift({ 
+      ...orderData, 
+      id: result.orderId || 'ORD-' + Date.now(), 
+      type: 'purchase',
+      serverSynced: true 
+    });
     localStorage.setItem('qorix_orders', JSON.stringify(myOrders));
     
-    // تفريغ السلة
+    // تفريغ السلة وإظهار النجاح
     cart = [];
     localStorage.setItem('qorix_cart', '[]');
     updateCartUI();
@@ -640,9 +652,16 @@ async function handleCheckout(e) {
     openModal('successModal');
     
   } catch (err) {
-    showToast('حدث خطأ، يرجى المحاولة لاحقاً', 'error');
+    console.error('Checkout Error:', err);
+    // ✅ حتى لو السيرفر فشل، نحفظ الطلب محلياً عشان ميضيعش
+    myOrders.unshift({ ...orderData, id: 'LOCAL-' + Date.now(), type: 'purchase', serverSynced: false });
+    localStorage.setItem('qorix_orders', JSON.stringify(myOrders));
+    
+    showToast('تم حفظ طلبك محلياً. سيتم إرساله عند عودة الاتصال.', 'info');
+    closeModal('checkoutModal');
+    showStatusPage(); // توجيه العميل لصفحة الحالة
   } finally {
-    btn.innerHTML = '<i class="fas fa-check-circle"></i> تأكيد الطلب';
+    btn.innerHTML = originalText;
     btn.disabled = false;
   }
 }
@@ -674,7 +693,7 @@ function renderMyOrders() {
   `).join('');
 }
 
-// ===== بيع الحساب (محسن) =====
+// ===== بيع الحساب (PRO VERSION) =====
 function handleImageUpload(event) {
   const files = Array.from(event.target.files);
   const preview = document.getElementById('sellPreviewImages');
@@ -700,32 +719,51 @@ async function handleSellSubmit(e) {
   e.preventDefault();
   const form = e.target;
   const btn = form.querySelector('.submit-btn');
-  btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> جاري الإرسال...';
+  const originalText = btn.innerHTML;
+  
+  btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> جاري إرسال طلب البيع...';
   btn.disabled = true;
   
   const formData = new FormData(form);
   const data = {
-    game: formData.get('game'), level: formData.get('level'), price: parseFloat(formData.get('price')),
-    description: formData.get('description'), sellerName: formData.get('sellerName'),
-    sellerPhone: formData.get('sellerPhone'), sellerEmail: formData.get('sellerEmail'),
-    images: uploadedImages, status: 'pending', date: new Date().toISOString(), type: 'sell'
+    game: formData.get('game'), 
+    level: formData.get('level'), 
+    price: parseFloat(formData.get('price')),
+    description: formData.get('description'), 
+    sellerName: formData.get('sellerName'),
+    sellerPhone: formData.get('sellerPhone'), 
+    sellerEmail: formData.get('sellerEmail'),
+    images: uploadedImages, 
+    status: 'pending', 
+    date: new Date().toISOString(), 
+    type: 'sell'
   };
   
   try {
-    await fetch(API + '/sell-account', {
-      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data)
-    }).catch(() => console.log('Offline mode'));
-    
-    myOrders.unshift({ ...data, id: 'SELL-' + Date.now() });
+    const response = await fetch(API + '/sell-account', {
+      method: 'POST', 
+      headers: { 'Content-Type': 'application/json' }, 
+      body: JSON.stringify(data)
+    });
+
+    if (!response.ok) throw new Error('فشل الاتصال بالسيرفر');
+
+    myOrders.unshift({ ...data, id: 'SELL-' + Date.now(), type: 'sell', serverSynced: true });
     localStorage.setItem('qorix_orders', JSON.stringify(myOrders));
     
     closeModal('sellModal');
-    openModal('successModal'); // نفس رسالة النجاح
+    openModal('successModal');
     
   } catch (err) {
-    showToast('فشل الإرسال', 'error');
+    console.error('Sell Submit Error:', err);
+    myOrders.unshift({ ...data, id: 'LOCAL-SELL-' + Date.now(), type: 'sell', serverSynced: false });
+    localStorage.setItem('qorix_orders', JSON.stringify(myOrders));
+    
+    showToast('تم حفظ طلب البيع محلياً. سيتم إرساله قريباً.', 'info');
+    closeModal('sellModal');
+    showStatusPage();
   } finally {
-    btn.innerHTML = '<i class="fas fa-paper-plane"></i> إرسال طلب البيع';
+    btn.innerHTML = originalText;
     btn.disabled = false;
   }
 }
