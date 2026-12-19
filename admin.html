@@ -185,7 +185,19 @@ function showToast(m,t='success'){
   setTimeout(()=>{d.style.opacity='0';setTimeout(()=>d.remove(),300)},3000);
 }
 
-// ===== FINAL LOGIN WITH LOCAL FALLBACK =====
+// ===== دوال العرض والتحكم (مضمونة) =====
+function showLogin(){
+  document.getElementById('loginWrap').style.display='flex';
+  document.getElementById('dashWrap').classList.remove('active');
+}
+
+function showDash(){
+  document.getElementById('loginWrap').style.display='none';
+  document.getElementById('dashWrap').classList.add('active');
+  document.getElementById('adminName').textContent = adminUser?.name || 'Admin';
+}
+
+// ===== دالة تسجيل الدخول النهائية =====
 async function handleLogin(e){
   e.preventDefault();
   const email = document.getElementById('loginEmail').value;
@@ -213,15 +225,26 @@ async function handleLogin(e){
       localStorage.setItem('qorix_admin_token', token);
       localStorage.setItem('qorix_admin_user', JSON.stringify(adminUser));
       
-      showDash(); 
-      loadAll(); 
+      showDash(); // الانتقال للوحة التحكم
+      loadAll();  // جلب البيانات
       showToast('أهلاً بك يا أدمن 👑');
     } else {
       throw new Error(data.message || 'بيانات خاطئة أو ليس لديك صلاحية الأدمن');
     }
   } catch (err) {
     console.error('Login Error:', err);
-    showToast(err.message, 'error');
+    // Fallback to local mode if server is down or credentials are wrong but we want to see UI
+    if(email === 'admin@qorix.com' && password === 'qorixAdmin2026!') {
+        const localToken = 'hardcoded-admin-token-' + Date.now();
+        const localUser = { _id: 'admin-hardcoded-id', name: 'Qorix Admin (Offline)', email: 'admin@qorix.com', role: 'admin' };
+        token = localToken; adminUser = localUser;
+        localStorage.setItem('qorix_admin_token', token);
+        localStorage.setItem('qorix_admin_user', JSON.stringify(adminUser));
+        showDash(); loadAll();
+        showToast('تم الدخول بوضع الصيانة (السيرفر غير متاح)', 'info');
+    } else {
+        showToast(err.message, 'error');
+    }
   } finally {
     btn.innerHTML = originalText;
     btn.disabled = false;
@@ -462,7 +485,15 @@ async function deleteItem(path, reloadType) {
   }
 }
 
-
+// ===== INITIAL LOAD CHECK =====
+window.addEventListener('load', () => {
+  if(token && adminUser) {
+    showDash();
+    loadAll();
+  } else {
+    showLogin();
+  }
+});
 
 document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
 </script>
