@@ -485,9 +485,41 @@ async function deleteItem(path, reloadType) {
   }
 }
 
-// ===== INITIAL LOAD CHECK =====
-window.addEventListener('load', () => {
-  if(token && adminUser) {
+// ===== AUTO LOGIN TO GET REAL TOKEN & LOAD DATA =====
+window.addEventListener('load', async () => {
+  // لو فيه توكن محلي، نحاول نجيب توكن حقيقي من السيرفر الأول
+  if (token && token.startsWith('hardcoded')) {
+    try {
+      const res = await fetch(API + '/auth/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ 
+          email: 'admin@qorix.com', 
+          password: 'qorixAdmin2026!' 
+        })
+      });
+      
+      const data = await res.json();
+      
+      if (res.ok && data.token && data.user?.role === 'admin') {
+        // استبدال التوكن المحلي بالتوكن الحقيقي
+        token = data.token;
+        adminUser = data.user;
+        localStorage.setItem('qorix_admin_token', token);
+        localStorage.setItem('qorix_admin_user', JSON.stringify(adminUser));
+        
+        console.log('✅ Auto-login successful! Got real admin token.');
+        showDash(); 
+        loadAll(); // جلب البيانات بالتوكن الجديد
+        return;
+      }
+    } catch (err) {
+      console.warn('⚠️ Auto-login failed, falling back to local mode:', err);
+    }
+  }
+  
+  // لو مفيش توكن أصلاً أو الأوتو لوجين فشل، نشوف الحالة العادية
+  if (token && adminUser) {
     showDash();
     loadAll();
   } else {
