@@ -876,7 +876,43 @@ function showToast(message, type = 'success') {
   toast.innerHTML = `<i class="fas fa-${icon}" style="margin-left:10px"></i><span>${message}</span>`;
   container.appendChild(toast);
   setTimeout(() => { toast.style.opacity = '0'; setTimeout(() => toast.remove(), 400); }, 3000);
+}// ===== مزامنة الطلبات المحلية مع السيرفر تلقائياً =====
+async function syncLocalOrders() {
+  const localOrders = JSON.parse(localStorage.getItem('qorix_orders') || '[]');
+  const unsyncedOrders = localOrders.filter(o => !o.serverSynced);
+  
+  if (unsyncedOrders.length === 0) return;
+  
+  console.log(`🔄 Syncing ${unsyncedOrders.length} local orders...`);
+  
+  for (const order of unsyncedOrders) {
+    try {
+      const endpoint = order.type === 'purchase' ? '/orders' : '/sell-account';
+      const response = await fetch(API + endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(order)
+      });
+      
+      if (response.ok) {
+        const result = await response.json();
+        // تحديث الحالة لمحلي إنه اتزامن
+        order.serverSynced = true;
+        order.id = result.orderId || order.id;
+        showToast(`تم إرسال طلب #${order.id} بنجاح!`, 'success');
+      }
+    } catch (err) {
+      console.error('Sync failed for order:', order.id);
+    }
+  }
+  
+  // حفظ التحديثات الجديدة
+  localStorage.setItem('qorix_orders', JSON.stringify(localOrders));
 }
+
+// تشغيل المزامنة كل ما الصفحة تفتح أو النت يرجع
+window.addEventListener('load', syncLocalOrders);
+window.addEventListener('online', syncLocalOrders);
 </script>
 </body>
 </html>
