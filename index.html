@@ -117,10 +117,18 @@ footer{background:var(--dark);border-top:1px solid var(--gray-light);padding:60p
 .whatsapp-float:hover{transform:scale(1.1)}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.4)}70%{box-shadow:0 0 0 15px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
 
-/* Toast Notifications */
-.toast-container{position:fixed;top:20px;left:20px;z-index:9999}
-.toast{background:var(--card);border:1px solid var(--primary);color:var(--white);padding:15px 25px;border-radius:12px;margin-bottom:10px;display:flex;align-items:center;gap:12px;animation:slideIn .4s ease;box-shadow:var(--shadow);min-width:300px}
+/* Toast Notifications - IMPROVED */
+.toast-container{position:fixed;top:20px;left:20px;z-index:9999;display:flex;flex-direction:column;gap:10px}
+.toast{background:var(--card);border:1px solid var(--primary);color:var(--white);padding:20px;border-radius:12px;animation:slideIn .4s ease;box-shadow:var(--shadow);min-width:320px;max-width:400px}
 .toast.success{border-color:var(--success)}.toast.error{border-color:var(--error)}
+.toast-header{display:flex;align-items:center;gap:10px;margin-bottom:10px;font-weight:700}
+.toast-body{font-size:14px;color:var(--gray);margin-bottom:15px}
+.toast-actions{display:flex;gap:10px}
+.toast-btn{padding:8px 16px;border-radius:8px;border:none;cursor:pointer;font-size:13px;font-weight:600;transition:var(--transition)}
+.toast-btn.primary{background:var(--primary);color:var(--dark)}
+.toast-btn.secondary{background:var(--gray-light);color:var(--white)}
+.toast-btn:hover{opacity:0.9}
+
 @keyframes slideIn{from{transform:translateX(-100%);opacity:0}to{transform:translateX(0);opacity:1}}
 
 @media(max-width:768px){.nav-links{display:none}.hero h1{font-size:32px}.products-grid{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}.filters-section{flex-direction:column}.search-box,.filter-select{width:100%}}
@@ -149,7 +157,7 @@ footer{background:var(--dark);border-top:1px solid var(--gray-light);padding:60p
         <i class="fas fa-user"></i>
         <span>دخول / تسجيل</span>
       </div>
-      <div class="action-btn" onclick="showToast('السلة قيد التطوير','info')">
+      <div class="action-btn" onclick="viewCart()">
         <i class="fas fa-shopping-cart"></i>
         <span>السلة</span>
         <div class="cart-count" id="cartCount">0</div>
@@ -486,7 +494,7 @@ function renderProducts(products) {
             <span class="price">$${p.price}</span>
             ${p.oldPrice ? `<span class="old-price">$${p.oldPrice}</span>` : ''}
           </div>
-          <button class="add-cart-btn" onclick="addToCart('${p._id}')"><i class="fas fa-plus"></i></button>
+          <button class="add-cart-btn" onclick="addToCart('${p._id}', '${p.name}')"><i class="fas fa-plus"></i></button>
         </div>
       </div>
     </div>`;
@@ -796,25 +804,70 @@ function clearAllData() {
   }
 }
 
-// ===== سلة المشتريات =====
-function addToCart(productId) {
+// ===== سلة المشتريات (NEW WITH ACTIONS) =====
+function addToCart(productId, productName) {
   if (!cart.includes(productId)) {
     cart.push(productId);
     localStorage.setItem('qorix_cart', JSON.stringify(cart));
     document.getElementById('cartCount').textContent = cart.length;
-    showToast('تمت الإضافة للسلة 🛒', 'success');
+    
+    // عرض إشعار مخصص مع خيارات
+    showCartSuccessToast(productName);
   } else {
     showToast('المنتج موجود بالفعل في السلة', 'info');
   }
 }
 
-// ===== إشعارات Toast =====
+function showCartSuccessToast(productName) {
+  const container = document.getElementById('toastContainer');
+  const toast = document.createElement('div');
+  toast.className = 'toast success';
+  
+  toast.innerHTML = `
+    <div class="toast-header">
+      <i class="fas fa-check-circle" style="color:var(--success);font-size:20px"></i>
+      <span>تمت الإضافة للسلة بنجاح!</span>
+    </div>
+    <div class="toast-body">تم إضافة "${productName}" إلى سلة مشترياتك.</div>
+    <div class="toast-actions">
+      <button class="toast-btn secondary" onclick="this.parentElement.parentElement.remove()">حسناً</button>
+      <button class="toast-btn primary" onclick="window.open('https://wa.me/+201000000000?text=أريد إتمام طلبي من المتجر', '_blank')">
+        <i class="fab fa-whatsapp"></i> واتساب
+      </button>
+    </div>
+  `;
+  
+  container.appendChild(toast);
+  
+  // إزالة تلقائية بعد 8 ثواني لو المستخدم ميعملش حاجة
+  setTimeout(() => { 
+    if(toast.parentElement) {
+      toast.style.opacity = '0'; 
+      setTimeout(() => toast.remove(), 400); 
+    }
+  }, 8000);
+}
+
+function viewCart() {
+  if (cart.length === 0) {
+    showToast('السلة فارغة حالياً', 'info');
+  } else {
+    showToast(`لديك ${cart.length} منتجات في السلة. تواصل معنا لإتمام الطلب!`, 'success');
+  }
+}
+
+// ===== إشعارات Toast العادية =====
 function showToast(message, type = 'success') {
   const container = document.getElementById('toastContainer');
   const toast = document.createElement('div');
   toast.className = `toast ${type}`;
   const icon = type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-circle' : 'info-circle';
-  toast.innerHTML = `<i class="fas fa-${icon}"></i><span>${message}</span>`;
+  toast.innerHTML = `
+    <div class="toast-header">
+      <i class="fas fa-${icon}" style="font-size:20px"></i>
+      <span>${message}</span>
+    </div>
+  `;
   container.appendChild(toast);
   setTimeout(() => { 
     toast.style.opacity = '0'; 
