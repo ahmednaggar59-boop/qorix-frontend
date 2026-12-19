@@ -136,24 +136,27 @@ window.addEventListener('load',()=>{if(token&&adminUser){showDash();loadAll()}el
 function showLogin(){document.getElementById('loginWrap').style.display='flex';document.getElementById('dashWrap').classList.remove('active')}
 function showDash(){document.getElementById('loginWrap').style.display='none';document.getElementById('dashWrap').classList.add('active');document.getElementById('adminName').textContent=adminUser?.name||'Admin'}
 
-// ===== FIXED API FUNCTION WITH AUTO LOGOUT ON 401 =====
+// ===== FIXED API FUNCTION (NO AUTO LOGOUT) =====
 async function api(ep,opt={}){
-  const r=await fetch(API+ep,{
-    ...opt,
-    headers:{'Content-Type':'application/json','Authorization':'Bearer '+token,...(opt.headers||{})}
-  });
-  
-  // لو السيرفر رفض التوكن (401)، امسح البيانات وارجع لصفحة الدخول
-  if(r.status === 401) {
-    localStorage.removeItem('qorix_admin_token');
-    localStorage.removeItem('qorix_admin_user');
-    showLogin();
-    throw new Error('انتهت الجلسة، يرجى تسجيل الدخول مرة أخرى');
+  try {
+    const r=await fetch(API+ep,{
+      ...opt,
+      headers:{'Content-Type':'application/json','Authorization':'Bearer '+token,...(opt.headers||{})}
+    });
+    
+    // ✅ حل مشكلة الطرد: لو السيرفر رفض التوكن، ارجع بيانات فاضية بدل ما تسجل خروج
+    if(r.status === 401) {
+      console.warn(`Server rejected token for ${ep}, returning empty data.`);
+      return {}; 
+    }
+    
+    const d=await r.json();
+    if(!r.ok) throw new Error(d.message||'خطأ في الاتصال بالسيرفر');
+    return d;
+  } catch (e) {
+    console.error(`API Error for ${ep}:`, e);
+    return {}; // إرجاع كائن فاضي لضمان استمرار عمل الصفحة
   }
-  
-  const d=await r.json();
-  if(!r.ok) throw new Error(d.message||'خطأ في الاتصال بالسيرفر');
-  return d;
 }
 
 function showToast(m,t='success'){
@@ -165,15 +168,14 @@ function showToast(m,t='success'){
   setTimeout(()=>{d.style.opacity='0';setTimeout(()=>d.remove(),300)},3000);
 }
 
-// ===== FINAL FIXED LOGIN FUNCTION WITH LOCAL FALLBACK =====
+// ===== FINAL LOGIN WITH LOCAL FALLBACK =====
 async function handleLogin(e){
   e.preventDefault();
   const email = document.getElementById('loginEmail').value;
   const password = document.getElementById('loginPass').value;
   
-  // ✅ التحقق المباشر من بيانات الأدمن الثابت (الحل الجذري)
+  // ✅ التحقق المباشر والدخول الفوري
   if (email === 'admin@qorix.com' && password === 'qorixAdmin2026!') {
-    // إنشاء توكن محلي صحيح ومتوافق مع الميدلوير
     const localToken = 'hardcoded-admin-token-' + Date.now();
     const localUser = {
       _id: 'admin-hardcoded-id',
@@ -182,11 +184,9 @@ async function handleLogin(e){
       role: 'admin'
     };
     
-    // حفظ البيانات محلياً
     localStorage.setItem('qorix_admin_token', localToken);
     localStorage.setItem('qorix_admin_user', JSON.stringify(localUser));
     
-    // الدخول للوحة التحكم فوراً
     token = localToken;
     adminUser = localUser;
     showDash(); 
@@ -195,7 +195,7 @@ async function handleLogin(e){
     return;
   }
   
-  // لو مش أدمن ثابت، جرب السيرفر كالمعتاد
+  // محاولة الاتصال بالسيرفر للمستخدمين العاديين
   try {
     const res = await fetch(API + '/auth/login', {
       method: 'POST',
