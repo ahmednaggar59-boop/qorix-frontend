@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Qorix | لوحة التحكم المتكاملة</title>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Tajawal:wght@400;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -250,6 +250,21 @@ td,th{overflow-wrap:anywhere}
 }
 @media(max-width:350px){.main-content{padding-inline:9px}.panel{padding:10px}.table-wrap tbody tr{padding:10px;gap:0 9px}.dashboard-stats .stat-card:not(.stat-money){padding:10px 7px}.dashboard-stats .stat-label{font-size:11px}.admin-shortcuts button{padding:10px}}
 
+
+/* Mobile admin navigation, matching the storefront's black and gold style. */
+.admin-dock{display:none}
+@media(max-width:992px){
+ .dash-wrap.active .admin-dock{display:grid}
+ .admin-dock{position:fixed;inset-inline:0;bottom:0;z-index:45;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;background:var(--card);border-top:1px solid #c9a96140;box-shadow:0 -8px 24px #0005;padding:6px 6px max(7px,env(safe-area-inset-bottom));width:100%}
+ .admin-dock button{position:relative;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:4px;min-height:52px;min-width:0;padding:5px 2px;background:transparent;border:1px solid transparent;border-radius:10px;color:#bbb;font:600 11px/1.4 'Cairo',sans-serif;cursor:pointer}
+ .admin-dock button i{font-size:19px}
+ .admin-dock button[aria-current="page"]{background:#c9a96113;color:var(--primary);border-color:#c9a96130}
+ .admin-dock button:focus-visible{outline:2px solid var(--primary);outline-offset:1px}
+ .admin-dock-count{position:absolute;top:1px;inset-inline-end:5px;min-width:17px;max-width:32px;padding:1px 4px;background:var(--primary);color:#15110a;border-radius:20px;font-size:10px;line-height:1.5;font-weight:900}
+ .main-content{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
+ .admin-header-actions #adminRefresh:disabled{opacity:.75;cursor:wait}
+}
+@media(max-width:350px){.admin-dock button{font-size:10px}.admin-dock-count{inset-inline-end:2px;font-size:9px}}
 </style>
 </head>
 <body>
@@ -288,6 +303,13 @@ td,th{overflow-wrap:anywhere}
     </div>
     <div id="tabContent"></div>
   </main>
+  <nav class="admin-dock" id="adminDock" aria-label="التنقل السريع للأدمن">
+    <button type="button" data-admin-tab="dashboard" onclick="goAdminTab('dashboard')" aria-current="page"><i class="fas fa-chart-line" aria-hidden="true"></i><span>نظرة عامة</span></button>
+    <button type="button" data-admin-tab="orders" onclick="goAdminTab('orders')"><i class="fas fa-shopping-bag" aria-hidden="true"></i><span>الشراء</span><b class="admin-dock-count" id="dockPurchaseCount" hidden></b></button>
+    <button type="button" data-admin-tab="sell-requests" onclick="goAdminTab('sell-requests')"><i class="fas fa-hand-holding-usd" aria-hidden="true"></i><span>البيع</span><b class="admin-dock-count" id="dockSellCount" hidden></b></button>
+    <button type="button" data-admin-tab="products" onclick="goAdminTab('products')"><i class="fas fa-gamepad" aria-hidden="true"></i><span>الحسابات</span></button>
+    <button type="button" data-admin-tab="more" onclick="toggleAdminMenu()" aria-controls="sidebar" aria-expanded="false" id="dockMore"><i class="fas fa-ellipsis-h" aria-hidden="true"></i><span>المزيد</span></button>
+  </nav>
 </div>
 <div class="modal" id="modal"><div class="modal-content" id="modalContent"></div></div>
 <div id="imageViewer" class="image-viewer" role="dialog" aria-modal="true" aria-label="صور الحساب" hidden>
@@ -300,11 +322,31 @@ td,th{overflow-wrap:anywhere}
 <script>
 const API='https://velora-backend-gz1i.onrender.com/api';
 let token=localStorage.getItem('qorix_admin_token')||null;
-let adminUser=null,activeAdminTab='dashboard';
+const adminTabTitles={dashboard:'نظرة عامة',orders:'طلبات الشراء',products:'الحسابات','sell-requests':'طلبات البيع',categories:'التصنيفات',users:'العملاء',coupons:'كوبونات الخصم',messages:'الرسائل',newsletter:'النشرة البريدية'};
+const ADMIN_TAB_KEY='qorix_admin_active_tab';
+function readAdminTab(){try{const value=sessionStorage.getItem(ADMIN_TAB_KEY);return Object.prototype.hasOwnProperty.call(adminTabTitles,value)?value:'dashboard'}catch{return 'dashboard'}}
+function rememberAdminTab(tab){try{sessionStorage.setItem(ADMIN_TAB_KEY,tab)}catch{}}
+let adminUser=null,activeAdminTab=readAdminTab();
+function syncAdminNavigation(){
+ const dockTabs=['dashboard','orders','sell-requests','products'];
+ const dockActive=dockTabs.includes(activeAdminTab)?activeAdminTab:'more';
+ document.querySelectorAll('#adminDock [data-admin-tab]').forEach(b=>{if(b.dataset.adminTab===dockActive)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+ document.querySelectorAll('.sidebar-nav li').forEach(li=>{const active=li.getAttribute('onclick')?.startsWith("switchTab('"+activeAdminTab+"'");li.classList.toggle('active',Boolean(active));if(active)li.setAttribute('aria-current','page');else li.removeAttribute('aria-current')});
+ document.getElementById('pageTitle').textContent=adminTabTitles[activeAdminTab]||adminTabTitles.dashboard;
+}
+function updateAdminDockCounts(){
+ const entries=[['dockPurchaseCount',allOrders.filter(o=>o.status==='pending'||o.status==='processing').length],['dockSellCount',allSellRequests.filter(o=>!o.status||o.status==='pending').length]];
+ for(const [id,count] of entries){const b=document.getElementById(id);b.textContent=count>99?'99+':String(count);b.hidden=count===0;}
+}
 let adminProductView={search:'',stock:'',category:'',sort:''};
 function goAdminTab(tab){const el=[...document.querySelectorAll('.sidebar-nav li')].find(l=>l.getAttribute('onclick')?.startsWith("switchTab('"+tab+"'"));switchTab(tab,el)}
 function renderActiveAdminTab(){const handlers={dashboard:renderDashboard,orders:renderOrders,products:renderProducts,'sell-requests':renderSellRequests,categories:renderCategories,users:renderUsers,coupons:renderCoupons,messages:renderMessages,newsletter:renderNewsletter};(handlers[activeAdminTab]||renderDashboard)()}
-async function refreshAdminData(){const button=document.getElementById('adminRefresh');if(button.disabled)return;button.disabled=true;try{await loadAll()}catch(e){showToast(e.message,'error')}finally{button.disabled=false}}
+function refreshAdminData(){
+ const button=document.getElementById('adminRefresh');if(button.disabled)return;
+ rememberAdminTab(activeAdminTab);
+ button.disabled=true;button.setAttribute('aria-busy','true');button.innerHTML='<i class="fas fa-spinner fa-spin" aria-hidden="true"></i> جاري التحديث';
+ window.location.reload();
+}
 function adminFilterToolbar(statusOptions=[]){
  return `<div class="admin-tools"><input id="adminTableSearch" type="search" placeholder="ابحث بالاسم أو الرقم أو النص..." aria-label="بحث في الجدول" oninput="filterAdminTable()">
  ${statusOptions.length?`<select id="adminTableStatus" aria-label="تصفية الحالة" onchange="filterAdminTable()"><option value="">كل الحالات</option>${statusOptions.map(([key,label])=>`<option value="${esc(key)}">${esc(label)}</option>`).join('')}</select>`:''}<span class="tool-count" id="adminTableCount" aria-live="polite"></span></div>`;
@@ -323,12 +365,13 @@ let allOrders=[],allProducts=[],allCategories=[],allUsers=[],allCoupons=[],allMe
 
 window.addEventListener('load',async()=>{showLogin();if(!token)return;try{adminUser=(await api('/admin/me')).user;showDash();await loadAll()}catch(e){adminLogout();showToast(e.message,'error')}});
 function showLogin(){toggleAdminMenu(false);document.getElementById('loginWrap').style.display='flex';document.getElementById('dashWrap').classList.remove('active')}
-function showDash(){document.getElementById('loginWrap').style.display='none';document.getElementById('dashWrap').classList.add('active');document.getElementById('adminName').textContent=adminUser?.name||'Admin'}
+function showDash(){document.getElementById('loginWrap').style.display='none';document.getElementById('dashWrap').classList.add('active');document.getElementById('adminName').textContent=adminUser?.name||'Admin';syncAdminNavigation();updateAdminDockCounts();document.getElementById('tabContent').innerHTML='<div class="panel" role="status"><i class="fas fa-spinner fa-spin"></i> جاري تحميل أحدث البيانات...</div>'}
 
 // ===== FIXED API FUNCTION WITH AUTO LOGOUT ON 401 =====
 async function api(ep,opt={}){
   const r=await fetch(API+ep,{
     ...opt,
+    cache:'no-store',
     headers:{'Content-Type':'application/json','Authorization':'Bearer '+token,...(opt.headers||{})}
   });
 
@@ -370,16 +413,12 @@ async function handleLogin(e){
  }catch(err){adminLogout();showToast(err.message,'error')}
  finally{if(button)button.disabled=false;}
 }
-function adminLogout(){activeAdminTab='dashboard';adminProductView={search:'',stock:'',category:'',sort:''};token=null;adminUser=null;allOrders=[];allProducts=[];allCategories=[];allUsers=[];allCoupons=[];allMessages=[];allSubscribers=[];allSellRequests=[];document.getElementById('tabContent').innerHTML='';closeModal();localStorage.removeItem('qorix_admin_token');localStorage.removeItem('qorix_admin_user');showLogin()}
+function adminLogout(){activeAdminTab='dashboard';rememberAdminTab('dashboard');adminProductView={search:'',stock:'',category:'',sort:''};token=null;adminUser=null;allOrders=[];allProducts=[];allCategories=[];allUsers=[];allCoupons=[];allMessages=[];allSubscribers=[];allSellRequests=[];document.getElementById('tabContent').innerHTML='';closeModal();localStorage.removeItem('qorix_admin_token');localStorage.removeItem('qorix_admin_user');showLogin()}
 function switchTab(tab,el){
-  activeAdminTab=tab;toggleAdminMenu(false);
-  document.querySelectorAll('.sidebar-nav li').forEach(l=>l.classList.remove('active'));
-  if(el)el.classList.add('active');
-  const t={dashboard:'نظرة عامة',orders:'طلبات الشراء',products:'الحسابات','sell-requests':'طلبات البيع',categories:'التصنيفات',users:'العملاء',coupons:'كوبونات الخصم',messages:'الرسائل',newsletter:'النشرة البريدية'};
-  document.getElementById('pageTitle').textContent=t[tab]||tab;
-  if(tab==='dashboard')renderDashboard();if(tab==='orders')renderOrders();if(tab==='products')renderProducts();
-  if(tab==='sell-requests')renderSellRequests();if(tab==='categories')renderCategories();if(tab==='users')renderUsers();
-  if(tab==='coupons')renderCoupons();if(tab==='messages')renderMessages();if(tab==='newsletter')renderNewsletter();
+  if(!Object.prototype.hasOwnProperty.call(adminTabTitles,tab))return;
+  activeAdminTab=tab;rememberAdminTab(tab);toggleAdminMenu(false);
+  syncAdminNavigation();renderActiveAdminTab();
+  window.scrollTo({top:0,behavior:'instant'});
 }
 function closeModal(){closeImageViewer();document.getElementById('modal').classList.remove('active')}
 
@@ -404,7 +443,7 @@ async function loadAll(){
  if(messages)allMessages=messages.messages;
  if(newsletter)allSubscribers=newsletter.subscribers;
  if(sell)allSellRequests=sell.requests;
- renderActiveAdminTab();
+ updateAdminDockCounts();renderActiveAdminTab();
  if(result.some(r=>r.status==='rejected'))document.getElementById('tabContent').insertAdjacentHTML('afterbegin','<div class="panel" style="padding:15px">تعذر تحميل بعض البيانات؛ الأرقام قد تكون غير مكتملة. <button class="btn btn-sm" onclick="loadAll()">إعادة المحاولة</button></div>');
 }
 // ===== DASHBOARD =====
@@ -753,7 +792,7 @@ function toggleAdminMenu(force){
  const sidebar=document.getElementById('sidebar'),button=document.getElementById('adminMenuButton');
  const open=typeof force==='boolean'?force:!sidebar.classList.contains('active');
  sidebar.classList.toggle('active',open);document.getElementById('adminBackdrop').classList.toggle('active',open);
- button.setAttribute('aria-expanded',String(open));
+ button.setAttribute('aria-expanded',String(open));document.getElementById('dockMore').setAttribute('aria-expanded',String(open));
 }
 function showSellImage(index,trigger){
  if(!sellGallery.length)return;
