@@ -271,6 +271,9 @@ td,th{overflow-wrap:anywhere}
 .archive-stats>div{display:flex;flex-direction:column;gap:3px;min-width:0;padding:14px;border:1px solid var(--gray-light);border-radius:12px;background:var(--dark)}
 .archive-stats strong{font-size:25px;color:var(--primary);overflow-wrap:anywhere;line-height:1.3}.archive-stats span{font-size:12px;color:#bbb}.archive-stats>div:nth-child(2) strong{color:var(--success)}.archive-kind{display:block;color:var(--accent);margin-bottom:4px}.archive-game{display:block;color:#aaa}.archive-empty{text-align:center!important;padding:24px!important;color:var(--gray)}.order-actions select{width:100%;min-width:0;max-width:100%;cursor:pointer}.order-actions select:disabled{opacity:.65;cursor:wait}.admin-archive-table{min-width:700px}
 @media(max-width:992px){.admin-archive-table td:last-child{border:0}.archive-stats>div{padding:10px 8px}.archive-stats strong{font-size:22px}.archive-tools select{flex:1 1 110px}.archive-panel .panel-header>div{min-width:0}}
+
+.admin-bell{position:relative;flex:none}.admin-bell b{position:absolute;top:-6px;inset-inline-end:-5px;border-radius:12px;background:var(--primary);color:#17120a;font-size:10px;padding:1px 4px;min-width:17px}.admin-alert,.inventory-warning{padding:14px;border:1px solid #c9a96166;border-radius:12px;background:#211b12;margin-bottom:14px;color:var(--accent)}.admin-alert p,.inventory-warning p{font-size:13px;margin:6px 0 12px}.finance-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:10px}.finance-grid>div{min-width:0;background:var(--dark);border:1px solid var(--gray-light);border-radius:12px;padding:14px}.finance-grid small{color:#aaa;display:block;font-size:12px}.finance-grid strong{color:var(--primary);display:block;font-size:20px;overflow-wrap:anywhere}.accounting-form{margin-top:18px;border-top:1px solid var(--gray-light);padding-top:16px}.accounting-form h3{color:var(--primary);margin-bottom:8px}
+@media(max-width:600px){.admin-header-actions{gap:5px}.admin-header-actions .admin-bell{min-width:39px;padding:8px}.finance-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.finance-grid>div:last-child{grid-column:1/-1}.finance-grid strong{font-size:18px}}
 </style>
 </head>
 <body>
@@ -306,9 +309,9 @@ td,th{overflow-wrap:anywhere}
     <div class="topbar">
       <button type="button" class="btn btn-outline admin-menu-button" id="adminMenuButton" aria-label="القائمة" aria-controls="sidebar" aria-expanded="false" onclick="toggleAdminMenu()"><span aria-hidden="true">☰</span></button>
       <h2 id="pageTitle">نظرة عامة</h2>
-      <div class="admin-header-actions"><button id="adminRefresh" type="button" class="btn btn-sm btn-outline" onclick="refreshAdminData()" aria-label="تحديث البيانات"><i class="fas fa-sync-alt"></i> تحديث</button><div class="user-chip"><i class="fas fa-user-shield" style="color:var(--primary)"></i><span id="adminName">Admin</span></div></div>
+      <div class="admin-header-actions"><button type="button" id="adminBell" class="btn btn-sm btn-outline admin-bell" onclick="showAdminNotifications()" aria-label="إشعارات الطلبات"><i class="fas fa-bell"></i><b id="adminBellCount" hidden></b></button><button id="adminRefresh" type="button" class="btn btn-sm btn-outline" onclick="refreshAdminData()" aria-label="تحديث البيانات"><i class="fas fa-sync-alt"></i> تحديث</button><div class="user-chip"><i class="fas fa-user-shield" style="color:var(--primary)"></i><span id="adminName">Admin</span></div></div>
     </div>
-    <div id="tabContent"></div>
+    <div class="admin-alert" id="adminAlert" hidden role="status"></div><div id="tabContent"></div>
   </main>
   <nav class="admin-dock" id="adminDock" aria-label="التنقل السريع للأدمن">
     <button type="button" data-admin-tab="dashboard" onclick="goAdminTab('dashboard')" aria-current="page"><i class="fas fa-chart-line" aria-hidden="true"></i><span>نظرة عامة</span></button>
@@ -372,7 +375,7 @@ let allOrders=[],allProducts=[],allCategories=[],allUsers=[],allCoupons=[],allMe
 
 window.addEventListener('load',async()=>{showLogin();if(!token)return;try{adminUser=(await api('/admin/me')).user;showDash();await loadAll()}catch(e){adminLogout();showToast(e.message,'error')}});
 function showLogin(){toggleAdminMenu(false);document.getElementById('loginWrap').style.display='flex';document.getElementById('dashWrap').classList.remove('active')}
-function showDash(){document.getElementById('loginWrap').style.display='none';document.getElementById('dashWrap').classList.add('active');document.getElementById('adminName').textContent=adminUser?.name||'Admin';syncAdminNavigation();updateAdminDockCounts();document.getElementById('tabContent').innerHTML='<div class="panel" role="status"><i class="fas fa-spinner fa-spin"></i> جاري تحميل أحدث البيانات...</div>'}
+function showDash(){document.getElementById('loginWrap').style.display='none';document.getElementById('dashWrap').classList.add('active');document.getElementById('adminName').textContent=adminUser?.name||'Admin';syncAdminNavigation();updateAdminDockCounts();notificationSnapshot=null;notificationUnread=0;document.getElementById('adminBellCount').hidden=true;document.getElementById('adminAlert').hidden=true;pollAdminNotifications();document.getElementById('tabContent').innerHTML='<div class="panel" role="status"><i class="fas fa-spinner fa-spin"></i> جاري تحميل أحدث البيانات...</div>'}
 
 // ===== FIXED API FUNCTION WITH AUTO LOGOUT ON 401 =====
 async function api(ep,opt={}){
@@ -454,9 +457,15 @@ async function loadAll(){
  if(result.some(r=>r.status==='rejected'))document.getElementById('tabContent').insertAdjacentHTML('afterbegin','<div class="panel" style="padding:15px">تعذر تحميل بعض البيانات؛ الأرقام قد تكون غير مكتملة. <button class="btn btn-sm" onclick="loadAll()">إعادة المحاولة</button></div>');
 }
 // ===== DASHBOARD =====
+function adminMoney(n){return Number(n||0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}
+function financialSummary(){
+ const delivered=allOrders.filter(o=>o.status==='completed'||o.status==='delivered');
+ const accounted=delivered.filter(o=>[o.accounting?.received,o.accounting?.cost,o.accounting?.fees].every(v=>typeof v==='number'&&Number.isFinite(v)));
+ return {delivered:delivered.length,recorded:accounted.length,deliveredValue:delivered.reduce((n,o)=>n+Number(o.total||0),0),received:accounted.reduce((n,o)=>n+o.accounting.received,0),net:accounted.reduce((n,o)=>n+o.accounting.received-o.accounting.cost-o.accounting.fees,0)};
+}
 function renderDashboard(){
-  const c=document.getElementById('tabContent');
-  c.innerHTML=`<div class="admin-shortcuts">
+  const c=document.getElementById('tabContent'),f=financialSummary(),legacy=allOrders.filter(o=>!isClosedOrder(o)&&!o.inventoryState).length;
+  c.innerHTML=`${legacy?`<div class="panel inventory-warning"><strong><i class="fas fa-exclamation-triangle"></i> ${legacy} طلب قديم يحتاج مراجعة المخزون</strong><p>افتح الطلبات القديمة واحجز المخزون بعد التأكد من الكمية الفعلية. لن يُخصم المخزون بأثر رجعي تلقائياً.</p><button class="btn btn-sm btn-outline" onclick="goAdminTab('orders')">مراجعة الطلبات</button></div>`: ''}<div class="admin-shortcuts">
    <button type="button" onclick="goAdminTab('orders')"><strong>${allOrders.filter(o=>o.status==='pending'||o.status==='processing').length}</strong><span>طلبات شراء تحتاج متابعة</span><small>عرض الطلبات</small></button>
    <button type="button" onclick="goAdminTab('sell-requests')"><strong>${allSellRequests.filter(o=>!isClosedOrder(o)).length}</strong><span>طلبات بيع تحتاج متابعة</span><small>عرض الطلبات</small></button>
    <button type="button" onclick="goAdminTab('archive')"><strong>${allOrders.filter(isClosedOrder).length+allSellRequests.filter(isClosedOrder).length}</strong><span>أرشيف الطلبات</span><small>المسلّمة والمرفوضة</small></button>
@@ -464,10 +473,11 @@ function renderDashboard(){
    <button type="button" onclick="goAdminTab('products');showProductForm()"><strong><i class="fas fa-plus"></i></strong><span>إضافة حساب جديد</span><small>رفع الصور وبيانات الحساب</small></button>
   </div><div class="stats-grid dashboard-stats">
     <div class="stat-card"><div class="stat-icon"><i class="fas fa-box"></i></div><div class="stat-value">${allOrders.length}</div><div class="stat-label">طلبات الشراء</div></div>
-    <div class="stat-card stat-money"><div class="stat-icon"><i class="fas fa-money-bill"></i></div><div class="stat-value" dir="ltr">$${allOrders.filter(o=>o.status!=='cancelled').reduce((sum,o)=>sum+(Number.isFinite(Number(o.total))?Number(o.total):0),0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}</div><div class="stat-label">قيمة الطلبات غير الملغاة</div></div>
+    <div class="stat-card stat-money"><div class="stat-icon"><i class="fas fa-money-bill"></i></div><div class="stat-value" dir="ltr">$${adminMoney(f.deliveredValue)}</div><div class="stat-label">قيمة طلبات الشراء المسلّمة</div></div>
     <div class="stat-card"><div class="stat-icon"><i class="fas fa-hand-holding-usd"></i></div><div class="stat-value">${allSellRequests.length}</div><div class="stat-label">طلبات البيع</div></div>
     <div class="stat-card"><div class="stat-icon"><i class="fas fa-gamepad"></i></div><div class="stat-value">${allProducts.length}</div><div class="stat-label">الحسابات المعروضة</div></div>
   </div>
+  <div class="panel"><div class="panel-header"><div><h3>الحسابات المالية</h3><p class="archive-help">السجلات المالية المدخلة يدوياً للطلبات المسلّمة (${f.recorded} من ${f.delivered}). لا يتم احتساب الطلبات التي لم تسجل تكلفتها ومبلغها المحصل.</p></div><button class="btn btn-sm btn-outline" onclick="goAdminTab('archive')">سجل الطلبات</button></div><div class="finance-grid"><div><small>المبالغ المحصلة المسجلة</small><strong dir="ltr">$${adminMoney(f.received)}</strong></div><div><small>صافي الربح المسجّل</small><strong dir="ltr">$${adminMoney(f.net)}</strong></div><div><small>طلبات مسلّمة بدون حسابات</small><strong>${f.delivered-f.recorded}</strong></div></div></div>
   <div class="panel"><div class="panel-header"><h3>📦 أحدث طلبات الشراء النشطة</h3></div><div class="table-wrap"><table class="admin-recent-table"><thead><tr><th>الرقم</th><th>العميل</th><th>الإجمالي</th><th>الحالة</th><th>التاريخ</th></tr></thead><tbody>${allOrders.filter(o=>!isClosedOrder(o)).slice(0,5).map(o=>`<tr><td class="order-id" data-label="رقم الطلب" data-wide="true">#${esc(o.orderId||o.id||'N/A')}</td><td data-label="العميل">${esc(o.customer?.name||'-')}</td><td data-label="الإجمالي">$${esc(o.total)}</td><td data-label="الحالة"><span class="status-badge status-${esc(o.status)}">${esc(statusLabels[o.status]||o.status||'قيد الانتظار')}</span></td><td data-label="التاريخ">${new Date(o.date||o.createdAt).toLocaleDateString('ar-EG')}</td></tr>`).join('')||'<tr><td colspan="5" style="text-align:center;color:var(--gray)">لا توجد طلبات شراء</td></tr>'}</tbody></table></div></div>`;
 }
 
@@ -647,7 +657,7 @@ async function showProductForm(id=null){
   <div class="form-group"><label>الاسم *</label><input type="text" name="name" value="${esc(p.name)}" required></div>
   <div class="product-price-row"><div class="form-group"><label>السعر الحالي ($) *</label><input type="number" name="price" value="${esc(p.price)}" required min="0" step="0.01"></div><div class="form-group"><label>السعر السابق ($)</label><input type="number" name="oldPrice" value="${p.oldPrice>0?esc(p.oldPrice):''}" min="0" step="0.01" placeholder="اختياري"></div></div>
   <p class="image-field-note">اكتب السعر السابق الحقيقي فقط إذا كان الحساب مخفضاً.</p>
-  <div class="form-group"><label>الوصف *</label><textarea name="description" required minlength="10">${esc(p.description||'')}</textarea></div><div class="form-group"><label>المخزون *</label><input type="number" name="stock" min="0" step="1" required value="${esc(p.stock??0)}"></div><div class="product-image-section">
+  <div class="form-group"><label>الوصف *</label><textarea name="description" required minlength="10">${esc(p.description||'')}</textarea></div><div class="form-group"><label>الكمية المتاحة للبيع *</label><p class="image-field-note">لا تشمل الحسابات المحجوزة في الطلبات النشطة.</p><input type="number" name="stock" min="0" step="1" required value="${esc(p.stock??0)}"></div><div class="product-image-section">
   <div class="image-section-heading"><strong>الصورة الخارجية (الغلاف) *</strong></div>
   <p class="image-field-note">تظهر هذه الصورة وحدها على بطاقة الحساب، وتكون الصورة الأولى داخل المعرض.</p>
   <div class="form-group product-image-field"><label for="productImageFile">اختر صورة الغلاف</label>
@@ -666,7 +676,7 @@ async function showProductForm(id=null){
   <label class="featured-control"><input type="checkbox" name="featured" ${p.featured?'checked':''}> إظهار الحساب ضمن الاختيارات المميزة في الرئيسية</label>
   <div class="form-group"><label>التصنيف</label><select name="categoryId" required><option value="">-- اختر --</option>${allCategories.map(c=>`<option value="${esc(c._id)}" ${(p.categoryId?._id||p.categoryId)===c._id?'selected':''}>${esc(c.name)}</option>`).join('')}</select></div>
   <button type="submit" class="btn" style="width:100%">${id?'حفظ':'إضافة'}</button>
-  </form>`;const form=m.querySelector('form');productImageStates.set(form,{image:p.images?.[0]||'',extraImages:(p.images||[]).slice(1).filter(x=>typeof x==='string'&&x),loading:false,saving:false});refreshDetailGallery(form);document.getElementById('modal').classList.add('active')
+  </form>`;const form=m.querySelector('form');productImageStates.set(form,{image:p.images?.[0]||'',extraImages:(p.images||[]).slice(1).filter(x=>typeof x==='string'&&x),loading:false,saving:false,expectedStock:Number(p.stock??0)});refreshDetailGallery(form);document.getElementById('modal').classList.add('active')
 }
 async function saveProduct(e,id){
   e.preventDefault();
@@ -679,7 +689,7 @@ async function saveProduct(e,id){
   if(JSON.stringify(data).length>15*1024*1024){showToast('حجم الصور كبير. قلّل عدد الصور أو حجمها','error');return}
   state.saving=true;setImageFormBusy(form,true);button.textContent='جاري الحفظ...';
   try{
-    if(id){await api('/products/'+id,{method:'PUT',body:JSON.stringify(data)});showToast('تم التحديث')}
+    if(id){data.expectedStock=state.expectedStock;await api('/products/'+id,{method:'PUT',body:JSON.stringify(data)});showToast('تم التحديث')}
     else{await api('/products',{method:'POST',body:JSON.stringify(data)});showToast('تمت الإضافة')}
     if(form.isConnected)closeModal();await loadAll();renderProducts();
   }catch(err){showToast(err.message,'error')}
@@ -772,7 +782,7 @@ const managedUpdates=new Set();
 async function changeManagedOrderStatus(id,type,select){
  const list=type==='sell'?allSellRequests:allOrders,record=list.find(o=>o._id===id);if(!record)return;
  const next=select.value,previous=normalizedStatus(record,type),key=type+':'+id;
- if(!statusOptions(type).includes(next)||next===previous||managedUpdates.has(key)){select.value=previous;return}
+ if(!statusOptions(type).includes(next)||(next===previous&&!(type==='purchase'&&!record.inventoryState&&!isClosedOrder(record)))||managedUpdates.has(key)){select.value=previous;return}
  const closing=['completed','rejected','cancelled'].includes(next);
  const reopening=isClosedOrder(record)&&!closing;
  if((closing||reopening)&&!confirm(closing?'سيتم حفظ الطلب في الأرشيف وتحديث حالته لدى الزبون. هل تريد المتابعة؟':'سيعود الطلب إلى قائمة الطلبات النشطة لدى الأدمن والزبون. هل تريد المتابعة؟')){select.value=previous;return}
@@ -785,6 +795,7 @@ async function changeManagedOrderStatus(id,type,select){
   if(token!==session)return;
   const latest=(type==='sell'?allSellRequests:allOrders).find(o=>o._id===id);if(latest)Object.assign(latest,updated,{status:next});else Object.assign(record,updated,{status:next});
   updateAdminDockCounts();renderActiveAdminTab();
+  if(type==='purchase')await refreshAdminInventory();
   showToast(closing?'تم تحديث الطلب ونقله إلى الأرشيف':reopening?'تمت إعادة الطلب إلى النشطة':'تم تحديث حالة الطلب');
  }catch(e){select.value=previous;showToast(e.message,'error')}
  finally{managedUpdates.delete(key);select.disabled=false}
@@ -792,14 +803,51 @@ async function changeManagedOrderStatus(id,type,select){
 function renderOrders(){
  const c=document.getElementById('tabContent'),active=allOrders.filter(o=>!isClosedOrder(o));
  c.innerHTML=`<div class="panel"><div class="panel-header"><div><h3>طلبات الشراء النشطة (${active.length})</h3><p class="archive-help">تم التسليم أو الرفض ينقل الطلب تلقائياً إلى الأرشيف.</p></div>${orderArchiveLink()}</div>${adminFilterToolbar([['pending','قيد المراجعة'],['processing','جاري التنفيذ']])}<div class="table-wrap"><table class="orders-table"><colgroup>${'<col>'.repeat(7)}</colgroup><thead><tr><th>إجراءات</th><th>الحالة</th><th>الرقم</th><th>العميل</th><th>الهاتف</th><th>الإجمالي</th><th>التاريخ</th></tr></thead><tbody>${active.map(o=>`<tr data-filter-row data-status="${normalizedStatus(o,'purchase')}">
- <td data-label="إجراءات"><div class="order-actions"><button class="btn btn-sm btn-outline" onclick="viewOrder('${esc(o._id)}')">التفاصيل</button>${orderStatusSelect(o,'purchase')}</div></td>
- <td data-label="الحالة">${orderBadge(o,'purchase')}</td><td data-label="الرقم" class="order-id">${esc(o.orderId)}</td><td data-label="العميل">${esc(o.customer?.name||'-')}</td><td class="contact-value" data-label="الهاتف">${esc(o.customer?.phone||'-')}</td><td data-label="الإجمالي">$${esc(o.total)}</td><td data-label="التاريخ">${new Date(o.createdAt).toLocaleDateString('ar-EG')}</td></tr>`).join('')||'<tr><td colspan="7" class="archive-empty">لا توجد طلبات شراء نشطة</td></tr>'}</tbody></table></div></div>`;filterAdminTable();
+ <td data-label="إجراءات"><div class="order-actions"><button class="btn btn-sm btn-outline" onclick="viewOrder('${esc(o._id)}')">التفاصيل</button>${orderStatusSelect(o,'purchase')}${!o.inventoryState?`<button type="button" class="btn btn-sm btn-outline" onclick="reserveLegacyPurchase('${esc(o._id)}',this)">مراجعة وحجز المخزون</button><button type="button" class="btn btn-sm btn-outline" onclick="markLegacyDeducted('${esc(o._id)}',this)">تم الخصم سابقاً</button>`:''}</div></td>
+ <td data-label="الحالة">${orderBadge(o,'purchase')}<small class="archive-game">${o.inventoryState==='reserved'?'المخزون محجوز':o.inventoryState==='sold'?'المخزون مسلّم':!o.inventoryState?'طلب قديم غير محجوز':''}</small></td><td data-label="الرقم" class="order-id">${esc(o.orderId)}</td><td data-label="العميل">${esc(o.customer?.name||'-')}</td><td class="contact-value" data-label="الهاتف">${esc(o.customer?.phone||'-')}</td><td data-label="الإجمالي">$${esc(o.total)}</td><td data-label="التاريخ">${new Date(o.createdAt).toLocaleDateString('ar-EG')}</td></tr>`).join('')||'<tr><td colspan="7" class="archive-empty">لا توجد طلبات شراء نشطة</td></tr>'}</tbody></table></div></div>`;filterAdminTable();
+}
+async function refreshAdminInventory(){
+ try{const first=await api('/products?limit=100'),items=[...(first.products||[])];for(let page=2;page<=first.pages;page++){const result=await api('/products?limit=100&page='+page);items.push(...(result.products||[]))}allProducts=items;if(activeAdminTab==='products'||activeAdminTab==='dashboard')renderActiveAdminTab()}catch(e){showToast('تعذر تحديث عرض المخزون. حدّث الصفحة.','error')}
+}
+function reserveLegacyPurchase(id,button){
+ const o=allOrders.find(x=>x._id===id);if(!o||o.inventoryState||isClosedOrder(o))return;
+ if(!confirm('تأكد أن المخزون يعكس الكمية المتوفرة فعلاً، ولم تخصم هذا الطلب سابقاً. حجز الكمية سيخصمها من المتاح.'))return;
+ const control={value:normalizedStatus(o,'purchase'),disabled:false};button.disabled=true;changeManagedOrderStatus(id,'purchase',control).finally(()=>button.disabled=false);
+}
+async function markLegacyDeducted(id,button){
+ if(!confirm('أكد أنك خصمت كمية هذا الطلب سابقاً يدوياً من المخزون الفعلي. لن تخصم مرة أخرى؛ وعند إلغائه قبل التسليم ستعود الكمية.'))return;
+ button.disabled=true;
+ try{const r=await api('/admin/orders/'+encodeURIComponent(id)+'/reconcile-stock',{method:'PUT',body:JSON.stringify({confirmAlreadyDeducted:true})});const o=allOrders.find(x=>x._id===id);if(!o||r.order?.inventoryState!=='reserved')throw Error('لم يتم تأكيد المراجعة');Object.assign(o,r.order);renderActiveAdminTab();showToast('تم تسجيل الحجز السابق دون خصم جديد')}catch(e){showToast(e.message,'error')}finally{button.disabled=false}
 }
 function viewOrder(id){
  const o=allOrders.find(x=>x._id===id);if(!o)return;
- document.getElementById('modalContent').innerHTML=`<div class="modal-header"><h2>طلب ${esc(o.orderId)}</h2><button class="close-btn" onclick="closeModal()">✕</button></div><p>${esc(o.customer?.name||'')} · ${esc(o.customer?.phone||'')} · ${esc(o.customer?.email||'')}</p><p>${esc(o.notes||'')}</p><ul>${(o.items||[]).map(i=>`<li>${esc(i.name)} × ${esc(i.qty)} — $${esc(i.price)}</li>`).join('')}</ul><p>الإجمالي: $${esc(o.total)}</p>`;
+ const ac=o.accounting||{},completed=o.status==='completed';
+ document.getElementById('modalContent').innerHTML=`<div class="modal-header"><h2>طلب ${esc(o.orderId)}</h2><button class="close-btn" onclick="closeModal()">✕</button></div><p>${esc(o.customer?.name||'')} · ${esc(o.customer?.phone||'')} · ${esc(o.customer?.email||'')}</p><p>${esc(o.notes||'')}</p><ul>${(o.items||[]).map(i=>`<li>${esc(i.name)} × ${esc(i.qty)} — $${esc(i.price)}</li>`).join('')}</ul><p>الإجمالي: $${esc(o.total)}</p><p class="archive-help">${o.inventoryState==='reserved'?'محجوز من المخزون':o.inventoryState==='sold'?'الكمية خرجت من المخزون، ولا تعود تلقائياً بعد التسليم':o.inventoryState==='released'?'الحجز محرر':'طلب سابق لنظام حجز المخزون'}</p>
+ ${completed?`<form class="accounting-form" onsubmit="saveAccounting(event,'${esc(id)}')"><h3>تسجيل الحسابات الفعلية ($)</h3><p class="archive-help">اكتب المبلغ المحصل فعلاً، وتكلفة الحساب، وأي رسوم مرتبطة بالبيع. الأرقام داخل الأدمن فقط.</p><div class="form-group"><label>المبلغ المحصل</label><input required name="received" type="number" min="0" step=".01" value="${esc(ac.received??'')}"></div><div class="form-group"><label>تكلفة الحساب</label><input required name="cost" type="number" min="0" step=".01" value="${esc(ac.cost??'')}"></div><div class="form-group"><label>رسوم أو مصاريف</label><input required name="fees" type="number" min="0" step=".01" value="${esc(ac.fees??'')}"></div><button class="btn" type="submit">حفظ الحسابات</button></form>`:''}`;
  document.getElementById('modal').classList.add('active');
 }
+async function saveAccounting(e,id){
+ e.preventDefault();const form=e.target,button=form.querySelector('button[type=submit]');if(button.disabled)return;button.disabled=true;
+ try{const values=new FormData(form),body=Object.fromEntries(['received','cost','fees'].map(k=>[k,Number(values.get(k))]));const result=await api('/admin/orders/'+encodeURIComponent(id)+'/accounting',{method:'PUT',body:JSON.stringify(body)});if(!result.order)throw Error('لم يتم تأكيد الحفظ');const o=allOrders.find(x=>x._id===id);if(o)Object.assign(o,result.order);closeModal();renderActiveAdminTab();showToast('تم حفظ الحسابات الفعلية')}catch(e){showToast(e.message,'error')}finally{button.disabled=false}
+}
+let notificationSnapshot=null,notificationBusy=false,notificationUnread=0;
+function showAdminNotifications(){
+ const alert=document.getElementById('adminAlert');
+ if(!notificationSnapshot){alert.hidden=false;alert.textContent='جاري جلب إشعارات الطلبات...';pollAdminNotifications();return}
+ notificationUnread=0;document.getElementById('adminBellCount').hidden=true;
+ alert.innerHTML=`<strong>الطلبات التي تحتاج متابعة</strong><p>شراء: ${notificationSnapshot.purchaseCount} · بيع: ${notificationSnapshot.sellCount}</p><div class="order-actions"><button type="button" class="btn btn-sm btn-outline" onclick="openNotificationTab('orders')">طلبات الشراء</button><button type="button" class="btn btn-sm btn-outline" onclick="openNotificationTab('sell-requests')">طلبات البيع</button><button class="btn btn-sm" onclick="document.getElementById('adminAlert').hidden=true">إغلاق</button></div>`;alert.hidden=false;
+}
+function openNotificationTab(tab){goAdminTab(tab);document.getElementById('adminAlert').hidden=true;loadAll() }
+async function pollAdminNotifications(){
+ if(!token||document.hidden||notificationBusy)return;
+ const current=token;notificationBusy=true;
+ try{const d=await api('/admin/notifications');if(token!==current)return;const prev=notificationSnapshot;
+ notificationSnapshot=d;
+ for(const [id,value] of [['dockPurchaseCount',d.purchaseCount],['dockSellCount',d.sellCount]]){const el=document.getElementById(id);el.textContent=value>99?'99+':String(value||0);el.hidden=!value}
+ if(prev&&(d.latestPurchase!==prev.latestPurchase||d.latestSell!==prev.latestSell)){notificationUnread++;const b=document.getElementById('adminBellCount');b.textContent=notificationUnread>99?'99+':notificationUnread;b.hidden=false;showToast('وصلت طلبات جديدة. افتح الإشعارات ثم حدّث البيانات.')}
+ }catch{}finally{notificationBusy=false}
+}
+setInterval(pollAdminNotifications,30000);window.addEventListener('focus',pollAdminNotifications);
 // ===== FIXED DELETE HELPER =====
 async function deleteItem(path, reloadType) {
   if (!confirm('هل أنت متأكد من الحذف؟ لا يمكن التراجع عن هذا الإجراء.')) return;

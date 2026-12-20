@@ -2,7 +2,12 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#0a0a0a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<link rel="icon" href="/icon-192.png">
 <title>Qorix | متجر حسابات الألعاب</title>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Tajawal:wght@400;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -612,6 +617,8 @@ html[data-theme="light"] .service-hero{background:linear-gradient(135deg,#f2e7ce
 .customer-order-tabs a{display:flex;gap:9px;align-items:center;justify-content:center;min-width:0;padding:14px 10px;border-radius:10px;font-weight:700;color:var(--gray);font-size:14px;border:1px solid transparent;min-height:48px}
 .customer-order-tabs a[aria-current="page"]{background:var(--dark);border-color:var(--primary);color:var(--primary)}.customer-order-tabs a b{font-size:11px;background:var(--gray-light);border-radius:20px;min-width:22px;text-align:center;padding:3px 5px;color:var(--white);flex:none}.customer-order-tabs a[aria-current="page"] b{background:var(--primary);color:var(--dark)}.customer-order-tabs a i{flex:none}.customer-order-intro{color:var(--gray);font-size:14px;margin-bottom:15px}.customer-history-tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:18px 0 12px}.customer-history-tools input,.customer-history-tools select{padding:10px 12px;color:var(--white);background:var(--card);border:1px solid var(--gray-light);border-radius:10px;min-width:0;max-width:100%;min-height:44px;font-size:16px}.customer-history-tools input{flex:1 1 220px}.customer-history-tools select{flex:1 1 125px}.customer-history-tools span{color:var(--gray);font-size:12px}.status-page .section-title{margin-bottom:20px}
 @media(max-width:600px){.customer-order-tabs a{font-size:12px;padding:11px 6px;gap:5px}.customer-order-tabs a b{min-width:19px;font-size:10px}.customer-order-tabs a span{min-width:0;overflow-wrap:normal}.customer-order-intro{font-size:13px}.customer-history-tools input{flex:1 1 100%}.customer-history-tools select{flex:1 1 120px}.customer-history-tools span{flex:0 0 100%;text-align:end}.status-page .section-title{margin:25px 0 18px}}
+
+.footer-install{background:none;border:0;color:var(--gray);font:inherit;cursor:pointer;text-align:start}.footer-install:hover{color:var(--primary)}.install-instructions{margin:18px 0;background:var(--dark);padding:16px;border-radius:12px;font-size:14px}.install-instructions strong{color:var(--primary)}.install-instructions p{margin:4px 0 14px;color:var(--gray)}
 </style>
 </head>
 <body>
@@ -996,7 +1003,7 @@ html[data-theme="light"] .service-hero{background:linear-gradient(135deg,#f2e7ce
       <ul>
         <li><a href="#" onclick="showHome(event)">الرئيسية</a></li><li><a href="#products" onclick="showProducts(event)">الحسابات</a></li>
         <li><a href="#" onclick="event.preventDefault();showStatusPage()">حالة الطلبات</a></li>
-        <li><a href="#sell" onclick="showSell(event)">بيع حسابك</a></li><li><a href="#contact" onclick="showContact(event)">تواصل معنا</a></li>
+        <li><a href="#sell" onclick="showSell(event)">بيع حسابك</a></li><li><a href="#contact" onclick="showContact(event)">تواصل معنا</a></li><li><a href="/policy.html">سياسة الطلبات والخصوصية</a></li><li><button type="button" class="footer-install" onclick="installQorix()">تثبيت QORIX على الهاتف</button></li>
       </ul>
     </div>
     <div class="footer-col">
@@ -1010,6 +1017,7 @@ html[data-theme="light"] .service-hero{background:linear-gradient(135deg,#f2e7ce
   </div>
   <div class="footer-bottom">© 2026 Qorix. جميع الحقوق محفوظة.</div>
 </footer>
+<div id="installModal" class="modal-overlay" role="dialog" aria-modal="true" aria-label="تثبيت التطبيق"><div class="modal-content"><button class="close-modal" onclick="closeModal('installModal')" aria-label="إغلاق">✕</button><h2 style="color:var(--primary);margin-bottom:15px">تثبيت QORIX</h2><p>يمكنك إضافة المتجر إلى شاشة الهاتف.</p><div class="install-instructions"><strong>iPhone / iPad</strong><p>افتح الموقع في Safari، اضغط مشاركة، ثم إضافة إلى الشاشة الرئيسية.</p><strong>Android</strong><p>افتح قائمة Chrome، واختر تثبيت التطبيق أو إضافة إلى الشاشة الرئيسية إذا ظهر الخيار.</p></div><button class="submit-btn" onclick="closeModal('installModal')">حسناً</button></div></div>
 
 <!-- زر واتساب العائم -->
 <div class="social-float"><a href="https://wa.me/962797140742" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="whatsapp-float"><i class="fab fa-whatsapp"></i></a><a href="https://www.instagram.com/qorix.jo/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="instagram-float"><i class="fab fa-instagram"></i></a></div>
@@ -1044,6 +1052,7 @@ Object.assign(translations,{
 Object.assign(translations,{"أهلاً بك في QORIX":"Welcome to QORIX","اكتشف الحسابات، واحفظ المفضلة، وتابع طلبك من مكان واحد.":"Discover accounts, save favorites and track your orders in one place.","تصفح الحسابات المتاحة":"Browse available accounts","تابع طلبك بسهولة":"Track your order easily","اختيارات مميزة":"Featured picks","عليه خصم":"On sale","عرض الشبكة":"Grid view","عرض القائمة":"List view","عرض المزيد":"Show more","حسابات مشابهة":"Similar accounts","عرض السلة":"View cart","اضغط على الصورة أو اسحب للتنقل بين الصور":"Tap or swipe to navigate the photos","صور":"photos","تحديث الطلبات":"Refresh orders","نسخ رقم الطلب":"Copy reference","تم نسخ رقم الطلب":"Reference copied","نوع الحساب":"Account","الصور المتاحة":"Available photos","اختيار اللعبة":"Browse game","عرض الحساب":"View account","عرض":"Showing","من":"of"});
 Object.assign(translations,{"اتصال":"Call","العودة للرئيسية": "Back to home", "مع QORIX": "with QORIX", "أرسل تفاصيل حسابك وصوره للمراجعة، وتابع طلبك من مكان واحد.": "Submit your account details and photos for review, and track your request in one place.", "ابدأ طلب البيع": "Start selling request", "أدخل تفاصيل الحساب": "Enter account details", "اللعبة والسعر والوصف والصور": "Game, price, description and photos", "أرسل الطلب للمراجعة": "Submit for review", "يراجع فريق المتجر المعلومات": "The store team reviews the information", "تابع حالة طلبك": "Track your request", "احتفظ بالرقم المرجعي بعد الإرسال": "Keep your reference number after submission", "طلب بيع حساب": "Account sale request", "الحقول بعلامة * مطلوبة.": "Fields marked * are required.", "اكتمال البيانات": "Form completion", "بيانات الحساب": "Account details", "اختر اللعبة أو اكتب اسمها": "Choose or enter a game", "مثلاً: المستوى 70": "Example: level 70", "اكتب السعر المطلوب بالدولار الأمريكي.": "Enter your asking price in US dollars.", "اكتب الرتبة والعناصر والمميزات النادرة...": "Describe the rank, items and rare features...", "اذكر المعلومات التي تساعد في تقييم الحساب.": "Include details useful for reviewing the account.", "أضف حتى 5 صور واضحة تظهر تفاصيل الحساب. الصور اختيارية.": "Add up to 5 clear account photos. Photos are optional.", "اختر الصور من جهازك": "Choose photos from your device", "رفع صور الحساب": "Upload account photos", "بيانات التواصل": "Contact details", "لا ترسل كلمات المرور أو رموز التحقق أو معلومات الدخول في الوصف أو الصور.": "Do not share passwords, verification codes or login information in descriptions or photos.", "ملخص طلب البيع": "Sale request summary", "اللعبة": "Game", "المستوى": "Level", "السعر المطلوب": "Asking price", "الصور": "Photos", "إرسال الطلب لا يعني قبول الحساب أو إتمام البيع.": "Submitting a request does not mean your account is accepted or sold.", "قبل إرسال الطلب": "Before submitting", "تأكد من ملكيتك للحساب والسماح بنقله وفق شروط اللعبة.": "Confirm you own the account and transfers are allowed under the game's terms.", "اكتب وصفاً دقيقاً وصوراً حقيقية.": "Provide an accurate description and genuine photos.", "راجع رقم التواصل والسعر.": "Check your contact number and price.", "أسئلة البيع الشائعة": "Selling FAQs", "ماذا يحدث بعد الإرسال؟": "What happens after submission?", "يصل طلبك إلى إدارة المتجر للمراجعة. سيظهر رقم مرجعي لمتابعة الطلب.": "The store team receives your request for review. A reference number will appear for tracking.", "هل يمكنني إضافة أكثر من صورة؟": "Can I add more than one photo?", "نعم، يمكنك إضافة خمس صور وحذف أي صورة قبل الإرسال.": "Yes, add up to five photos and remove any before submission.", "هل يمكنني تعديل الطلب بعد إرساله؟": "Can I edit my submitted request?", "تواصل مع الدعم وأرسل الرقم المرجعي لطلبك.": "Contact support with your request reference.", "متابعة طلباتي": "Track my requests", "تواصل": "Contact", "معنا": "us", "اختر قناة التواصل المناسبة لك، أو اعثر على إجابة لسؤالك.": "Choose a contact channel or find an answer to your question.", "ابدأ محادثة واتساب": "Start WhatsApp chat", "للاستفسارات ومتابعة الطلبات": "Questions and order updates", "فتح واتساب": "Open WhatsApp", "نسخ الرقم": "Copy number", "إنستغرام": "Instagram", "تابع أخبار المتجر وتواصل معنا": "Follow store news and get in touch", "زيارة الحساب": "Visit profile", "أرسل استفسارك عبر البريد": "Send your enquiry by email", "إرسال بريد": "Send email", "كيف نقدر نساعدك؟": "How can we help?", "جهّز رسالتك ثم افتح واتساب لإرسالها بنفسك.": "Prepare your message, then open WhatsApp to send it yourself.", "موضوع الاستفسار": "Enquiry topic", "استفسار عام": "General enquiry", "متابعة طلب": "Track an order", "بيع حساب": "Sell an account", "استفسار عن حساب معروض": "Question about a listing", "مشكلة في الطلب": "Order issue", "رقم الطلب (اختياري)": "Order reference (optional)", "رسالتك *": "Your message *", "اكتب استفسارك هنا...": "Write your enquiry here...", "لا تشارك كلمات المرور أو رموز التحقق عبر أي قناة تواصل.": "Never share passwords or verification codes through any contact channel.", "فتح الرسالة في واتساب": "Open message in WhatsApp", "خدمات سريعة": "Quick services", "الأسئلة الشائعة": "FAQs", "أين أجد رقم طلبي؟": "Where is my order number?", "يظهر الرقم المرجعي بعد إرسال الطلب، وفي صفحة حالة الطلبات.": "Your reference appears after submission and on the order status page.", "كيف أعرف طرق الدفع والتسليم؟": "How do I find payment and delivery methods?", "تواصل مع فريق المتجر لتأكيد الطريقة والتفاصيل قبل إتمام الطلب.": "Contact the store team to confirm the method and details before completing an order.", "كيف أتأكد من حسابات التواصل الرسمية؟": "How do I confirm the official contact channels?", "استخدم الروابط الموجودة في هذه الصفحة للتواصل مع المتجر.": "Use the links on this page to contact the store.", "صورة الحساب": "Account photo", "حذف الصورة": "Remove photo", "تم النسخ": "Copied", "انسخ معلومات التواصل": "Copy contact information", "اكتب رسالتك أولاً": "Write your message first", "مرحباً QORIX،": "Hello QORIX,", "جاري تجهيز الصور...": "Preparing photos..."});
 Object.assign(translations,{"طلباتي": "My orders", "الطلبات النشطة": "Active orders", "الطلبات المنتهية": "Closed orders", "أقسام الطلبات": "Order sections", "بحث الطلبات": "Search orders", "ابحث برقم الطلب أو اللعبة": "Search by reference or game", "نوع الطلب": "Order type", "كل الطلبات": "All orders", "حالة الطلب": "Order status", "كل النتائج": "All outcomes", "جاري التنفيذ": "In progress", "تم التسليم": "Delivered", "مرفوض / ملغي": "Rejected / cancelled", "هنا سجل طلباتك التي تم تسليمها أو لم تتم الموافقة عليها.": "Your delivered, rejected or cancelled orders are saved here.", "تابع أحدث حالة لطلبات الشراء والبيع الجارية.": "Follow your ongoing purchase and sale requests.", "تم تسليم طلب بيع حسابك وإتمامه. شكراً لاختيارك QORIX!": "Your account sale was completed. Thank you for choosing QORIX!", "لا توجد طلبات مطابقة": "No matching orders", "لا توجد طلبات منتهية بعد": "No closed orders yet", "لا توجد طلبات نشطة حالياً": "No active orders right now"});
+Object.assign(translations,{"جاري تحميل صور الحساب...": "Loading account photos...", "تعذر تحميل تفاصيل الحساب": "Could not load account details", "سياسة الطلبات والخصوصية": "Order and privacy policy", "تثبيت QORIX على الهاتف": "Install QORIX on your phone", "تثبيت التطبيق": "Install app", "تثبيت QORIX": "Install QORIX", "يمكنك إضافة المتجر إلى شاشة الهاتف.": "Add the store to your home screen.", "افتح الموقع في Safari، اضغط مشاركة، ثم إضافة إلى الشاشة الرئيسية.": "Open in Safari, tap Share, then Add to Home Screen.", "افتح قائمة Chrome، واختر تثبيت التطبيق أو إضافة إلى الشاشة الرئيسية إذا ظهر الخيار.": "Open Chrome’s menu, then choose Install app or Add to Home Screen if available."});
 const t=(v)=>language==='en'?(translations[v]||v):v;
 const staticTexts=[],staticAttrs=[];
 function captureStatic(){
@@ -1286,12 +1295,12 @@ document.addEventListener('visibilitychange',refreshIfVisible);
 async function loadProducts() {
   productsFailed=false;productsLoading=true;
   try {
-    const res = await fetch(API + '/products?limit=100');
+    const res = await fetch(API + '/products?limit=100&coverOnly=1',{cache:'no-store'});
     const data = await res.json();
     if(!res.ok)throw new Error(data.message||'تعذر تحميل المنتجات');
     allProducts = data.products || [];
     for(let page=2;page<=data.pages;page++){
-      const response=await fetch(API+'/products?limit=100&page='+page);
+      const response=await fetch(API+'/products?limit=100&coverOnly=1&page='+page,{cache:'no-store'});
       const next=await response.json();
       if(!response.ok)throw new Error(next.message||'تعذر تحميل المنتجات');
       allProducts.push(...next.products);
@@ -1325,14 +1334,14 @@ function renderProducts(products,gridId='productsGrid') {
  if(gridId==='productsGrid')document.getElementById('catalogCount').textContent=countText(products.length);
  if(!products.length){const message=gridId==='productsGrid'&&favoritesOnly?'لا توجد حسابات في المفضلة':gridId==='productsGrid'&&allProducts.length?'لا توجد نتائج مطابقة':'لا توجد منتجات حالياً';grid.innerHTML='<div class="empty-state"><i class="fas fa-box-open"></i><p>'+esc(t(message))+'</p>'+(gridId==='productsGrid'&&allProducts.length?'<button class="store-action" type="button" onclick="showProducts();resetCatalogFilters()">'+esc(t('عرض كل الحسابات'))+'</button>':'')+'</div>';return}
  grid.innerHTML=products.map(p=>{
-  const photos=productPhotos(p),src=safeImage(p.images?.[0])||photos[0],discount=p.oldPrice>p.price?Math.round((p.oldPrice-p.price)/p.oldPrice*100):0;
+  const photos=productPhotos(p),photoCount=Number(p.photoCount)||photos.length,src=safeImage(p.images?.[0])||photos[0],discount=p.oldPrice>p.price?Math.round((p.oldPrice-p.price)/p.oldPrice*100):0;
   const available=Number(p.stock)>0;
   const category=typeof p.categoryId==='object'?p.categoryId?.name:getCategories().find(c=>c._id===p.categoryId)?.name;
   return `<article class="product-card">
   <div class="product-media"><button type="button" class="product-img-wrap" data-product="${esc(p._id)}" aria-label="${esc(t('تفاصيل الحساب')+' '+p.name)}">
     ${src?`<img src="${esc(src)}" alt="${esc(p.name)}" loading="lazy">`:'<i class="fas fa-gamepad" aria-hidden="true"></i>'}
     ${discount>0?`<span class="discount-tag">-${discount}%</span>`:''}
-    ${photos.length>1?`<span class="photo-count-badge"><i class="far fa-images"></i> ${photos.length}</span>`:''}
+    ${photoCount>1?`<span class="photo-count-badge"><i class="far fa-images"></i> ${photoCount}</span>`:''}
   </button><button type="button" class="card-favorite" data-favorite="${esc(p._id)}" aria-pressed="${favorites.has(p._id)}" aria-label="${esc(t(favorites.has(p._id)?'إزالة من المفضلة':'حفظ في المفضلة'))}"><i class="${favorites.has(p._id)?'fas':'far'} fa-heart" aria-hidden="true"></i></button></div>
   <div class="product-info"><span class="product-cat">${esc(t(category||'حسابات ألعاب'))}</span><h3 class="product-name">${esc(p.name)}</h3>
    <p class="product-teaser">${esc(p.description||t('لا يوجد وصف إضافي'))}</p><p class="item-stock"><span class="stock-pill ${available?'':'out'}">${esc(t(available?'متوفر':'غير متوفر'))}</span></p>
@@ -1362,7 +1371,26 @@ function syncDetailImage(){
 function moveDetailImage(delta){if(detailImages.length){detailImageIndex+=delta;syncDetailImage()}}
 function openGallery(){if(!detailImages.length)return;document.getElementById('galleryViewer').hidden=false;document.getElementById('galleryTitle').textContent=allProducts.find(p=>p._id===detailProductId)?.name||t('صور الحساب');syncDetailImage();document.getElementById('galleryClose').focus()}
 function closeGallery(){document.getElementById('galleryViewer').hidden=true;document.getElementById('galleryFullImage').removeAttribute('src');document.getElementById('galleryExpand')?.focus()}
-function showProductDetails(id){
+let detailFetchSequence=0;
+async function showProductDetails(id){
+ const p=allProducts.find(x=>x._id===id);if(!p)return;
+ const seq=++detailFetchSequence;
+ if(!p.coverOnly){paintProductDetails(id);return}
+ detailProductId=id;detailImages=[];detailImageIndex=0;
+ document.getElementById('productDetailContent').innerHTML='<h2 id="detailTitle">'+esc(p.name)+'</h2><div class="empty-state" role="status"><i class="fas fa-spinner fa-spin"></i><p>'+esc(t('جاري تحميل صور الحساب...'))+'</p></div>';
+ openModal('productDetailModal');
+ try{
+  const result=await requestJSON('/products/'+encodeURIComponent(id));
+  if(seq!==detailFetchSequence||detailProductId!==id)return;
+  if(!result.product)throw Error('Missing product');
+  Object.assign(p,result.product,{coverOnly:false});
+  paintProductDetails(id);
+ }catch(e){
+  if(seq!==detailFetchSequence||detailProductId!==id)return;
+  document.getElementById('productDetailContent').innerHTML='<h2 id="detailTitle">'+esc(p.name)+'</h2><p class="store-note">'+esc(t('تعذر تحميل تفاصيل الحساب'))+'</p><button type="button" class="store-action" data-retry-detail="'+esc(id)+'">'+esc(t('إعادة المحاولة'))+'</button>';
+ }
+}
+function paintProductDetails(id){
  const p=allProducts.find(x=>x._id===id);if(!p)return;
  detailProductId=id;detailImages=productPhotos(p);detailImageIndex=0;
  const available=Number(p.stock)>0,cat=productCategory(p),discount=p.oldPrice>p.price;
@@ -1382,6 +1410,7 @@ function showProductDetails(id){
 
 }
 document.getElementById('productDetailContent').addEventListener('click',e=>{
+ const retry=e.target.closest('[data-retry-detail]');if(retry){showProductDetails(retry.dataset.retryDetail);return}
  const thumb=e.target.closest('[data-image-index]'),step=e.target.closest('[data-gallery-step]'),favorite=e.target.closest('[data-favorite]'),related=e.target.closest('[data-related]');
  if(thumb){detailImageIndex=Number(thumb.dataset.imageIndex);syncDetailImage()}
  else if(step)moveDetailImage(Number(step.dataset.galleryStep));
@@ -1560,8 +1589,8 @@ async function handleCheckout(e) {
     delete attempts.purchase;
     rememberOrder({id:result.orderId,type:'purchase',status:result.order?.status||'pending',date:result.order?.createdAt||new Date().toISOString(),total:result.order?.total,count:cart.length});
     cart=[];saveStore('qorix_cart',cart);updateCartUI();
-    closeModal('checkoutModal');form.reset();showConfirmation('purchase',result.orderId);
-  }catch(err){submissionError(err)}
+    closeModal('checkoutModal');form.reset();showConfirmation('purchase',result.orderId);loadProducts();
+  }catch(err){submissionError(err);if(err.status===409)loadProducts()}
   finally{btn.innerHTML=originalText;btn.disabled=false}
 }
 async function trackReference(e){
@@ -1813,6 +1842,16 @@ function showToast(message, type = 'success') {
   setTimeout(() => { toast.style.opacity = '0'; setTimeout(() => toast.remove(), 400); }, 3000);
 }// Failed or ambiguous requests remain visible as unconfirmed; never automatically resend
 // a purchase/sale without a server idempotency guarantee.
+
+let qorixInstallPrompt=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();qorixInstallPrompt=e});
+window.addEventListener('appinstalled',()=>{qorixInstallPrompt=null;showToast(language==='en'?'QORIX installed':'تم تثبيت QORIX')});
+async function installQorix(){
+ if(window.matchMedia('(display-mode: standalone)').matches||navigator.standalone){showToast(language==='en'?'QORIX is already running as an app':'المتجر مفتوح كتطبيق بالفعل');return}
+ if(qorixInstallPrompt){const prompt=qorixInstallPrompt;qorixInstallPrompt=null;try{await prompt.prompt();await prompt.userChoice}catch{openModal('installModal')}return}
+ openModal('installModal');
+}
+if('serviceWorker' in navigator&&location.protocol==='https:')window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
 </script>
 </body>
 </html>
