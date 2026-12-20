@@ -566,6 +566,47 @@ body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
 @media(max-width:820px){.service-layout{grid-template-columns:1fr}.service-emblem{width:120px}.contact-service-grid{grid-template-columns:1fr}.contact-channel{display:grid;grid-template-columns:48px minmax(0,1fr);align-items:center;gap:6px 14px}.contact-channel .channel-icon{grid-row:1/4}.contact-channel .channel-actions{grid-column:1/-1}.service-steps{gap:8px}.service-steps>div{align-items:flex-start;flex-direction:column;padding:12px}.service-steps strong{font-size:13px}.service-steps p{font-size:12px}}
 @media(max-width:500px){.service-page{padding-top:16px;padding-bottom:36px}.service-hero{padding:22px 17px;gap:12px;border-radius:17px}.service-hero h1{font-size:30px}.service-hero p{font-size:13px}.service-emblem{display:none}.service-form-grid{grid-template-columns:1fr}.service-steps>div>span{font-size:12px;padding:5px 9px}.service-steps>div{padding:10px}.service-card{padding:17px}.service-card h2{font-size:19px}.service-hero .store-action{width:100%}.service-page .submit-btn{min-height:48px}.service-fields legend{font-size:16px}}
 html[data-theme="light"] .service-hero{background:linear-gradient(135deg,#f2e7ce,#fff);border-color:#d5bd85}html[data-theme="light"] .service-hero p,html[data-theme="light"] .service-page .service-muted,html[data-theme="light"] .service-page small,html[data-theme="light"] .service-steps p,html[data-theme="light"] .service-faq details p,html[data-theme="light"] .contact-channel p,html[data-theme="light"] .service-summary dt,html[data-theme="light"] .service-field-foot{color:#625e55}html[data-theme="light"] .service-fields legend,html[data-theme="light"] .service-progress,html[data-theme="light"] .service-note{color:#79591f}html[data-theme="light"] .support-shortcuts>a,html[data-theme="light"] .support-shortcuts>button{color:var(--white);background:var(--dark)}html[data-theme="light"] .service-emblem span{background:#f0dfb5}
+
+/* Mobile refinements: long references/prices and touch controls. */
+@media(max-width:600px){
+.order-header{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;margin-bottom:12px;padding-bottom:12px}
+.order-header .order-id{grid-column:1/-1;max-width:100%;min-width:0;text-align:start;overflow-wrap:anywhere;font-size:12px;border-radius:8px;background:var(--dark);padding:9px 10px;line-height:1.6}
+.order-header .order-copy-btn{min-height:44px;min-width:0;justify-self:start;white-space:normal}
+.order-header .order-status{justify-self:end;white-space:normal;word-break:normal;overflow-wrap:normal;text-align:center;line-height:1.5;max-width:100%}
+.order-card,.settings-card,.order-track-card{min-width:0;max-width:100%;overflow-wrap:anywhere}
+.order-card .order-message{font-size:13px;line-height:1.8}
+.card-bottom .product-detail-link,.card-compare,.add-cart-btn{min-height:44px}
+.card-compare,.add-cart-btn{min-width:40px}
+.product-card,.product-info,.price-row,.product-detail-link,.catalog-heading-actions>*{min-width:0}
+.price-row{flex-wrap:wrap;align-items:center;row-gap:5px}
+.price{max-width:100%;overflow-wrap:anywhere;line-height:1.4;font-variant-numeric:tabular-nums}
+.old-price{max-width:100%;overflow-wrap:anywhere}
+.catalog-toolbar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;gap:9px}
+.catalog-toolbar label{min-width:0;gap:5px;white-space:normal}
+.catalog-toolbar .range-input{width:100%;min-width:0;max-width:none}
+.catalog-toolbar .clear-filter{min-height:44px;grid-column:1/-1}
+.catalog-heading-actions{width:100%}.catalog-heading-actions .catalog-view-button{flex:1;min-height:44px}.catalog-mode-group{flex:none}
+.catalog-mode-group button{min-height:44px}
+.service-summary dd{min-width:0;max-width:72%}
+.service-progress{margin-bottom:19px}
+.channel-actions .store-action{flex:1 1 100px;min-height:44px}
+.service-page .service-steps>div{min-width:0;overflow-wrap:normal}
+.contact-actions{flex-wrap:wrap}
+.footer-inner{grid-template-columns:minmax(0,1fr)}
+.footer-col a{overflow-wrap:anywhere}
+}
+@media(max-width:380px){
+.service-steps{grid-template-columns:1fr;gap:8px}
+.service-steps>div{flex-direction:row;align-items:center;padding:10px 12px}
+.service-steps>div>span{width:35px;text-align:center}
+.service-steps>div>div{min-width:0}
+.service-steps p{font-size:12px}
+.card-bottom{gap:5px}
+.card-bottom .product-detail-link{font-size:12px}
+.product-info{padding:10px}
+.mobile-dock button{font-size:10px}
+}
+
 </style>
 </head>
 <body>
