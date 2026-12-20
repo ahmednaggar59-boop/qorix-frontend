@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>Qorix | متجر حسابات الألعاب</title>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Tajawal:wght@400;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -165,6 +165,90 @@ footer{background:var(--dark);border-top:1px solid var(--gray-light);padding:60p
 @keyframes slideIn{from{transform:translateX(-100%);opacity:0}to{transform:translateX(0);opacity:1}}
 
 @media(max-width:768px){.nav-links{display:none}.hero h1{font-size:32px}.products-grid{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}.filters-section{flex-direction:column}.search-box,.filter-select{width:100%}.side-cart{width:100%;left:-100%}}
+
+html{max-width:100%;touch-action:manipulation;scroll-padding-top:130px;color-scheme:dark}
+body{overflow-wrap:anywhere}
+header{background:var(--dark)}
+.hero p{margin:0 auto 40px}
+.menu-toggle{display:none}
+.action-btn{min-height:44px}
+.action-btn span:not(.cart-count){max-width:110px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.toggle-switch{border:none;flex:none}
+.setting-item{gap:12px}
+.success-box>i{font-size:60px;color:var(--success);margin-bottom:20px}
+.success-box .whatsapp-btn i{font-size:20px;color:inherit;margin:0}
+.order-header{gap:12px;flex-wrap:wrap}
+.order-status{flex:none}
+.social-float{position:fixed;left:20px;bottom:max(20px,env(safe-area-inset-bottom));display:flex;gap:10px;flex-direction:column;z-index:1000}
+.social-float a{position:static;width:48px;height:48px;display:grid;place-items:center;border-radius:50%;font-size:24px;color:white;box-shadow:0 4px 16px #0003}
+.instagram-float{background:linear-gradient(145deg,#833ab4,#e1306c,#f77737)}
+.social-float .whatsapp-float{animation:none}
+html[data-theme="light"]{color-scheme:light;--primary:#8b6828;--primary-dark:#a47b32;--accent:#f4e4bb;--dark:#fffdf8;--darker:#f7f4ed;--card:#fff;--card-hover:#f3eee5;--white:#24201a;--gray:#625e55;--gray-light:#e0d9cd;--success:#08754f;--warning:#925900;--error:#bd2937;--info:#235eac;--shadow:0 4px 24px #7b633518}
+html[data-theme="light"] .announcement-bar,html[data-theme="light"] .submit-btn:not([style*="gray-light"]),html[data-theme="light"] .checkout-btn,html[data-theme="light"] .cart-count,html[data-theme="light"] .badge-best,html[data-theme="light"] .add-cart-btn{background:#9e7736;color:white}
+html[data-theme="light"] .submit-btn[style*="gray-light"]{color:var(--white)!important}
+html[data-theme="light"] .status-processing{color:#235eac}
+html[data-theme="light"] .status-cancelled,html[data-theme="light"] .status-rejected{color:#b42336}
+html[data-theme="light"] .badge-sale{color:white}
+html[dir="ltr"] .search-box i{right:auto;left:18px}
+html[dir="ltr"] .search-box input{padding:14px 20px 14px 45px}
+html[dir="ltr"] .filter-select{background-position:right 15px center}
+html[dir="ltr"] .close-modal{left:auto;right:14px}
+@media(max-width:1080px){
+.header-inner{display:grid;grid-template-columns:auto 1fr auto;gap:10px;position:relative;padding:0 14px}
+.header-actions{gap:8px;justify-content:flex-end;min-width:0}
+.logo{font-size:24px}
+.menu-toggle{display:flex;align-items:center;justify-content:center;gap:7px;border:1px solid var(--gray-light);background:var(--card);color:var(--white);min-width:44px;min-height:44px;border-radius:12px;cursor:pointer;font-size:14px;padding:8px 10px;grid-column:3;grid-row:1}
+.header-actions{grid-column:2;grid-row:1}
+.nav-links{display:none;position:absolute;top:calc(100% + 15px);inset-inline:12px;flex-direction:column;align-items:stretch;gap:0;border:1px solid var(--gray-light);border-radius:16px;background:var(--card);padding:8px;box-shadow:var(--shadow);max-height:70dvh;overflow:auto}
+.nav-links.open{display:flex}
+.nav-links a{padding:12px 14px;min-height:44px;border-radius:9px}
+.nav-links a:hover,.nav-links a:focus-visible{background:var(--card-hover)}
+}
+@media(max-width:600px){
+header{padding:10px 0}
+.announcement-bar{font-size:12px;padding:9px 12px;letter-spacing:0}
+.header-inner{gap:7px;padding:0 12px}
+.logo{font-size:21px}
+.menu-toggle span{display:none}
+.action-btn{padding:8px 10px;gap:6px;font-size:13px}
+.action-btn span:not(.cart-count){max-width:64px}
+.header-actions .action-btn:last-child span:not(.cart-count){display:none}
+.hero{padding:45px 16px 25px}
+.hero h1{font-size:clamp(25px,7vw,34px)}
+.hero p{font-size:15px;margin-bottom:22px}
+.features{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:22px}
+.feature-item{padding:10px 9px;gap:7px;justify-content:center;border-radius:13px}
+.feature-item span{font-size:12px}
+.feature-item i{font-size:18px}
+.filters-section{margin:24px auto 16px;padding:0 14px;gap:9px}
+.search-box{min-width:0}
+.search-box input,.filter-select,.form-group input,.form-group select,.form-group textarea{font-size:16px}
+.products-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:0 14px}
+.product-img-wrap{height:130px}
+.product-info{padding:12px}
+.product-name{font-size:14px}
+.price{font-size:18px}
+.old-price{font-size:11px;margin:0}
+.price-row{gap:5px}
+.add-cart-btn{width:36px;height:36px;flex:none}
+.section-title{font-size:26px;margin:36px 0 24px}
+.settings-page,.status-page{margin:25px auto;padding:0 14px}
+.settings-card,.order-card{padding:16px}.setting-item .filter-select{width:auto;max-width:55%;min-width:0!important}
+.modal-overlay{padding:10px}
+.modal-content{padding:36px 18px 20px;max-height:90dvh;border-radius:16px}
+.close-modal{top:8px;left:10px;width:40px;height:40px}
+.success-box{padding:10px 0}
+.side-cart{height:100dvh;max-width:100vw}
+footer{margin-top:40px;padding:30px 16px 80px}
+.footer-inner{grid-template-columns:1fr;gap:22px}
+.social-float{left:12px;gap:8px;bottom:max(14px,env(safe-area-inset-bottom))}
+.social-float a{width:42px;height:42px;font-size:22px}
+.toast-container{left:12px;right:12px;top:12px}
+.toast{min-width:0;padding:12px 16px}
+}
+@media(max-width:380px){.header-actions .action-btn span:not(.cart-count){display:none}}
+@media(max-width:340px){.products-grid{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body>
@@ -179,23 +263,25 @@ footer{background:var(--dark);border-top:1px solid var(--gray-light);padding:60p
 <header>
   <div class="header-inner">
     <div class="logo" onclick="showHome()">QORIX</div>
-    <nav class="nav-links">
+    <button class="menu-toggle" id="menuToggle" type="button" aria-label="القائمة" aria-controls="storeNav" aria-expanded="false" onclick="toggleStoreMenu()"><b aria-hidden="true" style="font-size:20px;font-weight:400">☰</b><span>القائمة</span></button>
+    <nav class="nav-links" id="storeNav">
       <a href="#" onclick="showHome()">الرئيسية</a>
-      <a href="#products" onclick="showHome()">الحسابات</a>
+      <a href="#products" onclick="showProducts(event)">الحسابات</a>
       <a href="#" onclick="openModal('sellModal')">💰 بيع حسابك</a>
       <a href="#" onclick="showStatusPage()">📦 حالة الطلبات</a>
       <a href="#" onclick="showSettings()">⚙️ الإعدادات</a>
+      <a href="#contact" onclick="closeStoreMenu()">تواصل معنا</a>
     </nav>
     <div class="header-actions">
-      <div class="action-btn" onclick="openModal('authModal')" id="authBtn">
+      <button type="button" class="action-btn" onclick="openModal('authModal')" id="authBtn">
         <i class="fas fa-user"></i>
         <span>دخول / تسجيل</span>
-      </div>
-      <div class="action-btn" onclick="toggleCart()">
+      </button>
+      <button type="button" class="action-btn" onclick="toggleCart()">
         <i class="fas fa-shopping-cart"></i>
         <span>السلة</span>
-        <div class="cart-count" id="cartCount">0</div>
-      </div>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
     </div>
   </div>
 </header>
@@ -278,7 +364,7 @@ footer{background:var(--dark);border-top:1px solid var(--gray-light);padding:60p
     <h3><i class="fas fa-palette"></i> المظهر والتخصيص</h3>
     <div class="setting-item">
       <div><div class="setting-label">الوضع الليلي</div></div>
-      <div class="toggle-switch active" id="darkModeToggle" onclick="toggleSetting('darkMode', this)"></div>
+      <button type="button" role="switch" aria-label="الوضع الليلي" aria-checked="true" class="toggle-switch active" id="darkModeToggle" onclick="toggleSetting('darkMode', this)"></button>
     </div>
   </div>
 </section>
@@ -381,7 +467,7 @@ footer{background:var(--dark);border-top:1px solid var(--gray-light);padding:60p
       <p id="successMessage"></p>
       <div id="successReference" dir="ltr" style="overflow-wrap:anywhere;background:var(--dark);padding:12px;border-radius:10px;color:var(--primary);margin-bottom:18px"></div>
       <button class="submit-btn" style="margin-bottom:16px" onclick="closeModal('successModal');showStatusPage()">متابعة حالة طلبي</button>
-      <a href="https://wa.me/+962797140742?text=مرحباً، أريد الاستفسار عن طلبي الجديد" target="_blank" class="whatsapp-btn">
+      <a href="https://wa.me/962797140742?text=مرحباً، أريد الاستفسار عن طلبي الجديد" target="_blank" rel="noopener noreferrer" class="whatsapp-btn">
         <i class="fab fa-whatsapp"></i> للتواصل عبر واتساب
       </a>
       <br><br>
@@ -391,7 +477,7 @@ footer{background:var(--dark);border-top:1px solid var(--gray-light);padding:60p
 </div>
 
 <!-- الفوتر -->
-<footer>
+<footer id="contact">
   <div class="footer-inner">
     <div class="footer-col">
       <h3>QORIX</h3>
@@ -408,8 +494,9 @@ footer{background:var(--dark);border-top:1px solid var(--gray-light);padding:60p
     <div class="footer-col">
       <h3>تواصل معنا</h3>
       <ul>
-        <li><a href="#"><i class="fab fa-whatsapp" style="color:#25D366;margin-left:8px"></i> واتساب</a></li>
-        <li><a href="mailto:support@qorix.com"><i class="fas fa-envelope" style="color:var(--primary);margin-left:8px"></i> support@qorix.com</a></li>
+        <li><a href="https://wa.me/962797140742" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp" style="color:#25D366;margin-inline-end:8px"></i> واتساب</a></li>
+        <li><a href="https://www.instagram.com/qorix.jo/" target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram" style="color:#E1306C;margin-inline-end:8px"></i> Instagram · @Qorix.jo</a></li>
+        <li><a href="mailto:qorix.store.jo@gmail.com"><i class="fas fa-envelope" style="color:var(--primary);margin-left:8px"></i> qorix.store.jo@gmail.com</a></li>
       </ul>
     </div>
   </div>
@@ -417,19 +504,55 @@ footer{background:var(--dark);border-top:1px solid var(--gray-light);padding:60p
 </footer>
 
 <!-- زر واتساب العائم -->
-<a href="https://wa.me/+962797140742" target="_blank" class="whatsapp-float"><i class="fab fa-whatsapp"></i></a>
+<div class="social-float"><a href="https://wa.me/962797140742" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="whatsapp-float"><i class="fab fa-whatsapp"></i></a><a href="https://www.instagram.com/qorix.jo/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="instagram-float"><i class="fab fa-instagram"></i></a></div>
 
 <!-- حاوية الإشعارات -->
 <div class="toast-container" id="toastContainer"></div>
 
 <script>
+const translations = {"Qorix | متجر حسابات الألعاب": "QORIX | Gaming Store", "🎮 خصم 25% على جميع الحسابات بكود GAME25 • تسليم فوري خلال دقائق ⚡": "🎮 25% off all accounts with GAME25 • Instant delivery ⚡", "الرئيسية": "Home", "الحسابات": "Accounts", "💰 بيع حسابك": "💰 Sell your account", "📦 حالة الطلبات": "📦 Orders", "⚙️ الإعدادات": "⚙️ Settings", "دخول / تسجيل": "Sign in / Sign up", "السلة": "Cart", "القائمة": "Menu", "🛒 سلة المشتريات": "🛒 Shopping cart", "الإجمالي:": "Total:", "إتمام الطلب 🚀": "Checkout 🚀", "احصل على حسابك المفضل": "Get your favorite account", "بأسعار منافسة وتسليم فوري": "At great prices with instant delivery", "حسابات فري فاير، ببجي، روبلوكس والمزيد بأسعار منافسة وتسليم فوري وآمن 100%": "Free Fire, PUBG, Roblox and more at competitive prices with fast, secure delivery", "حسابات آمنة 100%": "100% secure accounts", "تسليم فوري": "Instant delivery", "دعم فني 24/7": "24/7 support", "ضمان استرجاع": "Refund guarantee", "كل التصنيفات": "All categories", "فري فاير": "Free Fire", "ببجي": "PUBG", "روبلوكس": "Roblox", "فورتنايت": "Fortnite", "كول أوف ديوتي": "Call of Duty", "ترتيب حسب": "Sort by", "السعر: من الأقل للأعلى": "Price: low to high", "السعر: من الأعلى للأقل": "Price: high to low", "الأحدث": "Newest", "🔥 الأكثر مبيعاً": "🔥 Best sellers", "⚙️ إعدادات المستخدم": "⚙️ Settings", "اللغة والمنطقة": "Language & region", "لغة الموقع": "Store language", "المظهر والتخصيص": "Appearance", "الوضع الليلي": "Dark mode", "📦 حالة طلباتي": "📦 My orders", "اللعبة *": "Game *", "اختر اللعبة": "Choose a game", "ببجي موبايل": "PUBG Mobile", "مستوى الحساب *": "Account level *", "السعر المطلوب ($) *": "Asking price ($) *", "وصف الحساب *": "Account description *", "اسمك *": "Your name *", "رقم الواتساب *": "WhatsApp number *", "بريدك الإلكتروني *": "Your email *", "صور الحساب": "Account images", "اضغط لرفع الصور": "Tap to upload images", "إرسال طلب البيع": "Submit sale request", "تسجيل الدخول": "Sign in", "البريد الإلكتروني": "Email", "كلمة المرور": "Password", "دخول": "Sign in", "ليس لديك حساب؟": "No account yet?", "إنشاء حساب جديد": "Create an account", "الاسم الكامل": "Full name", "رقم الهاتف": "Phone number", "إنشاء الحساب": "Create account", "لديك حساب بالفعل؟": "Already registered?", "حسابي": "My account", "طلباتي": "My orders", "تسجيل الخروج": "Sign out", "🛍️ إتمام الطلب": "🛍️ Checkout", "الاسم الكامل *": "Full name *", "رقم الهاتف / واتساب *": "Phone / WhatsApp *", "ملاحظات إضافية": "Additional notes", "الإجمالي النهائي:": "Final total:", "تأكيد الطلب": "Confirm order", "تم استلام طلبك بنجاح!": "Your order has been received!", "متابعة حالة طلبي": "Track my order", "للتواصل عبر واتساب": "Contact via WhatsApp", "حسناً": "OK", "متجرك الأول لحسابات الألعاب الآمنة والمضمونة.": "Your gaming account store.", "روابط سريعة": "Quick links", "حالة الطلبات": "Order status", "بيع حسابك": "Sell your account", "تواصل معنا": "Contact us", "واتساب": "WhatsApp", "© 2026 Qorix. جميع الحقوق محفوظة.": "© 2026 QORIX. All rights reserved.", "ابحث عن حساب... (فري فاير، ببجي، روبلوكس)": "Search accounts (Free Fire, PUBG, Roblox...)", "حدث خطأ في الاتصال": "Connection error", "لا توجد منتجات حالياً": "No products available", "حسابات ألعاب": "Gaming accounts", "السلة فارغة": "Your cart is empty", "السلة فارغة!": "Your cart is empty!", "إزالة": "Remove", "تعذر الحفظ على الجهاز. احتفظ برقم الطلب.": "Could not save on this device. Keep your order reference.", "تم تسجيل الخروج": "Signed out", "شكراً لاختيارك متجر QORIX!": "Thank you for choosing QORIX!", "تم استلام طلب بيع حسابك بنجاح": "Your sale request has been received", "تم تسجيل طلبك بنجاح، وهو الآن قيد المراجعة. يرجى انتظار تواصل فريق QORIX معك لاستكمال تفاصيل الطلب. يمكنك متابعة حالته في أي وقت.": "Your order has been received and is under review. Please wait for the QORIX team to contact you to complete the details. You can track it at any time.", "شكراً لثقتك بمتجر QORIX. طلبك قيد المراجعة، وسيتواصل معك فريق الإدارة بعد مراجعته.": "Thank you for trusting QORIX. Your request is under review and our team will contact you after reviewing it.", "انتهت جلسة الدخول. سجّل الدخول مجدداً قبل متابعة الطلب.": "Your session has expired. Sign in again to continue.", "لم يصل تأكيد السيرفر. لم نفرغ النموذج؛ تحقق من طلباتي قبل إعادة المحاولة.": "Server confirmation was not received. Your form is intact; check My orders before retrying.", "جاري تأكيد الطلب...": "Confirming order...", "جاري إرسال طلب البيع...": "Submitting sale request...", "قيد المراجعة": "Under review", "قيد المعالجة": "Processing", "مكتمل": "Completed", "ملغي": "Cancelled", "تم القبول": "Approved", "تم الرفض": "Rejected", "تم استلام طلبك لدى QORIX. يرجى انتظار مراجعة الإدارة.": "QORIX received your order. Please wait for our team to review it.", "يعمل فريق QORIX على تجهيز طلبك. سنوافيك بالتحديثات.": "The QORIX team is preparing your order. We will keep you updated.", "تم إكمال طلبك. شكراً لاختيارك متجر QORIX!": "Your order is complete. Thank you for choosing QORIX!", "تم إلغاء الطلب. يمكنك التواصل مع دعم QORIX للاستفسار.": "Your order was cancelled. Contact QORIX support for details.", "طلب بيع حسابك قيد المراجعة من فريق QORIX.": "Your sale request is under review by QORIX.", "تم قبول طلب بيع حسابك! يرجى انتظار تواصل الإدارة معك لاستكمال إجراءات البيع.": "Your sale request has been approved! Please wait for our team to contact you to complete the sale.", "لم تتم الموافقة على طلب بيع الحساب. يمكنك التواصل مع فريق الدعم للاستفسار.": "Your sale request was not approved. Contact support for details.", "جاري تحديث حالة الطلبات...": "Updating orders...", "تعذر تحديث بعض الطلبات. ستتم إعادة المحاولة تلقائياً.": "Some orders could not be refreshed. Retrying automatically.", "آخر تحديث:": "Last updated:", "• تحديث تلقائي كل 15 ثانية": "• Auto-updates every 15 seconds", "لا توجد طلبات مؤكدة بعد": "No confirmed orders yet", "لم يعد الطلب متاحاً للتتبع. يرجى التواصل مع الدعم.": "This order is no longer available for tracking. Contact support.", "يرجى انتظار مراجعة الإدارة.": "Please wait for our team to review.", "غير متاح": "Unavailable", "النوع:": "Type:", "شراء حساب": "Account purchase", "بيع حساب": "Account sale", "التاريخ:": "Date:", "عدد المنتجات:": "Items:", "اللعبة:": "Game:", "يمكنك رفع 5 صور كحد أقصى": "You can upload up to 5 images", "تم إنشاء الحساب بنجاح! 🎉": "Account created successfully! 🎉", "بيانات خاطئة": "Incorrect credentials", "فشل إنشاء الحساب": "Could not create account", "تعذر إتمام العملية": "Unable to complete the operation", "تم تحديث الإعدادات": "Settings updated", "تم تغيير اللغة": "Language changed", "البريد الإلكتروني أو كلمة المرور غير صحيحة": "Incorrect email or password", "جميع الحقول مطلوبة": "All fields are required", "السلة فارغة أو غير صالحة": "Cart is empty or invalid", "اسم العميل ورقم الهاتف مطلوبان": "Name and phone are required", "المنتج غير متاح": "Product unavailable", "منتج أو كمية غير صالحة": "Invalid product or quantity", "يرجى إدخال البريد الإلكتروني وكلمة المرور": "Enter your email and password", "هذا الحساب غير مفعل": "This account is inactive", "محاولات كثيرة. حاول لاحقاً": "Too many attempts. Try again later", "حدث خطأ أثناء تسجيل الدخول": "Could not sign in", "جلسة غير صالحة": "Invalid session", "يجب تسجيل الدخول": "Sign in required", "الحساب غير متاح": "Account unavailable", "حدث خطأ أثناء حفظ الطلب": "Could not save order", "البريد الإلكتروني مستخدم بالفعل": "Email is already in use", "إضافة للسلة": "Add to cart", "تعذر تحميل المنتجات": "Could not load products", "الصور قيد التحميل، انتظر لحظة.": "Images are still loading. Please wait.", "اختر صور JPG أو PNG أو WebP أو GIF فقط.": "Choose JPG, PNG, WebP or GIF images only.", "حجم الصور كبير. اختر صوراً أصغر.": "Images are too large. Choose smaller images.", "تعذر قراءة الصورة": "Could not read image"};
+let language='ar';
+const t=(v)=>language==='en'?(translations[v]||v):v;
+const staticTexts=[],staticAttrs=[];
+function captureStatic(){
+ const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+ while(walker.nextNode()){
+  const n=walker.currentNode, key=n.nodeValue.trim();
+  if(n.parentElement.closest('script,style')||!translations[key])continue;
+  staticTexts.push({n,original:n.nodeValue,key});
+ }
+ for(const el of document.querySelectorAll('[placeholder],[aria-label]'))for(const attr of ['placeholder','aria-label']){
+  const key=el.getAttribute(attr);if(translations[key])staticAttrs.push({el,attr,key});
+ }
+}
+function applyLanguage(lang){
+ language=lang==='en'?'en':'ar';
+ document.documentElement.lang=language;document.documentElement.dir=language==='en'?'ltr':'rtl';
+ document.title=t('Qorix | متجر حسابات الألعاب');
+ for(const {n,original,key} of staticTexts)n.nodeValue=original.replace(key,t(key));
+ for(const {el,attr,key} of staticAttrs)el.setAttribute(attr,t(key));
+ document.getElementById('langSelect').value=language;
+}
+function toggleStoreMenu(){
+ const open=document.getElementById('storeNav').classList.toggle('open');
+ document.getElementById('menuToggle').setAttribute('aria-expanded',String(open));
+}
+function closeStoreMenu(){
+ document.getElementById('storeNav').classList.remove('open');
+ document.getElementById('menuToggle').setAttribute('aria-expanded','false');
+}
+function showProducts(e){e?.preventDefault();showHome();document.getElementById('products').scrollIntoView({behavior:'smooth'});}
+document.addEventListener('click',e=>{if(!e.target.closest('header'))closeStoreMenu()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeStoreMenu()});
+
 const API = 'https://velora-backend-gz1i.onrender.com/api';
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const readStore=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}};
 const saveStore=(key,value)=>{try{localStorage.setItem(key,JSON.stringify(value));return true}catch{return false}};
 const getToken=()=>{try{return localStorage.getItem('qorix_token')}catch{return null}};
 const authHeaders=()=>getToken()?{'Authorization':'Bearer '+getToken()}:{};
-let allProducts = [], uploadedImages = [];
+let allProducts = [], uploadedImages = [], loadedCategories = null, productsFailed = false;
+function renderCategories(){if(!loadedCategories)return;const el=document.getElementById("categoryFilter"),value=el.value;el.innerHTML='<option value="">'+esc(t("كل التصنيفات"))+'</option>'+loadedCategories.map(c=>`<option value="${esc(c._id)}">${esc(t(c.name))}</option>`).join("");el.value=value;}
 let cart = readStore('qorix_cart',[]);
 let currentUser = getToken()?readStore('qorix_user',null):null;
 const orderKey=()=> 'qorix_orders_v2_'+(currentUser?._id||'guest');
@@ -488,7 +611,7 @@ function prefillCustomer(id){
   for(const [field,prop] of Object.entries(fields)){if(!form.elements[field].value&&currentUser[prop])form.elements[field].value=currentUser[prop]}
 }
 window.addEventListener('load', () => {
-  loadSettings();updateAuthUI();restoreCustomer();loadProducts();updateCartUI();
+  captureStatic();loadSettings();updateAuthUI();restoreCustomer();loadProducts();updateCartUI();
   setTimeout(()=>document.getElementById('loader').classList.add('hidden'),800);
 });
 function refreshIfVisible(){if(!document.hidden&&document.getElementById('statusPage').classList.contains('active'))refreshOrderStatuses()}
@@ -498,6 +621,7 @@ document.addEventListener('visibilitychange',refreshIfVisible);
 
 // ===== تحميل المنتجات =====
 async function loadProducts() {
+  productsFailed=false;
   try {
     const res = await fetch(API + '/products?limit=100');
     const data = await res.json();
@@ -511,10 +635,11 @@ async function loadProducts() {
     }
     const catRes=await fetch(API+'/categories');
     const categories=await catRes.json();
-    if(catRes.ok)document.getElementById('categoryFilter').innerHTML='<option value="">كل التصنيفات</option>'+categories.categories.map(c=>`<option value="${esc(c._id)}">${esc(c.name)}</option>`).join('');
+    if(catRes.ok){loadedCategories=categories.categories||[];renderCategories();}
     renderProducts(allProducts);
   } catch (e) {
-    document.getElementById('productsGrid').innerHTML = '<div class="empty-state"><i class="fas fa-wifi"></i><p>حدث خطأ في الاتصال</p></div>';
+    productsFailed=true;
+    document.getElementById('productsGrid').innerHTML = '<div class="empty-state"><i class="fas fa-wifi"></i><p>' + esc(t("حدث خطأ في الاتصال")) + '</p></div>';
   }
 }
 
@@ -522,7 +647,7 @@ async function loadProducts() {
 function renderProducts(products) {
   const grid = document.getElementById('productsGrid');
   if (products.length === 0) {
-    grid.innerHTML = '<div class="empty-state"><i class="fas fa-box-open"></i><p>لا توجد منتجات حالياً</p></div>';
+    grid.innerHTML = '<div class="empty-state"><i class="fas fa-box-open"></i><p>' + esc(t("لا توجد منتجات حالياً")) + '</p></div>';
     return;
   }
 
@@ -540,7 +665,7 @@ function renderProducts(products) {
         ${discount > 0 ? `<span class="discount-tag">-${discount}%</span>` : ''}
       </div>
       <div class="product-info">
-        <span class="product-cat">${esc(p.categoryId?.name || 'حسابات ألعاب')}</span>
+        <span class="product-cat">${esc(t(p.categoryId?.name || 'حسابات ألعاب'))}</span>
         <h3 class="product-name">${esc(p.name)}</h3>
         <div class="rating">
           <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
@@ -551,7 +676,7 @@ function renderProducts(products) {
             <span class="price">$${p.price}</span>
             ${p.oldPrice ? `<span class="old-price">$${p.oldPrice}</span>` : ''}
           </div>
-          <button class="add-cart-btn" onclick="addToCart('${p._id}')"><i class="fas fa-plus"></i></button>
+          <button class="add-cart-btn" aria-label=" ${esc(t('إضافة للسلة'))}" onclick="addToCart('${p._id}')"><i class="fas fa-plus"></i></button>
         </div>
       </div>
     </div>`;
@@ -581,6 +706,7 @@ function filterProducts() {
 
 // ===== التنقل بين الصفحات =====
 function showHome() {
+  closeStoreMenu();
   document.getElementById('mainContent').style.display = 'block';
   document.getElementById('settingsPage').classList.remove('active');
   document.getElementById('statusPage').classList.remove('active');
@@ -588,6 +714,7 @@ function showHome() {
 }
 
 function showSettings() {
+  closeStoreMenu();
   document.getElementById('mainContent').style.display = 'none';
   document.getElementById('statusPage').classList.remove('active');
   document.getElementById('settingsPage').classList.add('active');
@@ -595,6 +722,7 @@ function showSettings() {
 }
 
 function showStatusPage() {
+  closeStoreMenu();
   document.getElementById('mainContent').style.display = 'none';
   document.getElementById('settingsPage').classList.remove('active');
   document.getElementById('statusPage').classList.add('active');
@@ -605,6 +733,7 @@ function showStatusPage() {
 
 // ===== إدارة المودالات =====
 function openModal(id) {
+  closeStoreMenu();
   if(id==='checkoutModal'||id==='sellModal')prefillCustomer(id);
   document.getElementById(id).classList.add('active');
   document.body.style.overflow = 'hidden';
@@ -626,6 +755,7 @@ document.querySelectorAll('.modal-overlay').forEach(modal => {
 
 // ===== السلة الجانبية (NEW) =====
 function toggleCart() {
+  closeStoreMenu();
   document.getElementById('sideCart').classList.toggle('active');
   updateCartUI();
 }
@@ -641,7 +771,7 @@ function addToCart(id) {
   }
   localStorage.setItem('qorix_cart', JSON.stringify(cart));
   updateCartUI();
-  showToast(`تم إضافة "${name}" للسلة`, 'success');
+  showToast(language==='en'?`Added "${name}" to your cart`:`تم إضافة "${name}" للسلة`, 'success');
 }
 
 function removeFromCart(id) {
@@ -656,7 +786,7 @@ function updateCartUI() {
   let total = 0;
 
   if (cart.length === 0) {
-    container.innerHTML = '<div style="text-align:center;color:var(--gray);padding:40px"><i class="fas fa-shopping-basket" style="font-size:40px;margin-bottom:15px;display:block"></i>السلة فارغة</div>';
+    container.innerHTML = '<div style="text-align:center;color:var(--gray);padding:40px"><i class="fas fa-shopping-basket" style="font-size:40px;margin-bottom:15px;display:block"></i>' + esc(t("السلة فارغة")) + '</div>';
   } else {
     container.innerHTML = cart.map(item => {
       total += item.price * item.qty;
@@ -666,7 +796,7 @@ function updateCartUI() {
         <div class="cart-item-info">
           <div class="cart-item-name">${esc(item.name)}</div>
           <div class="cart-item-price">$${item.price} x ${item.qty}</div>
-          <div class="remove-item" onclick="removeFromCart('${item.id}')"><i class="fas fa-trash"></i> إزالة</div>
+          <div class="remove-item" onclick="removeFromCart('${item.id}')"><i class="fas fa-trash"></i> ${esc(t('إزالة'))}</div>
         </div>
       </div>`;
     }).join('');
@@ -687,10 +817,10 @@ function openCheckout() {
 }
 
 function showConfirmation(type,id){
-  document.getElementById('successTitle').textContent=type==='purchase'?'شكراً لاختيارك متجر QORIX!':'تم استلام طلب بيع حسابك بنجاح';
-  document.getElementById('successMessage').textContent=type==='purchase'
+  document.getElementById('successTitle').textContent=t(type==='purchase'?'شكراً لاختيارك متجر QORIX!':'تم استلام طلب بيع حسابك بنجاح');
+  document.getElementById('successMessage').textContent=t(type==='purchase'
     ?'تم تسجيل طلبك بنجاح، وهو الآن قيد المراجعة. يرجى انتظار تواصل فريق QORIX معك لاستكمال تفاصيل الطلب. يمكنك متابعة حالته في أي وقت.'
-    :'شكراً لثقتك بمتجر QORIX. طلبك قيد المراجعة، وسيتواصل معك فريق الإدارة بعد مراجعته.';
+    :'شكراً لثقتك بمتجر QORIX. طلبك قيد المراجعة، وسيتواصل معك فريق الإدارة بعد مراجعته.');
   document.getElementById('successReference').textContent='#'+id;
   openModal('successModal');
 }
@@ -703,7 +833,7 @@ async function handleCheckout(e) {
   const form=e.target,btn=form.querySelector('.submit-btn');
   if(btn.disabled)return;
   const originalText=btn.innerHTML;
-  btn.innerHTML='<i class="fas fa-spinner fa-spin"></i> جاري تأكيد الطلب...';btn.disabled=true;
+  btn.innerHTML='<i class="fas fa-spinner fa-spin"></i> '+esc(t('جاري تأكيد الطلب...'));btn.disabled=true;
   try{
     const payload={
       items:cart.map(i=>({id:i.id||i._id||i.productId,qty:i.qty})),
@@ -728,7 +858,7 @@ async function refreshOrderStatuses(){
   refreshInFlight=true;
   const key=orderKey(), token=getToken(), activeUser=currentUser?._id;
   const sync=document.getElementById('ordersSync');
-  sync.textContent='جاري تحديث حالة الطلبات...';
+  sync.textContent=t('جاري تحديث حالة الطلبات...');
   try{
     const updates=new Map();let failed=false;
     if(activeUser&&token){
@@ -754,51 +884,47 @@ async function refreshOrderStatuses(){
     if(key!==orderKey()||token!==getToken())return;
     myOrders=[...new Map([...myOrders.map(o=>[o.id,o]),...updates]).values()].sort((a,b)=>new Date(b.date)-new Date(a.date));
     saveStore(key,myOrders);renderMyOrders();
-    sync.textContent=failed?'تعذر تحديث بعض الطلبات. ستتم إعادة المحاولة تلقائياً.':'آخر تحديث: '+new Date().toLocaleTimeString('ar',{hour:'2-digit',minute:'2-digit'})+' • تحديث تلقائي كل 15 ثانية';
+    sync.textContent=failed?t('تعذر تحديث بعض الطلبات. ستتم إعادة المحاولة تلقائياً.'):t('آخر تحديث:')+' '+new Date().toLocaleTimeString(language,{hour:'2-digit',minute:'2-digit'})+' '+t('• تحديث تلقائي كل 15 ثانية');
   }finally{refreshInFlight=false}
 }
 function renderMyOrders(){
   const container=document.getElementById('ordersList');
-  if(!myOrders.length){container.innerHTML='<div class="empty-state"><i class="fas fa-receipt"></i><p>لا توجد طلبات مؤكدة بعد</p></div>';return}
+  if(!myOrders.length){container.innerHTML='<div class="empty-state"><i class="fas fa-receipt"></i><p>' + esc(t("لا توجد طلبات مؤكدة بعد")) + '</p></div>';return}
   container.innerHTML=myOrders.map(o=>{
     const st=statusLabels[o.status]?o.status:'pending';
     const msg=o.unavailable?'لم يعد الطلب متاحاً للتتبع. يرجى التواصل مع الدعم.':(o.type==='purchase'?purchaseMessages:sellMessages)[st]||'يرجى انتظار مراجعة الإدارة.';
-    return `<div class="order-card"><div class="order-header"><span class="order-id" dir="ltr">#${esc(o.id)}</span><span class="order-status status-${st}">${o.unavailable?'غير متاح':statusLabels[st]}</span></div>
-      <div style="margin-bottom:15px"><strong>النوع:</strong> ${o.type==='purchase'?'شراء حساب':'بيع حساب'}<br><strong>التاريخ:</strong> ${esc(new Date(o.date).toLocaleDateString('ar-EG'))}<br>
-      ${o.total!=null?`<strong>الإجمالي:</strong> $${esc(o.total)}`:''}</div>
-      <div style="color:var(--gray);font-size:14px">${o.type==='purchase'?(o.count!=null?'عدد المنتجات: '+esc(o.count):''):'اللعبة: '+esc(o.game||'')}</div>
-      <div class="order-message">${esc(msg)}</div></div>`;
+    return `<div class="order-card"><div class="order-header"><span class="order-id" dir="ltr">#${esc(o.id)}</span><span class="order-status status-${st}">${esc(t(o.unavailable?'غير متاح':statusLabels[st]))}</span></div>
+      <div style="margin-bottom:15px"><strong>${t('النوع:')}</strong> ${t(o.type==='purchase'?'شراء حساب':'بيع حساب')}<br><strong>${t('التاريخ:')}</strong> ${esc(new Date(o.date).toLocaleDateString(language==='en'?'en-GB':'ar-EG'))}<br>
+      ${o.total!=null?`<strong>${t("الإجمالي:")}</strong> $${esc(o.total)}`:''}</div>
+      <div style="color:var(--gray);font-size:14px">${o.type==='purchase'?(o.count!=null?t('عدد المنتجات:')+' '+esc(o.count):''):t('اللعبة:')+' '+esc(o.game||'')}</div>
+      <div class="order-message">${esc(t(msg))}</div></div>`;
   }).join('');
 }
 
 // ===== بيع الحساب (PRO VERSION) =====
-function handleImageUpload(event) {
-  const files = Array.from(event.target.files);
-  const preview = document.getElementById('sellPreviewImages');
-  if (uploadedImages.length + files.length > 5) {
-    showToast('يمكنك رفع 5 صور كحد أقصى', 'error');
-    return;
-  }
-  files.forEach(file => {
-    if (!file.type.startsWith('image/')) return;
-    const reader = new FileReader();
-    reader.onload = (e) => {
-      uploadedImages.push(e.target.result);
-      const img = document.createElement('img');
-      img.src = e.target.result;
-      img.className = 'preview-img';
-      preview.appendChild(img);
-    };
-    reader.readAsDataURL(file);
-  });
+let imagesLoading=false;
+async function handleImageUpload(event){
+ const input=event.target,files=Array.from(input.files);input.value='';
+ if(imagesLoading)return;
+ if(uploadedImages.length+files.length>5){showToast('يمكنك رفع 5 صور كحد أقصى','error');return;}
+ if(files.some(f=>!/^image\/(jpeg|png|webp|gif)$/.test(f.type))){showToast('اختر صور JPG أو PNG أو WebP أو GIF فقط.','error');return;}
+ if(files.reduce((n,f)=>n+f.size,0)+uploadedImages.reduce((n,x)=>n+x.length,0)>8*1024*1024){showToast('حجم الصور كبير. اختر صوراً أصغر.','error');return;}
+ imagesLoading=true;
+ try{
+ const results=await Promise.all(files.map(f=>new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(f)})));
+ if(!document.getElementById('sellModal').classList.contains('active'))return;
+ uploadedImages.push(...results);
+ const preview=document.getElementById('sellPreviewImages');preview.replaceChildren();
+ uploadedImages.forEach(src=>{const img=document.createElement('img');img.src=src;img.className='preview-img';preview.appendChild(img)});
+ }catch{showToast('تعذر قراءة الصورة','error')}finally{imagesLoading=false;}
 }
-
 async function handleSellSubmit(e){
   e.preventDefault();
+  if(imagesLoading){showToast('الصور قيد التحميل، انتظر لحظة.','info');return;}
   const form=e.target,btn=form.querySelector('.submit-btn');
   if(btn.disabled)return;
   const originalText=btn.innerHTML;
-  btn.innerHTML='<i class="fas fa-spinner fa-spin"></i> جاري إرسال طلب البيع...';btn.disabled=true;
+  btn.innerHTML='<i class="fas fa-spinner fa-spin"></i> '+esc(t('جاري إرسال طلب البيع...'));btn.disabled=true;
   try{
     const fields=new FormData(form);
     const payload={game:fields.get('game'),level:fields.get('level'),price:Number(fields.get('price')),description:fields.get('description'),sellerName:fields.get('sellerName'),sellerPhone:fields.get('sellerPhone'),sellerEmail:fields.get('sellerEmail'),images:uploadedImages};
@@ -827,7 +953,7 @@ async function handleLogin(e) {
   e.preventDefault();
   const form = e.target;
   const btn = form.querySelector('.submit-btn');
-  btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
+  if(btn.disabled)return;btn.disabled=true;btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
 
   try {
     const res = await fetch(API + '/auth/login', {
@@ -838,14 +964,14 @@ async function handleLogin(e) {
     if (res.ok && data.token) {
       setCustomer(data.user,data.token);restoreCustomer();
       closeModal('authModal');
-      showToast(`أهلاً بك يا ${data.user.name} 👋`, 'success');
+      showToast(language==='en'?`Welcome, ${data.user.name} 👋`:`أهلاً بك يا ${data.user.name} 👋`, 'success');
     } else {
       throw new Error(data.message || 'بيانات خاطئة');
     }
   } catch (err) {
     showToast(err.message, 'error');
   } finally {
-    btn.innerHTML = 'دخول';
+    btn.textContent = t('دخول');btn.disabled=false;
   }
 }
 
@@ -853,7 +979,7 @@ async function handleRegister(e) {
   e.preventDefault();
   const form = e.target;
   const btn = form.querySelector('.submit-btn');
-  btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
+  if(btn.disabled)return;btn.disabled=true;btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
 
   try {
     const res = await fetch(API + '/auth/register', {
@@ -871,7 +997,7 @@ async function handleRegister(e) {
   } catch (err) {
     showToast(err.message, 'error');
   } finally {
-    btn.innerHTML = 'إنشاء الحساب';
+    btn.textContent = t('إنشاء الحساب');btn.disabled=false;
   }
 }
 
@@ -881,37 +1007,37 @@ function updateAuthUI() {
     authBtn.innerHTML = `<i class="fas fa-user-check"></i><span>${esc(currentUser.name)}</span>`;
     authBtn.onclick = () => {document.getElementById('accountName').textContent=currentUser.name;document.getElementById('accountEmail').textContent=currentUser.email||'';openModal('accountModal')};
   } else {
-    authBtn.innerHTML = `<i class="fas fa-user"></i><span>دخول / تسجيل</span>`;
+    authBtn.innerHTML = `<i class="fas fa-user"></i><span>${esc(t("دخول / تسجيل"))}</span>`;
     authBtn.onclick = () => openModal('authModal');
   }
 }
 
 // ===== الإعدادات =====
-function loadSettings() {
-  const savedLang = localStorage.getItem('qorix_lang');
-  if (savedLang) document.getElementById('langSelect').value = savedLang;
-  const darkMode = localStorage.getItem('qorix_dark_mode') !== 'false';
-  if (!darkMode) document.getElementById('darkModeToggle').classList.remove('active');
+function setTheme(dark){
+ document.documentElement.dataset.theme=dark?'dark':'light';
+ const el=document.getElementById('darkModeToggle');el.classList.toggle('active',dark);el.setAttribute('aria-checked',String(dark));
 }
-
-function toggleSetting(key, element) {
-  element.classList.toggle('active');
-  localStorage.setItem(`qorix_${key}`, element.classList.contains('active'));
-  showToast('تم تحديث الإعدادات', 'success');
+function loadSettings(){
+ applyLanguage(localStorage.getItem('qorix_lang'));
+ setTheme((localStorage.getItem('qorix_dark_mode')??localStorage.getItem('qorix_darkMode'))!=='false');
 }
-
-function changeLanguage(lang) {
-  localStorage.setItem('qorix_lang', lang);
-  showToast(lang === 'ar' ? 'تم تغيير اللغة' : 'Language changed', 'success');
+function toggleSetting(key,element){
+ const dark=!element.classList.contains('active');
+ localStorage.setItem('qorix_dark_mode',String(dark));setTheme(dark);showToast('تم تحديث الإعدادات');
 }
-
+function changeLanguage(lang){
+ localStorage.setItem('qorix_lang',lang);
+ applyLanguage(lang);renderCategories();updateAuthUI();updateCartUI();if(productsFailed){document.getElementById('productsGrid').innerHTML='<div class="empty-state"><p>'+esc(t("حدث خطأ في الاتصال"))+'</p></div>';}else filterProducts();renderMyOrders();
+ document.getElementById('ordersSync').textContent='';
+ showToast('تم تغيير اللغة');
+}
 // ===== إشعارات Toast =====
 function showToast(message, type = 'success') {
   const container = document.getElementById('toastContainer');
   const toast = document.createElement('div');
   toast.className = `toast ${type}`;
   const icon = type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-circle' : 'info-circle';
-  toast.innerHTML = `<i class="fas fa-${icon}" style="margin-left:10px"></i><span>${esc(message)}</span>`;
+  toast.innerHTML = `<i class="fas fa-${icon}" style="margin-left:10px"></i><span>${esc(t(message))}</span>`;
   container.appendChild(toast);
   setTimeout(() => { toast.style.opacity = '0'; setTimeout(() => toast.remove(), 400); }, 3000);
 }// Failed or ambiguous requests remain visible as unconfirmed; never automatically resend

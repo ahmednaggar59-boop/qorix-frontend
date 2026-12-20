@@ -70,6 +70,66 @@ table img{width:50px;height:50px;object-fit:cover;border-radius:8px}
 .toast.success{border-color:var(--success)}.toast.error{border-color:var(--error)}
 @keyframes slideIn{from{transform:translateX(-100%);opacity:0}to{transform:translateX(0);opacity:1}}
 @media(max-width:992px){.sidebar{right:-260px;transition:var(--transition)}.sidebar.active{right:0}.main-content{margin-right:0}}
+
+/* Responsive dashboard and order controls */
+.dash-wrap{width:100%;max-width:100%}
+.main-content{flex:1 1 0;min-width:0;width:calc(100% - 260px);padding:clamp(14px,2vw,30px)}
+#tabContent,.panel,.table-wrap{min-width:0;max-width:100%}
+.table-wrap{overflow-x:auto;overscroll-behavior-inline:contain}
+.order-id{overflow-wrap:anywhere;word-break:break-word;direction:ltr;text-align:right}
+td,th{overflow-wrap:anywhere}
+.orders-table{table-layout:fixed;min-width:720px}
+.orders-table th,.orders-table td{padding:10px 8px}
+.orders-table col:nth-child(1){width:25%}
+.orders-table col:nth-child(2){width:15%}
+.orders-table col:nth-child(3){width:17%}
+.orders-table col:nth-child(4){width:13%}
+.orders-table col:nth-child(5){width:12%}
+.orders-table col:nth-child(6){width:9%}
+.orders-table col:nth-child(7){width:9%}
+.order-actions{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.order-actions .btn{padding:7px 10px;min-height:38px}
+.order-actions select{min-width:0;max-width:100%;background:var(--dark);color:var(--white);border:1px solid var(--primary-dark);border-radius:8px;padding:8px 5px;min-height:38px;font-size:13px;cursor:pointer}
+.status-processing{background:rgba(59,130,246,.18);color:#93c5fd}
+.status-approved,.status-delivered{background:rgba(16,185,129,.2);color:var(--success)}
+.status-rejected{background:rgba(239,68,68,.2);color:var(--error)}
+.admin-menu-button{display:none}
+.admin-backdrop{display:none}
+.sell-thumbs{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.sell-thumb{padding:0;background:var(--dark);border:1px solid var(--gray-light);border-radius:10px;overflow:hidden;cursor:zoom-in;width:100px;height:100px}
+.sell-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.sell-thumb:hover,.sell-thumb:focus-visible{border-color:var(--primary)}
+.image-viewer[hidden]{display:none}
+.image-viewer{position:fixed;inset:0;z-index:4000;background:rgba(0,0,0,.94);display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:12px;padding:clamp(12px,3vw,28px);color:#fff;direction:rtl}
+.image-viewer img{max-width:100%;max-height:100%;width:100%;height:100%;object-fit:contain;min-height:0}
+.image-viewer-head,.image-viewer-foot{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.image-viewer .btn{color:#fff;background:#171717;border:1px solid #c9a961}
+.modal-header h2{min-width:0;overflow-wrap:anywhere}
+.modal-content{overflow-wrap:anywhere}
+.modal-content ul{padding-inline-start:20px}
+@media(max-width:992px){
+.main-content{width:100%;margin-right:0}
+.admin-menu-button{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:8px;font-size:20px}
+.sidebar{visibility:hidden;transition:right .25s,visibility .25s}
+.sidebar.active{visibility:visible}
+.admin-backdrop.active{display:block;position:fixed;inset:0;background:#0009;z-index:49}
+.topbar{gap:10px;flex-wrap:wrap}
+.topbar h2{flex:1;min-width:0;font-size:20px}
+.user-chip{padding:8px 12px;max-width:45%;overflow-wrap:anywhere}
+}
+@media(max-width:760px){
+.panel{padding:14px}.stats-grid{grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px}.stat-card{padding:16px}
+.orders-table,.orders-table tbody,.orders-table tr{display:block;width:100%;min-width:0}
+.orders-table thead,.orders-table colgroup{display:none}
+.orders-table tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;margin-bottom:12px;border:1px solid var(--gray-light);border-radius:12px;padding:10px}
+.orders-table td{display:block;padding:8px;border-bottom:0;text-align:right}
+.orders-table td::before{content:attr(data-label);display:block;color:var(--gray);font-size:11px;margin-bottom:4px}
+.orders-table td:first-child,.orders-table td.order-id,.orders-table td[colspan]{grid-column:1/-1}
+.orders-table .order-actions{gap:8px}.orders-table .order-actions .btn{flex:1}
+.modal{padding:10px}.modal-content{padding:18px;max-height:90dvh}
+.form-group input,.form-group select,.form-group textarea{font-size:16px}
+.login-box{padding:25px}
+}
 </style>
 </head>
 <body>
@@ -99,8 +159,10 @@ table img{width:50px;height:50px;object-fit:cover;border-radius:8px}
       <li onclick="adminLogout()" style="margin-top:20px;border-top:1px solid var(--gray-light);padding-top:15px"><i class="fas fa-sign-out-alt"></i> خروج</li>
     </ul>
   </aside>
+  <div class="admin-backdrop" id="adminBackdrop" onclick="toggleAdminMenu(false)"></div>
   <main class="main-content">
     <div class="topbar">
+      <button type="button" class="btn btn-outline admin-menu-button" id="adminMenuButton" aria-label="القائمة" aria-controls="sidebar" aria-expanded="false" onclick="toggleAdminMenu()"><span aria-hidden="true">☰</span></button>
       <h2 id="pageTitle">نظرة عامة</h2>
       <div class="user-chip"><i class="fas fa-user-shield" style="color:var(--primary)"></i><span id="adminName">Admin</span></div>
     </div>
@@ -108,6 +170,11 @@ table img{width:50px;height:50px;object-fit:cover;border-radius:8px}
   </main>
 </div>
 <div class="modal" id="modal"><div class="modal-content" id="modalContent"></div></div>
+<div id="imageViewer" class="image-viewer" role="dialog" aria-modal="true" aria-label="صور الحساب" hidden>
+<div class="image-viewer-head"><strong>صور الحساب</strong><button type="button" id="imageClose" class="btn" onclick="closeImageViewer()" aria-label="إغلاق الصورة">✕ إغلاق</button></div>
+<img id="viewerImage" alt="صورة الحساب">
+<div class="image-viewer-foot"><button type="button" id="imagePrev" class="btn" onclick="moveSellImage(-1)">السابق</button><span id="imageCounter" aria-live="polite"></span><button type="button" id="imageNext" class="btn" onclick="moveSellImage(1)">التالي</button></div>
+</div>
 <div class="toast-container" id="toastContainer"></div>
 
 <script>
@@ -118,7 +185,7 @@ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 let allOrders=[],allProducts=[],allCategories=[],allUsers=[],allCoupons=[],allMessages=[],allSubscribers=[],allSellRequests=[];
 
 window.addEventListener('load',async()=>{showLogin();if(!token)return;try{adminUser=(await api('/admin/me')).user;showDash();await loadAll()}catch(e){adminLogout();showToast(e.message,'error')}});
-function showLogin(){document.getElementById('loginWrap').style.display='flex';document.getElementById('dashWrap').classList.remove('active')}
+function showLogin(){toggleAdminMenu(false);document.getElementById('loginWrap').style.display='flex';document.getElementById('dashWrap').classList.remove('active')}
 function showDash(){document.getElementById('loginWrap').style.display='none';document.getElementById('dashWrap').classList.add('active');document.getElementById('adminName').textContent=adminUser?.name||'Admin'}
 
 // ===== FIXED API FUNCTION WITH AUTO LOGOUT ON 401 =====
@@ -168,6 +235,7 @@ async function handleLogin(e){
 }
 function adminLogout(){token=null;adminUser=null;allOrders=[];allProducts=[];allCategories=[];allUsers=[];allCoupons=[];allMessages=[];allSubscribers=[];allSellRequests=[];document.getElementById('tabContent').innerHTML='';closeModal();localStorage.removeItem('qorix_admin_token');localStorage.removeItem('qorix_admin_user');showLogin()}
 function switchTab(tab,el){
+  toggleAdminMenu(false);
   document.querySelectorAll('.sidebar-nav li').forEach(l=>l.classList.remove('active'));
   if(el)el.classList.add('active');
   const t={dashboard:'نظرة عامة',orders:'طلبات الشراء',products:'الحسابات','sell-requests':'طلبات البيع',categories:'التصنيفات',users:'العملاء',coupons:'كوبونات الخصم',messages:'الرسائل',newsletter:'النشرة البريدية'};
@@ -176,7 +244,7 @@ function switchTab(tab,el){
   if(tab==='sell-requests')renderSellRequests();if(tab==='categories')renderCategories();if(tab==='users')renderUsers();
   if(tab==='coupons')renderCoupons();if(tab==='messages')renderMessages();if(tab==='newsletter')renderNewsletter();
 }
-function closeModal(){document.getElementById('modal').classList.remove('active')}
+function closeModal(){closeImageViewer();document.getElementById('modal').classList.remove('active')}
 
 // ===== LOAD ALL DATA =====
 async function loadAll(){
@@ -219,18 +287,19 @@ function renderDashboard(){
 function renderSellRequests(){
   const c=document.getElementById('tabContent');
   c.innerHTML=`<div class="panel"><div class="panel-header"><h3>💰 طلبات بيع الحسابات (${allSellRequests.length})</h3></div>
-  <div class="table-wrap"><table><thead><tr><th>البائع</th><th>اللعبة</th><th>المستوى</th><th>السعر المطلوب</th><th>التفاصيل / الحالة</th><th>التاريخ</th><th>إجراءات</th></tr></thead>
+  <div class="table-wrap"><table><thead><tr><th>إجراءات</th><th>البائع</th><th>اللعبة</th><th>المستوى</th><th>السعر المطلوب</th><th>التفاصيل / الحالة</th><th>التاريخ</th></tr></thead>
   <tbody>${allSellRequests.map(r=>`<tr>
+    <td><div class="order-actions">
+      <button class="btn btn-sm btn-success" onclick="updateSellStatus('${esc(r._id)}','approved')"><i class="fas fa-check"></i> قبول</button>
+      <button class="btn btn-sm btn-danger" onclick="updateSellStatus('${esc(r._id)}','rejected')"><i class="fas fa-times"></i> رفض</button>
+    </div></td>
     <td>${esc(r.sellerName||'-')}<br><small style="color:var(--gray)">${esc(r.sellerPhone||'')}</small></td>
     <td><strong style="color:var(--primary)">${esc(r.game||'-')}</strong></td>
     <td>${esc(r.level||'-')}</td>
     <td style="color:var(--success);font-weight:700">$${esc(r.price||0)}</td>
-    <td><button class="btn btn-sm btn-outline" onclick="viewSellRequest('${esc(r._id)}')"><i class="fas fa-eye"></i> عرض التفاصيل</button> <small>${esc(r.status||'pending')}</small></td>
+    <td><button class="btn btn-sm btn-outline" onclick="viewSellRequest('${esc(r._id)}')"><i class="fas fa-eye"></i> عرض التفاصيل</button> <small>${esc(statusLabels[r.status||'pending']||r.status)}</small></td>
     <td>${new Date(r.createdAt).toLocaleDateString('ar-EG')}</td>
-    <td>
-      <button class="btn btn-sm btn-success" onclick="updateSellStatus('${esc(r._id)}','approved')"><i class="fas fa-check"></i> قبول</button>
-      <button class="btn btn-sm btn-danger" onclick="updateSellStatus('${esc(r._id)}','rejected')"><i class="fas fa-times"></i> رفض</button>
-    </td>
+
   </tr>`).join('')||'<tr><td colspan="7" style="text-align:center;color:var(--gray)">لا توجد طلبات بيع حالياً</td></tr>'}</tbody></table></div></div>`
 }
 
@@ -244,10 +313,17 @@ async function viewSellRequest(id){
     <div><strong>السعر المطلوب:</strong> $${esc(r.price)}</div>
     <div><strong>الوصف:</strong> ${esc(r.description||'لا يوجد وصف')}</div>
     <div><strong>اسم البائع:</strong> ${esc(r.sellerName)}</div>
-    <div><strong>رقم الواتساب:</strong> <a href="https://wa.me/${esc(r.sellerPhone)}" target="_blank" style="color:var(--success)">${esc(r.sellerPhone)}</a></div>
+    <div><strong>رقم الواتساب:</strong> <a href="https://wa.me/${esc(r.sellerPhone)}" target="_blank" rel="noopener noreferrer" style="color:var(--success)">${esc(r.sellerPhone)}</a></div>
     <div><strong>البريد الإلكتروني:</strong> ${esc(r.sellerEmail)}</div>
-    ${r.images?.length?`<div><strong>صور الحساب:</strong><div style="display:flex;gap:10px;margin-top:10px">${r.images.map(img=>`<img src="${esc(img)}" style="width:80px;height:80px;object-fit:cover;border-radius:8px;border:1px solid var(--gray-light)">`).join('')}</div></div>`:''}
+    ${r.images?.length?`<div><strong>صور الحساب (اضغط لعرض الصورة كاملة)</strong><div class="sell-thumbs" id="sellThumbs"></div></div>`:''}
   </div>`;
+  const thumbs=document.getElementById('sellThumbs');
+  sellGallery=(Array.isArray(r.images)?r.images:[]).filter(url=>typeof url==='string' && (/^https?:\/\//i.test(url)||/^data:image\/(?:jpeg|png|gif|webp);base64,/i.test(url)));
+  if(thumbs){sellGallery.forEach((url,index)=>{
+    const button=document.createElement('button');button.type='button';button.className='sell-thumb';button.setAttribute('aria-label','عرض الصورة '+(index+1));
+    const img=document.createElement('img');img.src=url;img.alt='صورة الحساب '+(index+1);img.loading='lazy';button.append(img);
+    button.addEventListener('click',()=>showSellImage(index,button));thumbs.append(button);
+  });if(!sellGallery.length)thumbs.textContent='لا توجد صور قابلة للعرض';}
   document.getElementById('modal').classList.add('active');
 }
 
@@ -302,7 +378,13 @@ function renderMessages(){const c=document.getElementById('tabContent');c.innerH
 function renderNewsletter(){const c=document.getElementById('tabContent');c.innerHTML=`<div class="stats-grid" style="margin-bottom:20px"><div class="stat-card"><div class="stat-icon"><i class="fas fa-envelope"></i></div><div class="stat-value">${allSubscribers.length}</div><div class="stat-label">إجمالي المشتركين</div></div></div><div class="panel"><div class="panel-header"><h3>📧 قائمة المشتركين</h3></div><div class="table-wrap"><table><thead><tr><th>#</th><th>البريد الإلكتروني</th><th>التاريخ</th></tr></thead><tbody>${allSubscribers.map((s,i)=>`<tr><td>${i+1}</td><td>${esc(s.email)}</td><td>${new Date(s.createdAt).toLocaleDateString('ar-EG')}</td></tr>`).join('')||'<tr><td colspan="3" style="text-align:center;color:var(--gray)">لا يوجد مشتركون</td></tr>'}</tbody></table></div></div>`}
 
 // ===== ORDERS =====
-function renderOrders(){const c=document.getElementById('tabContent');c.innerHTML=`<div class="panel"><div class="panel-header"><h3>📦 جميع الطلبات</h3></div><div class="table-wrap"><table><thead><tr><th>الرقم</th><th>العميل</th><th>الهاتف</th><th>الإجمالي</th><th>الحالة</th><th>التاريخ</th><th>إجراءات</th></tr></thead><tbody>${allOrders.map(o=>`<tr><td class="order-id">${esc(o.orderId)}</td><td>${esc(o.customer?.name||'-')}</td><td>${esc(o.customer?.phone||'-')}</td><td>$${esc(o.total)}</td><td><span class="status-badge status-${esc(o.status)}">${esc(o.status)}</span></td><td>${new Date(o.createdAt).toLocaleDateString('ar-EG')}</td><td><button class="btn btn-sm btn-outline" onclick="viewOrder('${esc(o._id)}')">التفاصيل</button> <select onchange="updateOrderStatus('${esc(o._id)}',this.value)">${['pending','processing','completed','cancelled'].map(st=>`<option value="${st}" ${o.status===st?'selected':''}>${st}</option>`).join('')}</select> <button class="btn btn-sm btn-danger" onclick="deleteItem('/orders/admin/orders/${esc(o._id)}','orders')">حذف</button></td></tr>`).join('')||'<tr><td colspan="7" style="text-align:center;color:var(--gray)">لا توجد طلبات</td></tr>'}</tbody></table></div></div>`}
+const statusLabels={pending:'قيد الانتظار',processing:'جاري التنفيذ',completed:'مكتمل',delivered:'تم التسليم',cancelled:'ملغي',approved:'مقبول',rejected:'مرفوض'};
+function renderOrders(){
+ const c=document.getElementById('tabContent');
+ c.innerHTML=`<div class="panel"><div class="panel-header"><h3>📦 جميع الطلبات</h3></div><div class="table-wrap"><table class="orders-table"><colgroup>${'<col>'.repeat(7)}</colgroup><thead><tr><th>إجراءات</th><th>الحالة</th><th>الرقم</th><th>العميل</th><th>الهاتف</th><th>الإجمالي</th><th>التاريخ</th></tr></thead><tbody>${allOrders.map(o=>`<tr>
+ <td data-label="إجراءات"><div class="order-actions"><button class="btn btn-sm btn-outline" onclick="viewOrder('${esc(o._id)}')">التفاصيل</button><button class="btn btn-sm btn-danger" onclick="deleteItem('/orders/admin/orders/${esc(o._id)}','orders')">حذف</button><select aria-label="تغيير حالة الطلب" onchange="updateOrderStatus('${esc(o._id)}',this.value)">${[...new Set(['pending','processing','completed','cancelled',o.status].filter(Boolean))].map(st=>`<option value="${esc(st)}" ${o.status===st?'selected':''}>${esc(statusLabels[st]||st)}</option>`).join('')}</select></div></td>
+ <td data-label="الحالة"><span class="status-badge status-${esc(o.status)}">${esc(statusLabels[o.status]||o.status)}</span></td><td data-label="الرقم" class="order-id">${esc(o.orderId)}</td><td data-label="العميل">${esc(o.customer?.name||'-')}</td><td data-label="الهاتف">${esc(o.customer?.phone||'-')}</td><td data-label="الإجمالي">$${esc(o.total)}</td><td data-label="التاريخ">${new Date(o.createdAt).toLocaleDateString('ar-EG')}</td></tr>`).join('')||'<tr><td colspan="7" style="text-align:center;color:var(--gray)">لا توجد طلبات</td></tr>'}</tbody></table></div></div>`;
+}
 
 async function updateOrderStatus(id,status){
  try{await api('/admin/orders/'+id+'/status',{method:'PUT',body:JSON.stringify({status})});showToast('تم تحديث الطلب');await loadAll();renderOrders()}catch(e){showToast(e.message,'error');renderOrders()}
@@ -335,6 +417,38 @@ async function deleteItem(path, reloadType) {
   }
 }
 
+let sellGallery=[],imageIndex=0,imageTrigger=null;
+function toggleAdminMenu(force){
+ const sidebar=document.getElementById('sidebar'),button=document.getElementById('adminMenuButton');
+ const open=typeof force==='boolean'?force:!sidebar.classList.contains('active');
+ sidebar.classList.toggle('active',open);document.getElementById('adminBackdrop').classList.toggle('active',open);
+ button.setAttribute('aria-expanded',String(open));
+}
+function showSellImage(index,trigger){
+ if(!sellGallery.length)return;
+ imageIndex=(index+sellGallery.length)%sellGallery.length;
+ if(trigger)imageTrigger=trigger;
+ document.getElementById('viewerImage').src=sellGallery[imageIndex];
+ document.getElementById('imageCounter').textContent=(imageIndex+1)+' / '+sellGallery.length;
+ document.getElementById('imagePrev').disabled=sellGallery.length<2;
+ document.getElementById('imageNext').disabled=sellGallery.length<2;
+ document.getElementById('imageViewer').hidden=false;
+ document.getElementById('imageClose').focus();
+}
+function moveSellImage(delta){showSellImage(imageIndex+delta)}
+function closeImageViewer(){
+ const viewer=document.getElementById('imageViewer');if(viewer.hidden)return;
+ viewer.hidden=true;document.getElementById('viewerImage').removeAttribute('src');
+ if(imageTrigger?.isConnected)imageTrigger.focus();imageTrigger=null;
+}
+document.getElementById('imageViewer').addEventListener('click',e=>{if(e.target.id==='imageViewer')closeImageViewer()});
+document.addEventListener('keydown',e=>{
+ if(!document.getElementById('imageViewer').hidden){
+  if(e.key==='Escape'){e.preventDefault();closeImageViewer()}
+  if(e.key==='ArrowLeft'){e.preventDefault();moveSellImage(1)}
+  if(e.key==='ArrowRight'){e.preventDefault();moveSellImage(-1)}
+ }else if(e.key==='Escape'){if(document.getElementById('modal').classList.contains('active'))closeModal();else toggleAdminMenu(false);}
+});
 document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
 </script>
 </body>
