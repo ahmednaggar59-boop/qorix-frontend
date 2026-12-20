@@ -662,6 +662,17 @@ html[data-theme="light"] .service-hero{background:linear-gradient(135deg,#f2e7ce
 @media(hover:none),(pointer:coarse){.product-card:hover{transform:none}.product-card:hover .product-img-wrap img{transform:none}.qx-emblem{animation:none}}
 @media(prefers-reduced-motion:reduce){.qx-scene{transform:none!important;transition:none!important}.qx-emblem{animation:none!important}.product-card:hover,.category-tile:hover{transform:none!important}.product-card:hover .product-img-wrap img{transform:none!important}}
 
+</style><style>
+.hub-utility{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:flex-end;padding-block:10px}
+.hub-utility label,.hub-utility button,#proCurrencyAccount{display:flex;align-items:center;gap:8px;background:var(--dark);color:var(--white);border:1px solid var(--gray-light);border-radius:12px;padding:10px;font:inherit;min-height:44px}
+.hub-utility select{max-width:100%;border:0;background:var(--dark);color:var(--white);font:inherit}
+#proUnread{background:var(--primary);color:#121212;border-radius:99px;padding:2px 7px;font-size:12px;font-weight:700}
+.hub-review-grid,.hub-account-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.hub-review-grid .pro-card{margin:0;align-content:start}.hub-stars{color:var(--primary);letter-spacing:2px;font-size:20px}
+.hub-account-grid button{min-height:65px;white-space:normal;justify-content:center}.hub-actions{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.hub-notice{border-inline-start:3px solid var(--gray-light)}.hub-notice.unread{border-inline-start-color:var(--primary)}
+#proSupportBody,#proNotificationsBody,#proAccountBody{min-width:0;overflow-wrap:anywhere}
+@media(max-width:620px){.hub-utility{justify-content:stretch;gap:6px}.hub-utility label{flex:1 1 100%;justify-content:space-between}.hub-utility button{flex:1;justify-content:center;font-size:13px}.hub-review-grid{grid-template-columns:1fr}.hub-account-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hub-actions button{flex:1}.hub-utility select{width:auto}}
 </style></head>
 <body>
 
@@ -687,6 +698,7 @@ html[data-theme="light"] .service-hero{background:linear-gradient(135deg,#f2e7ce
       <a id="sellNav" href="#sell" onclick="showSell(event)">بيع حسابك</a>
       <a href="#" onclick="event.preventDefault();showStatusPage()">📦 حالة الطلبات</a>
       <a href="#" onclick="event.preventDefault();showSettings()">⚙️ الإعدادات</a>
+      <a id="supportNav" href="#support" onclick="event.preventDefault();proSupport()">مركز الدعم</a>
       <a id="contactNav" href="#contact" onclick="showContact(event)">تواصل معنا</a>
     </nav>
     <div class="header-actions">
@@ -704,6 +716,11 @@ html[data-theme="light"] .service-hero{background:linear-gradient(135deg,#f2e7ce
     </div>
   </div>
 </header>
+<div class="hub-utility store-wrap" aria-label="خدمات الحساب">
+ <label><i class="fas fa-globe"></i><select id="proCurrencyTop" aria-label="عملة العرض التقديرية" title="التحويل تقديري والأسعار الأصلية بالدولار" onchange="proCurrencyChange(this.value)"><option value="USD">دولار أمريكي USD</option></select></label>
+ <button type="button" onclick="proNotifications()"><i class="far fa-bell"></i> الإشعارات <span id="proUnread" hidden>0</span></button>
+ <button type="button" onclick="proAccount()"><i class="far fa-user"></i> حسابي</button>
+</div>
 
 <!-- Side Cart (NEW) -->
 <div class="cart-backdrop" id="cartBackdrop" hidden onclick="setCartOpen(false)"></div>
@@ -775,6 +792,10 @@ html[data-theme="light"] .service-hero{background:linear-gradient(135deg,#f2e7ce
       <div class="products-grid" id="recentProductsGrid"></div>
     </section>
     <section class="store-section store-wrap">
+      <div class="section-heading"><h2>تقييمات المشترين</h2><button type="button" onclick="showStatusPage(true,true)">قيّم مشترياتك</button></div>
+      <div id="proHomeReviews" class="hub-review-grid" aria-live="polite"><p>جاري تحميل التقييمات...</p></div>
+    </section>
+    <section class="store-section store-wrap">
       <div class="section-heading"><h2>أسئلة شائعة</h2></div>
       <div class="faq-layout">
         <div class="faq-card">
@@ -789,7 +810,7 @@ html[data-theme="light"] .service-hero{background:linear-gradient(135deg,#f2e7ce
     </section>
     <section class="contact-panel store-section store-wrap">
       <div><h2>محتاج مساعدة؟</h2><p>تواصل مع QORIX عبر حسابات المتجر الرسمية.</p></div>
-      <div class="contact-actions">
+      <div class="contact-actions"><button class="store-action primary" onclick="proSupport()"><i class="fas fa-headset"></i> مركز الدعم</button>
         <a class="store-action" href="https://wa.me/962797140742" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp"></i> واتساب</a>
         <a class="store-action" href="https://www.instagram.com/qorix.jo/" target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram"></i> Instagram</a>
       </div>
@@ -878,7 +899,7 @@ html[data-theme="light"] .service-hero{background:linear-gradient(135deg,#f2e7ce
       <div><a class="service-back" href="#" onclick="showHome(event)"><i class="fas fa-arrow-right"></i> العودة للرئيسية</a><h1>تواصل <strong>معنا</strong></h1><p>اختر قناة التواصل المناسبة لك، أو اعثر على إجابة لسؤالك.</p><a class="store-action primary" href="https://wa.me/962797140742" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp"></i> ابدأ محادثة واتساب</a></div>
       <div class="service-emblem" aria-hidden="true"><i class="fas fa-headset"></i><span><i class="fas fa-comment-dots"></i></span></div>
     </div>
-    <div class="contact-service-grid">
+    <div class="contact-service-grid"><article class="service-card contact-channel"><div class="channel-icon"><i class="fas fa-headset"></i></div><h2>مركز الدعم</h2><p>أرسل تذكرة وتابع الرد داخل حسابك.</p><button class="store-action primary" onclick="proSupport()">فتح مركز الدعم</button></article>
       <article class="service-card contact-channel"><div class="channel-icon whatsapp-icon"><i class="fab fa-whatsapp"></i></div><h2>واتساب</h2><p>للاستفسارات ومتابعة الطلبات</p><strong dir="ltr">+962 79 714 0742</strong><div class="channel-actions"><a class="store-action primary" href="https://wa.me/962797140742" target="_blank" rel="noopener noreferrer">فتح واتساب</a><button class="store-action" onclick="copyContact('+962797140742')"><i class="fas fa-copy"></i> نسخ الرقم</button><a class="store-action" href="tel:+962797140742"><i class="fas fa-phone"></i> اتصال</a></div></article>
       <article class="service-card contact-channel"><div class="channel-icon instagram-icon"><i class="fab fa-instagram"></i></div><h2>إنستغرام</h2><p>تابع أخبار المتجر وتواصل معنا</p><strong dir="ltr">@qorix.jo</strong><div class="channel-actions"><a class="store-action" href="https://www.instagram.com/qorix.jo/" target="_blank" rel="noopener noreferrer">زيارة الحساب <i class="fas fa-external-link-alt"></i></a><button class="store-action" onclick="copyContact('@qorix.jo')"><i class="fas fa-copy"></i> نسخ</button></div></article>
       <article class="service-card contact-channel"><div class="channel-icon"><i class="fas fa-envelope"></i></div><h2>البريد الإلكتروني</h2><p>أرسل استفسارك عبر البريد</p><strong dir="ltr">qorix.store.jo@gmail.com</strong><div class="channel-actions"><a class="store-action" href="mailto:qorix.store.jo@gmail.com">إرسال بريد</a><button class="store-action" onclick="copyContact('qorix.store.jo@gmail.com')"><i class="fas fa-copy"></i> نسخ</button></div></article>
@@ -898,6 +919,19 @@ html[data-theme="light"] .service-hero{background:linear-gradient(135deg,#f2e7ce
         <div class="service-card"><h2>الأسئلة الشائعة</h2><div class="faq-card service-faq"><details><summary>أين أجد رقم طلبي؟</summary><p>يظهر الرقم المرجعي بعد إرسال الطلب، وفي صفحة حالة الطلبات.</p></details><details><summary>كيف أعرف طرق الدفع والتسليم؟</summary><p>تواصل مع فريق المتجر لتأكيد الطريقة والتفاصيل قبل إتمام الطلب.</p></details><details><summary>كيف أتأكد من حسابات التواصل الرسمية؟</summary><p>استخدم الروابط الموجودة في هذه الصفحة للتواصل مع المتجر.</p></details></div></div>
       </aside>
     </div>
+  </section>
+  <section class="service-page store-wrap" id="accountView" hidden>
+    <div class="service-hero"><div><a class="service-back" href="#" onclick="showHome(event)">العودة للرئيسية</a><h1>حسابي في <strong>QORIX</strong></h1><p>طلباتك ومتابعاتك وتفضيلاتك في مكان واحد.</p></div><div class="service-emblem" aria-hidden="true"><i class="fas fa-user-circle"></i></div></div>
+    <div class="service-card" id="proAccountBody"></div>
+    <div class="service-card"><h2>عملة العرض</h2><select id="proCurrencyAccount" aria-label="عملة العرض" onchange="proCurrencyChange(this.value)"></select><p class="service-muted">التحويل تقديري؛ الأسعار والطلبات الأصلية بالدولار الأمريكي.</p></div>
+  </section>
+  <section class="service-page store-wrap" id="supportView" hidden>
+    <div class="service-hero"><div><a href="#contact" class="service-back" onclick="showContact(event)">قنوات التواصل</a><h1>مركز <strong>الدعم</strong></h1><p>أرسل استفساراً وتابع الردود على تذاكرك.</p></div><div class="service-emblem" aria-hidden="true"><i class="fas fa-headset"></i></div></div>
+    <div class="service-card" id="proSupportBody"></div>
+  </section>
+  <section class="service-page store-wrap" id="notificationsView" hidden>
+    <div class="service-hero"><div><a class="service-back" href="#account" onclick="event.preventDefault();proAccount()">حسابي</a><h1>مركز <strong>الإشعارات</strong></h1><p>آخر حالات طلباتك وتذاكر الدعم والتوفر أثناء استخدام الموقع.</p></div><div class="service-emblem" aria-hidden="true"><i class="far fa-bell"></i></div></div>
+    <div class="service-card"><div class="hub-actions"><button class="store-action" onclick="proPollNotifications()">تحديث</button><button class="store-action" onclick="proMarkRead()">تحديد الكل كمقروء</button></div><div id="proNotificationsBody" aria-live="polite"></div></div>
   </section>
 </main>
 
@@ -1013,7 +1047,7 @@ html[data-theme="light"] .service-hero{background:linear-gradient(135deg,#f2e7ce
       <div class="form-group"><label>الاسم الكامل *</label><input type="text" name="fullName" required></div>
       <div class="form-group"><label>رقم الهاتف / واتساب *</label><input type="tel" name="phone" required></div>
       <div class="form-group"><label>البريد الإلكتروني</label><input type="email" name="email"></div>
-      <div class="form-group"><label for="proCoupon">كوبون الخصم (اختياري)</label><input id="proCoupon" name="couponCode" maxlength="40" oninput="document.getElementById('proQuoteResult').textContent='اضغط تحقق لتحديث السعر'"><button class="store-action" type="button" onclick="proQuote()">تحقق من السعر</button><p id="proQuoteResult" role="status"></p></div><div class="form-group"><label>ملاحظات إضافية</label><textarea name="notes" rows="3"></textarea></div>
+      <div class="form-group"><label for="proCoupon">كوبون الخصم (اختياري)</label><input id="proCoupon" name="couponCode" maxlength="40" oninput="proInvalidateQuote()"><button class="store-action" type="button" onclick="proQuote()">تحقق من السعر</button><p id="proQuoteResult" role="status"></p></div><div class="form-group"><label>ملاحظات إضافية</label><textarea name="notes" rows="3"></textarea></div>
       <div style="background:var(--dark);padding:15px;border-radius:10px;margin-bottom:20px;text-align:center">
         <span style="color:var(--gray)">الإجمالي النهائي:</span>
         <span id="checkoutTotal" style="color:var(--primary);font-size:24px;font-weight:900;margin-right:10px">$0</span>
@@ -1141,9 +1175,11 @@ function setStoreView(view,updateHash=true,scroll=true){
  document.getElementById('homeView').hidden=view!=='home';
  document.getElementById('catalogView').hidden=view!=='catalog';
  document.getElementById('sellView').hidden=view!=='sell';document.getElementById('contactView').hidden=view!=='contact';
+ for(const name of ['account','support','notifications'])document.getElementById(name+'View').hidden=view!==name;
+ if(view==='account')proRenderAccount();if(view==='support')proRenderSupport();if(view==='notifications')proRenderNotifications();
  if(view==='sell'){prefillCustomer('sellModal');updateSellSummary()}
- for(const [id,selected] of [['homeNav',view==='home'],['catalogNav',view==='catalog'],['sellNav',view==='sell'],['contactNav',view==='contact']]){const el=document.getElementById(id);if(selected)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current')}
- if(updateHash){const hash=({catalog:'#products',sell:'#sell',contact:'#contact'})[view]||'';if(location.hash!==hash)history.pushState(null,'',location.pathname+location.search+hash)}
+ for(const [id,selected] of [['homeNav',view==='home'],['catalogNav',view==='catalog'],['sellNav',view==='sell'],['contactNav',view==='contact'],['supportNav',view==='support']]){const el=document.getElementById(id);if(selected)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current')}
+ if(updateHash){const hash=({catalog:'#products',sell:'#sell',contact:'#contact',account:'#account',support:'#support',notifications:'#notifications'})[view]||'';if(location.hash!==hash)history.pushState(null,'',location.pathname+location.search+hash)}
  updateDock(view==='catalog'?(favoritesOnly?'favorites':'catalog'):view);
  if(scroll)window.scrollTo({top:0,behavior:'smooth'});
 }
@@ -1156,7 +1192,7 @@ function showProducts(e,category=''){
 }
 function showSell(e){e?.preventDefault();setStoreView('sell')}
 function showContact(e){e?.preventDefault();setStoreView('contact')}
-function restoreStoreRoute(){if(location.hash==='#orders'||location.hash==='#orders-ended'){showStatusPage(false,location.hash==='#orders-ended');return}if(location.hash==='#settings'){showSettings(false);return}const view=({'#products':'catalog','#sell':'sell','#contact':'contact','':'home'})[location.hash];if(view)setStoreView(view,false,false)}
+function restoreStoreRoute(){if(location.hash==='#orders'||location.hash==='#orders-ended'){showStatusPage(false,location.hash==='#orders-ended');return}if(location.hash==='#settings'){showSettings(false);return}const view=({'#products':'catalog','#sell':'sell','#contact':'contact','#account':'account','#support':'support','#notifications':'notifications','':'home'})[location.hash];if(view)setStoreView(view,false,false)}
 window.addEventListener('hashchange',restoreStoreRoute);
 document.addEventListener('click',e=>{if(!e.target.closest('header'))closeStoreMenu()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeStoreMenu()});
@@ -1245,7 +1281,7 @@ function showFavorites(){showProducts();resetCatalogFilters();setFavoriteFilter(
 function updateDock(view){for(const [id,key] of [['dockHome','home'],['dockCatalog','catalog'],['dockFavorites','favorites'],['dockOrders','orders']]){const el=document.getElementById(id);if(view===key)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current')}}
 function searchFromHome(e){e.preventDefault();closeSearchSuggestions();const value=document.getElementById('heroSearch').value.trim();showProducts();document.getElementById('searchInput').value=value;filterProducts()}
 function resetCatalogFilters(){for(const id of ['searchInput','categoryFilter','sortFilter','minPriceFilter','maxPriceFilter'])document.getElementById(id).value='';document.getElementById('availableFilter').checked=false;document.getElementById('dealFilter').checked=false;if(!productsLoading)filterProducts()}
-function openSharedProduct(){if(sharedProductOpened||['#sell','#contact','#orders','#orders-ended','#settings'].includes(location.hash))return;sharedProductOpened=true;let id;try{id=new URLSearchParams(location.search).get('account')}catch{return}if(!id)return;setStoreView('catalog',false,false);if(allProducts.some(p=>p._id===id))showProductDetails(id);else showToast('الحساب غير متاح','error')}
+function openSharedProduct(){if(sharedProductOpened||['#sell','#contact','#orders','#orders-ended','#settings','#account','#support','#notifications'].includes(location.hash))return;sharedProductOpened=true;let id;try{id=new URLSearchParams(location.search).get('account')}catch{return}if(!id)return;setStoreView('catalog',false,false);if(allProducts.some(p=>p._id===id))showProductDetails(id);else showToast('الحساب غير متاح','error')}
 async function copyText(value){try{await navigator.clipboard.writeText(value);return true}catch{return false}}
 async function shareProduct(){if(!detailProductId)return;const p=allProducts.find(p=>p._id===detailProductId);if(!p)return;const url=new URL(location.href);url.searchParams.set('account',p._id);url.hash='products';if(await copyText(url.href))showToast('تم نسخ رابط الحساب');else{const box=document.getElementById('shareFallback');box.hidden=false;box.value=url.href;box.focus();box.select();showToast('تعذر النسخ تلقائياً','info')}}
 
@@ -1516,7 +1552,7 @@ function showHome(e){e?.preventDefault();setStoreView('home')}
 function showSettings(updateHash=true) {
   if(updateHash&&location.hash!=='#settings')history.pushState(null,'',location.pathname+location.search+'#settings');
   closeStoreMenu();
-  for(const id of ['homeNav','catalogNav','sellNav','contactNav'])document.getElementById(id).removeAttribute('aria-current');
+  for(const id of ['homeNav','catalogNav','sellNav','contactNav','supportNav'])document.getElementById(id).removeAttribute('aria-current');
   document.getElementById('mainContent').style.display = 'none';
   document.getElementById('statusPage').classList.remove('active');
   document.getElementById('settingsPage').classList.add('active');
@@ -1530,7 +1566,7 @@ function showStatusPage(updateHash=true,ended=false) {
   const hash=ended?'#orders-ended':'#orders';
   if(updateHash&&location.hash!==hash)history.pushState(null,'',location.pathname+location.search+hash);
   closeStoreMenu();
-  for(const id of ['homeNav','catalogNav','sellNav','contactNav'])document.getElementById(id).removeAttribute('aria-current');
+  for(const id of ['homeNav','catalogNav','sellNav','contactNav','supportNav'])document.getElementById(id).removeAttribute('aria-current');
   document.getElementById('mainContent').style.display = 'none';
   document.getElementById('settingsPage').classList.remove('active');
   document.getElementById('statusPage').classList.add('active');
@@ -1586,7 +1622,7 @@ function updateCartUI(){
   const canIncrease=product&&Number(product.stock)>Number(item.qty);
   return `<div class="cart-item"><span class="cart-item-thumb">${src?`<img src="${esc(src)}" alt="">`:'<i class="fas fa-gamepad"></i>'}</span><div class="cart-item-info"><div class="cart-item-name">${esc(item.name)}</div><div class="cart-item-price">${esc(formatMoney(subtotal))}</div><div class="cart-item-actions"><div class="qty-control"><button type="button" data-qty="-1" data-cart-id="${esc(item.id)}" aria-label="${esc(t('تقليل الكمية'))}">−</button><span>${esc(item.qty)}</span><button type="button" data-qty="1" data-cart-id="${esc(item.id)}" aria-label="${esc(t('زيادة الكمية'))}" ${canIncrease?'':'disabled'}>+</button></div><button type="button" class="remove-item" data-remove-cart="${esc(item.id)}"><i class="fas fa-trash"></i> ${esc(t('إزالة'))}</button></div></div></div>`;
  }).join('');
- document.getElementById('cartTotal').textContent=formatMoney(total);document.getElementById('checkoutTotal').textContent=formatMoney(total);document.getElementById('checkoutButton').disabled=!count;
+ document.getElementById('cartTotal').textContent=proDisplayTotal(total);document.getElementById('checkoutTotal').textContent=proCheckoutTotal(total);document.getElementById('checkoutButton').disabled=!count;
  document.getElementById('checkoutSummary').innerHTML=cart.map(i=>`<div class="checkout-summary-row"><span>${esc(i.name)} × ${esc(i.qty)}</span><strong>${esc(formatMoney(Number(i.price)*Number(i.qty)))}</strong></div>`).join('');
 }
 document.getElementById('cartItems').addEventListener('click',e=>{const qty=e.target.closest('[data-qty]'),remove=e.target.closest('[data-remove-cart]');if(qty)changeCartQty(qty.dataset.cartId,Number(qty.dataset.qty));else if(remove)removeFromCart(remove.dataset.removeCart);else if(e.target.closest('[data-browse-cart]')){setCartOpen(false);showProducts()}});
@@ -1718,7 +1754,7 @@ function renderMyOrders(){
       ${o.updatedAt?`<strong>${t('آخر تحديث:')}</strong> ${esc(new Date(o.updatedAt).toLocaleDateString(language==='en'?'en-GB':'ar-EG'))}<br>`:''}
       ${o.total!=null?`<strong>${t("الإجمالي:")}</strong> $${esc(o.total)}`:''}</div>
       <div style="color:var(--gray);font-size:14px">${o.type==='purchase'?(o.count!=null?t('عدد المنتجات:')+' '+esc(o.count):''):t('اللعبة:')+' '+esc(o.game||'')}</div>
-      <div class="order-message">${esc(t(msg))}</div>${o.type==='purchase'&&getToken()?`<button type="button" class="store-action" onclick="proOrderDetails('${esc(o.id)}')">ملخص الطلب</button>${outcome==='completed'?`<button type="button" class="store-action" onclick="proOrderDetails('${esc(o.id)}',true)">تقييم الحساب</button>`:''}`:''}</div>`;
+      <div class="order-message">${esc(t(msg))}</div>${o.type==='purchase'&&getToken()?`<button type="button" class="store-action" onclick="proOrderDetails('${esc(o.id)}')">ملخص الطلب</button>${outcome==='completed'?`<button type="button" class="store-action primary" onclick="proOrderDetails('${esc(o.id)}',true)">⭐ تقييم الحساب</button>`:''}`:''}</div>`;
   }).join('');
 }
 
@@ -1858,11 +1894,12 @@ function updateAuthUI() {
   const authBtn = document.getElementById('authBtn');
   if (currentUser) {
     authBtn.innerHTML = `<i class="fas fa-user-check"></i><span>${esc(currentUser.name)}</span>`;
-    authBtn.onclick = () => {document.getElementById('accountName').textContent=currentUser.name;document.getElementById('accountEmail').textContent=currentUser.email||'';openModal('accountModal')};
+    authBtn.onclick = () => proAccount();
   } else {
     authBtn.innerHTML = `<i class="fas fa-user"></i><span>${esc(t("دخول / تسجيل"))}</span>`;
     authBtn.onclick = () => openModal('authModal');
   }
+  proAuthChanged();
 }
 
 // ===== الإعدادات =====
