@@ -139,6 +139,11 @@ header{background:rgba(10,10,10,.95);backdrop-filter:blur(10px);border-bottom:1p
 .order-id{font-family:monospace;color:var(--primary);font-weight:700}
 .order-status{padding:5px 15px;border-radius:20px;font-size:12px;font-weight:700}
 .status-pending{background:rgba(245,158,11,.2);color:var(--warning)}
+.status-approved{background:rgba(16,185,129,.2);color:var(--success)}
+.status-rejected,.status-cancelled{background:rgba(239,68,68,.16);color:#f87171}
+.status-processing{background:rgba(59,130,246,.16);color:#93c5fd}
+.order-message{margin-top:14px;padding:12px 15px;border:1px solid rgba(201,169,97,.25);border-radius:10px;line-height:1.8;color:var(--white)}
+.order-id{overflow-wrap:anywhere}
 .status-completed{background:rgba(16,185,129,.2);color:var(--success)}
 
 /* Footer */
@@ -281,6 +286,7 @@ footer{background:var(--dark);border-top:1px solid var(--gray-light);padding:60p
 <!-- صفحة حالة الطلبات (NEW) -->
 <section class="status-page" id="statusPage">
   <h2 class="section-title">📦 حالة طلباتي</h2>
+  <p id="ordersSync" role="status" style="text-align:center;color:var(--gray);font-size:13px;margin-bottom:18px"></p>
   <div id="ordersList">
     <!-- الطلبات هتظهر هنا -->
   </div>
@@ -336,6 +342,17 @@ footer{background:var(--dark);border-top:1px solid var(--gray-light);padding:60p
   </div>
 </div>
 
+<div class="modal-overlay" id="accountModal">
+  <div class="modal-content" style="max-width:450px">
+    <button class="close-modal" onclick="closeModal('accountModal')">✕</button>
+    <h2 style="text-align:center;color:var(--primary);margin-bottom:20px">حسابي</h2>
+    <p id="accountName" style="text-align:center;font-weight:bold"></p>
+    <p id="accountEmail" style="text-align:center;color:var(--gray);margin:12px 0 25px;overflow-wrap:anywhere"></p>
+    <button class="submit-btn" onclick="closeModal('accountModal');showStatusPage()">طلباتي</button>
+    <button class="submit-btn" style="background:var(--gray-light);color:white;margin-top:12px" onclick="logoutCustomer()">تسجيل الخروج</button>
+  </div>
+</div>
+
 <!-- مودال إتمام الطلب (Checkout) -->
 <div class="modal-overlay" id="checkoutModal">
   <div class="modal-content">
@@ -360,8 +377,10 @@ footer{background:var(--dark);border-top:1px solid var(--gray-light);padding:60p
   <div class="modal-content" style="max-width:500px">
     <div class="success-box">
       <i class="fas fa-check-circle"></i>
-      <h3>تم استلام طلبك بنجاح! 🎉</h3>
-      <p>شكراً لك! طلبك قيد المراجعة الآن.<br>يرجى انتظار تواصل الإدارة معك لتأكيد التفاصيل والدفع.</p>
+      <h3 id="successTitle">تم استلام طلبك بنجاح!</h3>
+      <p id="successMessage"></p>
+      <div id="successReference" dir="ltr" style="overflow-wrap:anywhere;background:var(--dark);padding:12px;border-radius:10px;color:var(--primary);margin-bottom:18px"></div>
+      <button class="submit-btn" style="margin-bottom:16px" onclick="closeModal('successModal');showStatusPage()">متابعة حالة طلبي</button>
       <a href="https://wa.me/+962797140742?text=مرحباً، أريد الاستفسار عن طلبي الجديد" target="_blank" class="whatsapp-btn">
         <i class="fab fa-whatsapp"></i> للتواصل عبر واتساب
       </a>
@@ -406,25 +425,76 @@ footer{background:var(--dark);border-top:1px solid var(--gray-light);padding:60p
 <script>
 const API = 'https://velora-backend-gz1i.onrender.com/api';
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const authHeaders=()=>{const token=localStorage.getItem('qorix_token');return token?{'Authorization':'Bearer '+token}:{};};
-
-let allProducts = [];
-let uploadedImages = [];
-let cart = JSON.parse(localStorage.getItem('qorix_cart') || '[]');
-let currentUser = JSON.parse(localStorage.getItem('qorix_user') || 'null');
-let myOrders = JSON.parse(localStorage.getItem('qorix_orders') || '[]');
-
-// ===== تهيئة الصفحة =====
+const readStore=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}};
+const saveStore=(key,value)=>{try{localStorage.setItem(key,JSON.stringify(value));return true}catch{return false}};
+const getToken=()=>{try{return localStorage.getItem('qorix_token')}catch{return null}};
+const authHeaders=()=>getToken()?{'Authorization':'Bearer '+getToken()}:{};
+let allProducts = [], uploadedImages = [];
+let cart = readStore('qorix_cart',[]);
+let currentUser = getToken()?readStore('qorix_user',null):null;
+const orderKey=()=> 'qorix_orders_v2_'+(currentUser?._id||'guest');
+function readOrders(){const orders=readStore(orderKey(),[]);return Array.isArray(orders)?orders:[]}
+let myOrders=readOrders();
+let refreshInFlight=false;
+const attempts={};
+function attemptFor(type,payload){
+  const signature=JSON.stringify(payload);
+  if(attempts[type]?.signature!==signature)attempts[type]={signature,id:crypto.randomUUID()};
+  return attempts[type].id;
+}
+async function requestJSON(path,options={}){
+  const controller=new AbortController();
+  const timer=setTimeout(()=>controller.abort(),45000);
+  try{
+    const response=await fetch(API+path,{...options,signal:controller.signal,cache:'no-store'});
+    const data=await response.json();
+    if(!response.ok||data.success===false){
+      const err=new Error(data.message||'تعذر إتمام العملية');err.status=response.status;throw err;
+    }
+    return data;
+  }finally{clearTimeout(timer)}
+}
+function rememberOrder(order){
+  myOrders=[order,...myOrders.filter(o=>o.id!==order.id)];
+  if(!saveStore(orderKey(),myOrders))showToast('تعذر الحفظ على الجهاز. احتفظ برقم الطلب.','info');
+}
+function setCustomer(user,token){
+  if(token)localStorage.setItem('qorix_token',token);
+  currentUser=user;saveStore('qorix_user',user);
+  myOrders=readOrders();updateAuthUI();
+  if(document.getElementById('statusPage').classList.contains('active')){renderMyOrders();refreshOrderStatuses()}
+}
+function logoutCustomer(){
+  localStorage.removeItem('qorix_token');localStorage.removeItem('qorix_user');
+  currentUser=null;myOrders=readOrders();updateAuthUI();
+  closeModal('accountModal');
+  for(const id of ['checkoutModal','sellModal'])document.querySelector('#'+id+' form').reset();
+  if(document.getElementById('statusPage').classList.contains('active')){renderMyOrders();refreshOrderStatuses()}
+  showToast('تم تسجيل الخروج','info');
+}
+async function restoreCustomer(){
+  const token=getToken();if(!token)return;
+  try{
+    const data=await requestJSON('/auth/profile',{headers:authHeaders()});
+    if(getToken()===token)setCustomer(data.user);
+  }catch(e){
+    if(getToken()===token&&(e.status===401||e.status===403))logoutCustomer();
+  }
+}
+function prefillCustomer(id){
+  if(!currentUser)return;
+  const form=document.querySelector('#'+id+' form');
+  const fields=id==='sellModal'?{sellerName:'name',sellerEmail:'email',sellerPhone:'phone'}:{fullName:'name',email:'email',phone:'phone'};
+  for(const [field,prop] of Object.entries(fields)){if(!form.elements[field].value&&currentUser[prop])form.elements[field].value=currentUser[prop]}
+}
 window.addEventListener('load', () => {
-  loadSettings();
-  updateAuthUI();
-  loadProducts();
-  updateCartUI();
-
-  setTimeout(() => {
-    document.getElementById('loader').classList.add('hidden');
-  }, 800);
+  loadSettings();updateAuthUI();restoreCustomer();loadProducts();updateCartUI();
+  setTimeout(()=>document.getElementById('loader').classList.add('hidden'),800);
 });
+function refreshIfVisible(){if(!document.hidden&&document.getElementById('statusPage').classList.contains('active'))refreshOrderStatuses()}
+setInterval(refreshIfVisible,15000);
+window.addEventListener('focus',refreshIfVisible);
+document.addEventListener('visibilitychange',refreshIfVisible);
 
 // ===== تحميل المنتجات =====
 async function loadProducts() {
@@ -535,6 +605,7 @@ function showStatusPage() {
 
 // ===== إدارة المودالات =====
 function openModal(id) {
+  if(id==='checkoutModal'||id==='sellModal')prefillCustomer(id);
   document.getElementById(id).classList.add('active');
   document.body.style.overflow = 'hidden';
 }
@@ -615,107 +686,89 @@ function openCheckout() {
   openModal('checkoutModal');
 }
 
+function showConfirmation(type,id){
+  document.getElementById('successTitle').textContent=type==='purchase'?'شكراً لاختيارك متجر QORIX!':'تم استلام طلب بيع حسابك بنجاح';
+  document.getElementById('successMessage').textContent=type==='purchase'
+    ?'تم تسجيل طلبك بنجاح، وهو الآن قيد المراجعة. يرجى انتظار تواصل فريق QORIX معك لاستكمال تفاصيل الطلب. يمكنك متابعة حالته في أي وقت.'
+    :'شكراً لثقتك بمتجر QORIX. طلبك قيد المراجعة، وسيتواصل معك فريق الإدارة بعد مراجعته.';
+  document.getElementById('successReference').textContent='#'+id;
+  openModal('successModal');
+}
+function submissionError(err){
+  if(err.status===401||err.status===403){showToast('انتهت جلسة الدخول. سجّل الدخول مجدداً قبل متابعة الطلب.','error');return;}
+  showToast(err.status&&err.status<500?err.message:'لم يصل تأكيد السيرفر. لم نفرغ النموذج؛ تحقق من طلباتي قبل إعادة المحاولة.','error');
+}
 async function handleCheckout(e) {
   e.preventDefault();
-  const form = e.target;
-  const btn = form.querySelector('.submit-btn');
-  const originalText = btn.innerHTML;
-
-  btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> جاري تأكيد الطلب...';
-  btn.disabled = true;
-
-  const orderData = {
-    items: cart,
-    customer: {
-      name: form.fullName.value.trim(),
-      phone: form.phone.value.trim(),
-      email: form.email.value?.trim() || '',
-      notes: form.notes.value?.trim() || ''
-    },
-    notes: form.notes.value.trim(),
-    total: cart.reduce((sum, item) => sum + (item.price * item.qty), 0),
-    status: 'pending',
-    date: new Date().toISOString()
-  };
-
-  try {
-    // ✅ إرسال للسيرفر مع معالجة الأخطاء بذكاء
-    const response = await fetch(API + '/orders', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', ...authHeaders() },
-      body: JSON.stringify(orderData)
-    });
-
-    const result = await response.json();
-    if (!response.ok) throw new Error(result.message||'فشل الاتصال بالسيرفر');
-    if (!result.success) throw new Error(result.message || 'حدث خطأ غير متوقع');
-
-    // ✅ حفظ محلي كـ Backup آمن
-    myOrders.unshift({
-      ...orderData,
-      id: result.orderId,
-      type: 'purchase',
-      serverSynced: true
-    });
-    localStorage.setItem('qorix_orders', JSON.stringify(myOrders));
-
-    // تفريغ السلة وإظهار النجاح
-    cart = [];
-    localStorage.setItem('qorix_cart', '[]');
-    updateCartUI();
-
-    closeModal('checkoutModal');
-    openModal('successModal');
-
-  } catch (err) {
-    console.error('Checkout Error:', err);
-    // ✅ حتى لو السيرفر فشل، نحفظ الطلب محلياً عشان ميضيعش
-    myOrders.unshift({ ...orderData, id: 'LOCAL-' + Date.now(), type: 'purchase', serverSynced: false });
-    localStorage.setItem('qorix_orders', JSON.stringify(myOrders));
-
-    showToast('لم يتم تأكيد الطلب من السيرفر. راجع الحالة قبل إعادة الإرسال.', 'error');
-    closeModal('checkoutModal');
-    showStatusPage(); // توجيه العميل لصفحة الحالة
-  } finally {
-    btn.innerHTML = originalText;
-    btn.disabled = false;
-  }
+  const form=e.target,btn=form.querySelector('.submit-btn');
+  if(btn.disabled)return;
+  const originalText=btn.innerHTML;
+  btn.innerHTML='<i class="fas fa-spinner fa-spin"></i> جاري تأكيد الطلب...';btn.disabled=true;
+  try{
+    const payload={
+      items:cart.map(i=>({id:i.id||i._id||i.productId,qty:i.qty})),
+      customer:{name:form.fullName.value.trim(),phone:form.phone.value.trim(),email:form.email.value.trim()},
+      notes:form.notes.value.trim()
+    };
+    const attemptId=attemptFor('purchase',payload);
+    const result=await requestJSON('/orders',{method:'POST',headers:{'Content-Type':'application/json',...authHeaders()},body:JSON.stringify({...payload,attemptId})});
+    if(!result.orderId)throw new Error('Missing order reference');
+    delete attempts.purchase;
+    rememberOrder({id:result.orderId,type:'purchase',status:result.order?.status||'pending',date:result.order?.createdAt||new Date().toISOString(),total:result.order?.total,count:cart.length});
+    cart=[];saveStore('qorix_cart',cart);updateCartUI();
+    closeModal('checkoutModal');form.reset();showConfirmation('purchase',result.orderId);
+  }catch(err){submissionError(err)}
+  finally{btn.innerHTML=originalText;btn.disabled=false}
 }
-
+const statusLabels={pending:'قيد المراجعة',processing:'قيد المعالجة',completed:'مكتمل',cancelled:'ملغي',approved:'تم القبول',rejected:'تم الرفض'};
+const purchaseMessages={pending:'تم استلام طلبك لدى QORIX. يرجى انتظار مراجعة الإدارة.',processing:'يعمل فريق QORIX على تجهيز طلبك. سنوافيك بالتحديثات.',completed:'تم إكمال طلبك. شكراً لاختيارك متجر QORIX!',cancelled:'تم إلغاء الطلب. يمكنك التواصل مع دعم QORIX للاستفسار.'};
+const sellMessages={pending:'طلب بيع حسابك قيد المراجعة من فريق QORIX.',approved:'تم قبول طلب بيع حسابك! يرجى انتظار تواصل الإدارة معك لاستكمال إجراءات البيع.',rejected:'لم تتم الموافقة على طلب بيع الحساب. يمكنك التواصل مع فريق الدعم للاستفسار.'};
 async function refreshOrderStatuses(){
- const pending=myOrders.filter(o=>o.type==='purchase'&&o.serverSynced&&o.id);
- await Promise.allSettled(pending.map(async o=>{
-   const r=await fetch(API+'/orders/track/'+encodeURIComponent(o.id));
-   if(r.ok){const data=await r.json();o.status=data.order.status;}
- }));
- localStorage.setItem('qorix_orders',JSON.stringify(myOrders));
- renderMyOrders();
+  if(refreshInFlight)return;
+  refreshInFlight=true;
+  const key=orderKey(), token=getToken(), activeUser=currentUser?._id;
+  const sync=document.getElementById('ordersSync');
+  sync.textContent='جاري تحديث حالة الطلبات...';
+  try{
+    const updates=new Map();let failed=false;
+    if(activeUser&&token){
+      const results=await Promise.allSettled([
+        requestJSON('/orders/my',{headers:authHeaders()}),
+        requestJSON('/contact/sell/my',{headers:authHeaders()})
+      ]);
+      for(const [i,r] of results.entries()){
+        if(r.status==='rejected'){failed=true;continue}
+        if(i===0)for(const o of r.value.orders||[])if(o.type==='purchase'||!o.type)updates.set(o.orderId,{id:o.orderId,type:'purchase',status:o.status,date:o.createdAt,total:o.total,count:o.items?.length});
+        if(i===1)for(const o of r.value.requests||[])updates.set(o.reference,{id:o.reference,type:'sell',status:o.status,date:o.createdAt,game:o.game});
+      }
+    }
+    const local=[...myOrders];
+    await Promise.all(local.filter(o=>!updates.has(o.id)).map(async o=>{
+      try{
+        const path=o.type==='sell'?'/contact/sell/track/':'/orders/track/';
+        const r=await requestJSON(path+encodeURIComponent(o.id));
+        const updated=o.type==='sell'?r.request:r.order;
+        updates.set(o.id,{...o,status:updated.status,unavailable:false});
+      }catch(e){if(e.status===404)updates.set(o.id,{...o,unavailable:true});else failed=true}
+    }));
+    if(key!==orderKey()||token!==getToken())return;
+    myOrders=[...new Map([...myOrders.map(o=>[o.id,o]),...updates]).values()].sort((a,b)=>new Date(b.date)-new Date(a.date));
+    saveStore(key,myOrders);renderMyOrders();
+    sync.textContent=failed?'تعذر تحديث بعض الطلبات. ستتم إعادة المحاولة تلقائياً.':'آخر تحديث: '+new Date().toLocaleTimeString('ar',{hour:'2-digit',minute:'2-digit'})+' • تحديث تلقائي كل 15 ثانية';
+  }finally{refreshInFlight=false}
 }
-function renderMyOrders() {
-  const container = document.getElementById('ordersList');
-  if (myOrders.length === 0) {
-    container.innerHTML = '<div class="empty-state"><i class="fas fa-receipt"></i><p>لا توجد طلبات سابقة</p></div>';
-    return;
-  }
-
-  container.innerHTML = myOrders.map(order => `
-    <div class="order-card">
-      <div class="order-header">
-        <span class="order-id">#${esc(order.id || 'PENDING')}</span>
-        <span class="order-status status-${order.status || 'pending'}">${order.serverSynced===false?'غير مؤكد':({'completed':'مكتمل','cancelled':'ملغي','processing':'قيد المعالجة','pending':'قيد الانتظار'}[order.status]||'قيد الانتظار')}</span>
-      </div>
-      <div style="margin-bottom:15px">
-        <strong>النوع:</strong> ${order.type === 'purchase' ? 'شراء حساب' : 'بيع حساب'}<br>
-        <strong>التاريخ:</strong> ${new Date(order.date).toLocaleDateString('ar-EG')}<br>
-        ${order.total ? `<strong>الإجمالي:</strong> $${order.total}` : ''}
-      </div>
-      <div style="color:var(--gray);font-size:14px">
-        ${order.type === 'purchase'
-          ? `عدد المنتجات: ${order.items.length} | العميل: ${esc(order.customer?.name)}`
-          : `اللعبة: ${esc(order.game)} | البائع: ${esc(order.sellerName)}`}
-      </div>
-    </div>
-  `).join('');
+function renderMyOrders(){
+  const container=document.getElementById('ordersList');
+  if(!myOrders.length){container.innerHTML='<div class="empty-state"><i class="fas fa-receipt"></i><p>لا توجد طلبات مؤكدة بعد</p></div>';return}
+  container.innerHTML=myOrders.map(o=>{
+    const st=statusLabels[o.status]?o.status:'pending';
+    const msg=o.unavailable?'لم يعد الطلب متاحاً للتتبع. يرجى التواصل مع الدعم.':(o.type==='purchase'?purchaseMessages:sellMessages)[st]||'يرجى انتظار مراجعة الإدارة.';
+    return `<div class="order-card"><div class="order-header"><span class="order-id" dir="ltr">#${esc(o.id)}</span><span class="order-status status-${st}">${o.unavailable?'غير متاح':statusLabels[st]}</span></div>
+      <div style="margin-bottom:15px"><strong>النوع:</strong> ${o.type==='purchase'?'شراء حساب':'بيع حساب'}<br><strong>التاريخ:</strong> ${esc(new Date(o.date).toLocaleDateString('ar-EG'))}<br>
+      ${o.total!=null?`<strong>الإجمالي:</strong> $${esc(o.total)}`:''}</div>
+      <div style="color:var(--gray);font-size:14px">${o.type==='purchase'?(o.count!=null?'عدد المنتجات: '+esc(o.count):''):'اللعبة: '+esc(o.game||'')}</div>
+      <div class="order-message">${esc(msg)}</div></div>`;
+  }).join('');
 }
 
 // ===== بيع الحساب (PRO VERSION) =====
@@ -740,58 +793,23 @@ function handleImageUpload(event) {
   });
 }
 
-async function handleSellSubmit(e) {
+async function handleSellSubmit(e){
   e.preventDefault();
-  const form = e.target;
-  const btn = form.querySelector('.submit-btn');
-  const originalText = btn.innerHTML;
-
-  btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> جاري إرسال طلب البيع...';
-  btn.disabled = true;
-
-  const formData = new FormData(form);
-  const data = {
-    game: formData.get('game'),
-    level: formData.get('level'),
-    price: parseFloat(formData.get('price')),
-    description: formData.get('description'),
-    sellerName: formData.get('sellerName'),
-    sellerPhone: formData.get('sellerPhone'),
-    sellerEmail: formData.get('sellerEmail'),
-    images: uploadedImages,
-    status: 'pending',
-    date: new Date().toISOString(),
-    type: 'sell'
-  };
-
-  try {
-    const response = await fetch(API + '/contact/sell', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(data)
-    });
-
-    const result=await response.json();
-    if(!response.ok||!result.success)throw new Error(result.message||'فشل الاتصال بالسيرفر');
-
-    myOrders.unshift({ ...data, id: 'SELL-' + Date.now(), type: 'sell', serverSynced: true });
-    localStorage.setItem('qorix_orders', JSON.stringify(myOrders));
-
-    closeModal('sellModal');
-    openModal('successModal');
-
-  } catch (err) {
-    console.error('Sell Submit Error:', err);
-    myOrders.unshift({ ...data, id: 'LOCAL-SELL-' + Date.now(), type: 'sell', serverSynced: false });
-    localStorage.setItem('qorix_orders', JSON.stringify(myOrders));
-
-    showToast('لم يتم تأكيد طلب البيع من السيرفر. راجع الحالة قبل إعادة الإرسال.', 'error');
-    closeModal('sellModal');
-    showStatusPage();
-  } finally {
-    btn.innerHTML = originalText;
-    btn.disabled = false;
-  }
+  const form=e.target,btn=form.querySelector('.submit-btn');
+  if(btn.disabled)return;
+  const originalText=btn.innerHTML;
+  btn.innerHTML='<i class="fas fa-spinner fa-spin"></i> جاري إرسال طلب البيع...';btn.disabled=true;
+  try{
+    const fields=new FormData(form);
+    const payload={game:fields.get('game'),level:fields.get('level'),price:Number(fields.get('price')),description:fields.get('description'),sellerName:fields.get('sellerName'),sellerPhone:fields.get('sellerPhone'),sellerEmail:fields.get('sellerEmail'),images:uploadedImages};
+    const attemptId=attemptFor('sell',payload);
+    const r=await requestJSON('/contact/sell',{method:'POST',headers:{'Content-Type':'application/json',...authHeaders()},body:JSON.stringify({...payload,attemptId})});
+    if(!r.requestId)throw new Error('Missing sell reference');
+    delete attempts.sell;
+    rememberOrder({id:r.requestId,type:'sell',status:r.request?.status||'pending',date:r.request?.createdAt||new Date().toISOString(),game:payload.game});
+    closeModal('sellModal');form.reset();showConfirmation('sell',r.requestId);
+  }catch(err){submissionError(err)}
+  finally{btn.innerHTML=originalText;btn.disabled=false}
 }
 
 // ===== المصادقة =====
@@ -818,10 +836,7 @@ async function handleLogin(e) {
     });
     const data = await res.json();
     if (res.ok && data.token) {
-      localStorage.setItem('qorix_token', data.token);
-      localStorage.setItem('qorix_user', JSON.stringify(data.user));
-      currentUser = data.user;
-      updateAuthUI();
+      setCustomer(data.user,data.token);restoreCustomer();
       closeModal('authModal');
       showToast(`أهلاً بك يا ${data.user.name} 👋`, 'success');
     } else {
@@ -847,10 +862,7 @@ async function handleRegister(e) {
     });
     const data = await res.json();
     if (res.ok && data.token) {
-      localStorage.setItem('qorix_token', data.token);
-      localStorage.setItem('qorix_user', JSON.stringify(data.user));
-      currentUser = data.user;
-      updateAuthUI();
+      setCustomer(data.user,data.token);restoreCustomer();
       closeModal('authModal');
       showToast('تم إنشاء الحساب بنجاح! 🎉', 'success');
     } else {
@@ -867,7 +879,7 @@ function updateAuthUI() {
   const authBtn = document.getElementById('authBtn');
   if (currentUser) {
     authBtn.innerHTML = `<i class="fas fa-user-check"></i><span>${esc(currentUser.name)}</span>`;
-    authBtn.onclick = () => showToast(`مرحباً ${esc(currentUser.name)}`, 'info');
+    authBtn.onclick = () => {document.getElementById('accountName').textContent=currentUser.name;document.getElementById('accountEmail').textContent=currentUser.email||'';openModal('accountModal')};
   } else {
     authBtn.innerHTML = `<i class="fas fa-user"></i><span>دخول / تسجيل</span>`;
     authBtn.onclick = () => openModal('authModal');
