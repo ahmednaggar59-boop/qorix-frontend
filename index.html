@@ -556,6 +556,16 @@ body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
 .product-img-wrap{aspect-ratio:4/3}
 }
 @media(max-width:360px){#productsGrid.list-view .product-card{grid-template-columns:1fr}#productsGrid.list-view .product-img-wrap{height:160px}.welcome-card{top:58px}}
+/* Dedicated selling and support experiences */
+.service-page{padding-top:28px;padding-bottom:64px}
+.service-page[hidden]{display:none!important}
+.service-hero{display:flex;align-items:center;justify-content:space-between;gap:26px;padding:clamp(22px,5vw,64px);border-radius:24px;border:1px solid #c9a96140;background:radial-gradient(ellipse at 85% 20%,#c9a96120,transparent 54%),linear-gradient(135deg,#211b11,#101010 70%);overflow:hidden;margin-bottom:20px}
+.service-hero h1{font-family:'Tajawal',sans-serif;font-size:clamp(30px,5vw,54px);line-height:1.2;margin:15px 0 12px}.service-hero h1 strong{color:var(--primary)}.service-hero p{color:#c5c5c5;max-width:510px;margin-bottom:24px}.service-back{color:var(--primary);font-size:13px;display:inline-flex;gap:8px;align-items:center}.service-emblem{flex:none;width:clamp(105px,20vw,230px);aspect-ratio:1;display:grid;place-items:center;border:1px solid #c9a96155;border-radius:36%;background:#c9a9610e;position:relative;transform:rotate(-8deg);box-shadow:inset 0 0 45px #c9a96112;color:var(--primary);font-size:clamp(48px,8vw,100px)}.service-emblem span{position:absolute;bottom:8%;inset-inline-end:0;width:36%;aspect-ratio:1;display:grid;place-items:center;border:1px solid #c9a96180;background:#282218;border-radius:50%;font-size:clamp(18px,3vw,32px)}
+.service-steps,.contact-service-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:20px}.service-steps>div{display:flex;align-items:center;gap:12px;padding:20px 16px;border:1px solid var(--gray-light);border-radius:16px;background:var(--card)}.service-steps>div>span{color:var(--primary);background:#c9a96115;border:1px solid #c9a96133;border-radius:12px;padding:8px 12px;font-weight:800;flex:none}.service-steps p,.service-muted{font-size:13px;color:#aaa}
+.service-layout{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);gap:20px;align-items:start}.service-card{min-width:0;padding:clamp(18px,3vw,30px);border:1px solid var(--gray-light);border-radius:18px;background:var(--card)}.service-card h2{font-size:21px;font-weight:800;margin-bottom:10px;line-height:1.5}.service-sidebar{display:grid;gap:14px;min-width:0}.service-fields{min-width:0;border:0;border-bottom:1px solid var(--gray-light);margin-bottom:24px;padding-bottom:7px}.service-fields legend{font-weight:800;color:var(--accent);font-size:17px;margin-bottom:15px}.service-fields legend i{margin-inline-end:6px}.service-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}.service-wide{grid-column:1/-1}.service-page .form-group input,.service-page .form-group select,.service-page .form-group textarea{min-width:0;width:100%;font-size:16px}.service-page .form-group label{font-size:14px}.service-page .form-group small,.service-field-foot small{color:#aaa;font-size:12px}.service-field-foot{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-top:6px;font-size:12px;color:#aaa}.service-progress{display:grid;grid-template-columns:1fr auto;gap:8px;margin:16px 0 25px;color:var(--accent);font-size:13px}.service-progress progress{grid-column:1/-1;width:100%;height:7px;border:0;border-radius:20px;overflow:hidden;accent-color:var(--primary);background:#333}.service-progress progress::-webkit-progress-bar{background:#333}.service-progress progress::-webkit-progress-value{background:var(--primary)}.service-upload{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:13px;padding:24px}.service-upload i{font-size:30px;color:var(--primary)}.service-upload small{color:#aaa}.service-upload:focus-within,.service-upload.dragging{border-color:var(--primary);background:#c9a96112}.sell-preview-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:10px;margin:12px 0 16px}.sell-photo{position:relative;aspect-ratio:1;min-width:0;border-radius:10px;overflow:hidden;background:#080808;border:1px solid #444}.sell-photo img{width:100%;height:100%;object-fit:cover}.sell-photo button{position:absolute;top:5px;inset-inline-end:5px;width:34px;height:34px;border-radius:50%;background:#080808de;color:#fff;border:1px solid #aaa;cursor:pointer}.service-note{display:flex;align-items:flex-start;gap:12px;padding:14px;border-radius:12px;border:1px solid #c9a96140;color:var(--accent);background:#c9a9610c;margin:16px 0;font-size:13px}.service-note i{margin-top:5px}.service-summary dl{margin:12px 0}.service-summary dl>div{display:flex;justify-content:space-between;align-items:start;gap:12px;padding:12px 0;border-bottom:1px solid var(--gray-light)}.service-summary dt{color:#aaa;font-size:13px;flex:none}.service-summary dd{font-weight:700;text-align:end;overflow-wrap:anywhere}.service-checklist{list-style:none;display:grid;gap:14px;margin:15px 0}.service-checklist li{display:flex;align-items:flex-start;gap:9px;font-size:14px}.service-checklist i{color:var(--primary);margin-top:5px}.service-faq{padding:0;border:0;background:transparent;margin-bottom:12px}.service-faq details p{font-size:13px;color:#bdbdbd}.service-faq summary{font-size:14px}.contact-channel{display:flex;flex-direction:column;align-items:flex-start;gap:8px}.contact-channel h2{margin:0}.contact-channel p{font-size:13px;color:#aaa}.contact-channel strong{font-size:14px;overflow-wrap:anywhere;max-width:100%}.channel-icon{width:48px;height:48px;border-radius:14px;background:#c9a96118;color:var(--primary);display:grid;place-items:center;font-size:24px}.whatsapp-icon{color:#25d366;background:#25d36618}.instagram-icon{color:#f28bb0;background:#e1306c18}.channel-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:10px;width:100%}.channel-actions .store-action{padding:10px 12px;font-size:13px;min-height:44px;flex:1;white-space:normal;text-align:center}.support-shortcuts{display:grid;gap:8px}.support-shortcuts>a,.support-shortcuts>button{display:flex;align-items:center;gap:12px;text-align:start;padding:13px;border:1px solid var(--gray-light);background:#101010;border-radius:10px;color:white;font:inherit;font-size:14px;cursor:pointer}.support-shortcuts i:first-child{color:var(--primary)}.support-shortcuts span{flex:1}.support-shortcuts i:last-child{font-size:11px;color:#aaa}.service-card form{margin-top:16px}.service-page .store-action:focus-visible,.service-page button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}#sellForm{scroll-margin-top:100px}
+@media(max-width:820px){.service-layout{grid-template-columns:1fr}.service-emblem{width:120px}.contact-service-grid{grid-template-columns:1fr}.contact-channel{display:grid;grid-template-columns:48px minmax(0,1fr);align-items:center;gap:6px 14px}.contact-channel .channel-icon{grid-row:1/4}.contact-channel .channel-actions{grid-column:1/-1}.service-steps{gap:8px}.service-steps>div{align-items:flex-start;flex-direction:column;padding:12px}.service-steps strong{font-size:13px}.service-steps p{font-size:12px}}
+@media(max-width:500px){.service-page{padding-top:16px;padding-bottom:36px}.service-hero{padding:22px 17px;gap:12px;border-radius:17px}.service-hero h1{font-size:30px}.service-hero p{font-size:13px}.service-emblem{display:none}.service-form-grid{grid-template-columns:1fr}.service-steps>div>span{font-size:12px;padding:5px 9px}.service-steps>div{padding:10px}.service-card{padding:17px}.service-card h2{font-size:19px}.service-hero .store-action{width:100%}.service-page .submit-btn{min-height:48px}.service-fields legend{font-size:16px}}
+html[data-theme="light"] .service-hero{background:linear-gradient(135deg,#f2e7ce,#fff);border-color:#d5bd85}html[data-theme="light"] .service-hero p,html[data-theme="light"] .service-page .service-muted,html[data-theme="light"] .service-page small,html[data-theme="light"] .service-steps p,html[data-theme="light"] .service-faq details p,html[data-theme="light"] .contact-channel p,html[data-theme="light"] .service-summary dt,html[data-theme="light"] .service-field-foot{color:#625e55}html[data-theme="light"] .service-fields legend,html[data-theme="light"] .service-progress,html[data-theme="light"] .service-note{color:#79591f}html[data-theme="light"] .support-shortcuts>a,html[data-theme="light"] .support-shortcuts>button{color:var(--white);background:var(--dark)}html[data-theme="light"] .service-emblem span{background:#f0dfb5}
 </style>
 </head>
 <body>
@@ -579,10 +589,10 @@ body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
     <nav class="nav-links" id="storeNav">
       <a class="store-nav-link" id="homeNav" href="#" onclick="showHome(event)" aria-current="page">الرئيسية</a>
       <a class="store-nav-link" id="catalogNav" href="#products" onclick="showProducts(event)">الحسابات</a>
-      <a href="#" onclick="event.preventDefault();openModal('sellModal')">💰 بيع حسابك</a>
+      <a id="sellNav" href="#sell" onclick="showSell(event)">بيع حسابك</a>
       <a href="#" onclick="event.preventDefault();showStatusPage()">📦 حالة الطلبات</a>
       <a href="#" onclick="event.preventDefault();showSettings()">⚙️ الإعدادات</a>
-      <a href="#contact" onclick="closeStoreMenu()">تواصل معنا</a>
+      <a id="contactNav" href="#contact" onclick="showContact(event)">تواصل معنا</a>
     </nav>
     <div class="header-actions">
       <button type="button" class="favorite-shortcut" onclick="showFavorites()" aria-label="المفضلة"><i class="far fa-heart"></i><span class="mini-count" id="favoriteCount" hidden>0</span></button>
@@ -628,7 +638,7 @@ body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
         <p>تصفح حسابات الألعاب المتاحة، قارن الأسعار، أو اعرض حسابك للبيع من مكان واحد.</p>
         <div class="hero-actions">
           <a href="#products" class="store-action primary" onclick="showProducts(event)">تصفح الحسابات <i class="fas fa-arrow-left" aria-hidden="true"></i></a>
-          <button class="store-action" type="button" onclick="openModal('sellModal')">بيع حسابك</button>
+          <button class="store-action" type="button" onclick="showSell(event)">بيع حسابك</button>
         </div>
         <div class="hero-search-wrap" id="heroSearchWrap"><form class="hero-search" onsubmit="searchFromHome(event)">
           <i class="fas fa-search" aria-hidden="true"></i><input id="heroSearch" type="search" placeholder="ابحث عن لعبة أو حساب" aria-label="ابحث عن لعبة أو حساب" autocomplete="off" aria-describedby="heroSuggestions"><button type="submit">بحث</button>
@@ -642,7 +652,7 @@ body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
     <section class="home-quick store-wrap" aria-label="خدمات المتجر">
       <button type="button" class="home-quick-item" onclick="showProducts()"><i class="fas fa-gamepad" aria-hidden="true"></i><div><strong>تصفح الألعاب</strong><small>اختر من الحسابات المعروضة</small></div></button>
       <button type="button" class="home-quick-item" onclick="showStatusPage()"><i class="fas fa-receipt" aria-hidden="true"></i><div><strong>متابعة الطلب</strong><small>اعرف حالة طلبك من حسابك</small></div></button>
-      <a class="home-quick-item" href="#contact"><i class="fas fa-headset" aria-hidden="true"></i><div><strong>تواصل مع الدعم</strong><small>عبر واتساب أو إنستغرام</small></div></a>
+      <a class="home-quick-item" href="#contact" onclick="showContact(event)"><i class="fas fa-headset" aria-hidden="true"></i><div><strong>تواصل مع الدعم</strong><small>عبر واتساب أو إنستغرام</small></div></a>
     </section>
     <section class="store-section store-wrap" id="homeCategoriesSection">
       <div class="section-heading"><h2>تصفح حسب اللعبة</h2><a href="#products" onclick="showProducts(event)">عرض كل الحسابات</a></div>
@@ -714,6 +724,77 @@ body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
     <div class="products-grid" id="productsGrid"><p role="status">جاري تحميل الحسابات...</p></div>
     <div class="catalog-pager" id="catalogPager" hidden><span id="catalogPageCount"></span><button type="button" class="store-action" onclick="loadMoreProducts()">عرض المزيد</button></div>
   </section>
+  <section class="service-page store-wrap" id="sellView" hidden>
+    <div class="service-hero">
+      <div><a class="service-back" href="#" onclick="showHome(event)"><i class="fas fa-arrow-right"></i> العودة للرئيسية</a><h1>بيع حسابك <strong>مع QORIX</strong></h1><p>أرسل تفاصيل حسابك وصوره للمراجعة، وتابع طلبك من مكان واحد.</p><a class="store-action primary" href="#sell" onclick="event.preventDefault();document.getElementById('sellForm').scrollIntoView({behavior:'smooth',block:'start'})">ابدأ طلب البيع <i class="fas fa-arrow-down"></i></a></div>
+      <div class="service-emblem" aria-hidden="true"><i class="fas fa-gamepad"></i><span><i class="fas fa-check"></i></span></div>
+    </div>
+    <div class="service-steps">
+      <div><span>01</span><div><strong>أدخل تفاصيل الحساب</strong><p>اللعبة والسعر والوصف والصور</p></div></div>
+      <div><span>02</span><div><strong>أرسل الطلب للمراجعة</strong><p>يراجع فريق المتجر المعلومات</p></div></div>
+      <div><span>03</span><div><strong>تابع حالة طلبك</strong><p>احتفظ بالرقم المرجعي بعد الإرسال</p></div></div>
+    </div>
+    <div class="service-layout">
+      <div class="service-card" id="sellModal">
+        <h2>طلب بيع حساب</h2><p class="service-muted">الحقول بعلامة * مطلوبة.</p>
+        <div class="service-progress"><span>اكتمال البيانات</span><strong id="sellProgressText">0/7</strong><progress id="sellProgress" value="0" max="7" aria-label="اكتمال البيانات"></progress></div>
+        <form id="sellForm" onsubmit="handleSellSubmit(event)" oninput="updateSellSummary()" onchange="updateSellSummary()">
+          <fieldset class="service-fields"><legend><i class="fas fa-gamepad"></i> بيانات الحساب</legend>
+            <div class="service-form-grid">
+              <div class="form-group"><label for="sellGame">اللعبة *</label><input id="sellGame" name="game" list="sellGames" placeholder="اختر اللعبة أو اكتب اسمها" required maxlength="100"><datalist id="sellGames"><option value="Free Fire"><option value="PUBG Mobile"><option value="Roblox"><option value="Fortnite"><option value="COD Mobile"></datalist></div>
+              <div class="form-group"><label for="sellLevel">مستوى الحساب *</label><input id="sellLevel" name="level" required maxlength="100" placeholder="مثلاً: المستوى 70"></div>
+              <div class="form-group service-wide"><label for="sellPrice">السعر المطلوب ($) *</label><input id="sellPrice" type="number" name="price" required min="1" step="0.01" placeholder="0.00" inputmode="decimal"><small>اكتب السعر المطلوب بالدولار الأمريكي.</small></div>
+              <div class="form-group service-wide"><label for="sellDescription">وصف الحساب *</label><textarea id="sellDescription" name="description" rows="5" required maxlength="2500" placeholder="اكتب الرتبة والعناصر والمميزات النادرة..."></textarea><div class="service-field-foot"><small>اذكر المعلومات التي تساعد في تقييم الحساب.</small><small id="sellDescriptionCount" dir="ltr">0 / 2500</small></div></div>
+            </div>
+          </fieldset>
+          <fieldset class="service-fields"><legend><i class="fas fa-images"></i> صور الحساب</legend><p class="service-muted">أضف حتى 5 صور واضحة تظهر تفاصيل الحساب. الصور اختيارية.</p>
+            <label class="file-upload service-upload" id="sellDropZone"><input type="file" id="sellImageInput" multiple accept="image/jpeg,image/png,image/webp,image/gif" onchange="handleImageUpload(event)" aria-label="رفع صور الحساب"><i class="fas fa-cloud-upload-alt"></i><strong>اختر الصور من جهازك</strong><small>JPG · PNG · WebP · GIF</small></label>
+            <div class="service-field-foot"><span id="sellImageCount" dir="ltr">0 / 5</span><small id="sellImageStatus" role="status"></small></div><div class="sell-preview-grid" id="sellPreviewImages"></div>
+          </fieldset>
+          <fieldset class="service-fields"><legend><i class="fas fa-user"></i> بيانات التواصل</legend>
+            <div class="service-form-grid">
+              <div class="form-group service-wide"><label for="sellName">اسمك *</label><input id="sellName" name="sellerName" required maxlength="100" autocomplete="name"></div>
+              <div class="form-group"><label for="sellPhone">رقم الواتساب *</label><input id="sellPhone" type="tel" name="sellerPhone" required maxlength="30" autocomplete="tel" dir="ltr" placeholder="+962 ..."></div>
+              <div class="form-group"><label for="sellEmail">بريدك الإلكتروني *</label><input id="sellEmail" type="email" name="sellerEmail" required maxlength="150" autocomplete="email" dir="ltr" placeholder="name@example.com"></div>
+            </div>
+          </fieldset>
+          <div class="service-note"><i class="fas fa-shield-alt"></i><span>لا ترسل كلمات المرور أو رموز التحقق أو معلومات الدخول في الوصف أو الصور.</span></div>
+          <button type="submit" class="submit-btn"><i class="fas fa-paper-plane"></i> إرسال طلب البيع</button>
+        </form>
+      </div>
+      <aside class="service-sidebar">
+        <div class="service-card service-summary"><h2>ملخص طلب البيع</h2><dl><div><dt>اللعبة</dt><dd id="sellSummaryGame">—</dd></div><div><dt>المستوى</dt><dd id="sellSummaryLevel">—</dd></div><div><dt>السعر المطلوب</dt><dd id="sellSummaryPrice">—</dd></div><div><dt>الصور</dt><dd id="sellSummaryPhotos">0 / 5</dd></div></dl><p class="service-muted">إرسال الطلب لا يعني قبول الحساب أو إتمام البيع.</p></div>
+        <div class="service-card"><h2>قبل إرسال الطلب</h2><ul class="service-checklist"><li><i class="fas fa-check-circle"></i> تأكد من ملكيتك للحساب والسماح بنقله وفق شروط اللعبة.</li><li><i class="fas fa-check-circle"></i> اكتب وصفاً دقيقاً وصوراً حقيقية.</li><li><i class="fas fa-check-circle"></i> راجع رقم التواصل والسعر.</li></ul><a class="store-action" href="#contact" onclick="showContact(event)">محتاج مساعدة؟</a></div>
+        <div class="service-card"><h2>أسئلة البيع الشائعة</h2><div class="faq-card service-faq"><details><summary>ماذا يحدث بعد الإرسال؟</summary><p>يصل طلبك إلى إدارة المتجر للمراجعة. سيظهر رقم مرجعي لمتابعة الطلب.</p></details><details><summary>هل يمكنني إضافة أكثر من صورة؟</summary><p>نعم، يمكنك إضافة خمس صور وحذف أي صورة قبل الإرسال.</p></details><details><summary>هل يمكنني تعديل الطلب بعد إرساله؟</summary><p>تواصل مع الدعم وأرسل الرقم المرجعي لطلبك.</p></details></div><button class="store-action" onclick="showStatusPage()">متابعة طلباتي</button></div>
+      </aside>
+    </div>
+  </section>
+  <section class="service-page store-wrap" id="contactView" hidden>
+    <div class="service-hero">
+      <div><a class="service-back" href="#" onclick="showHome(event)"><i class="fas fa-arrow-right"></i> العودة للرئيسية</a><h1>تواصل <strong>معنا</strong></h1><p>اختر قناة التواصل المناسبة لك، أو اعثر على إجابة لسؤالك.</p><a class="store-action primary" href="https://wa.me/962797140742" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp"></i> ابدأ محادثة واتساب</a></div>
+      <div class="service-emblem" aria-hidden="true"><i class="fas fa-headset"></i><span><i class="fas fa-comment-dots"></i></span></div>
+    </div>
+    <div class="contact-service-grid">
+      <article class="service-card contact-channel"><div class="channel-icon whatsapp-icon"><i class="fab fa-whatsapp"></i></div><h2>واتساب</h2><p>للاستفسارات ومتابعة الطلبات</p><strong dir="ltr">+962 79 714 0742</strong><div class="channel-actions"><a class="store-action primary" href="https://wa.me/962797140742" target="_blank" rel="noopener noreferrer">فتح واتساب</a><button class="store-action" onclick="copyContact('+962797140742')"><i class="fas fa-copy"></i> نسخ الرقم</button><a class="store-action" href="tel:+962797140742"><i class="fas fa-phone"></i> اتصال</a></div></article>
+      <article class="service-card contact-channel"><div class="channel-icon instagram-icon"><i class="fab fa-instagram"></i></div><h2>إنستغرام</h2><p>تابع أخبار المتجر وتواصل معنا</p><strong dir="ltr">@qorix.jo</strong><div class="channel-actions"><a class="store-action" href="https://www.instagram.com/qorix.jo/" target="_blank" rel="noopener noreferrer">زيارة الحساب <i class="fas fa-external-link-alt"></i></a><button class="store-action" onclick="copyContact('@qorix.jo')"><i class="fas fa-copy"></i> نسخ</button></div></article>
+      <article class="service-card contact-channel"><div class="channel-icon"><i class="fas fa-envelope"></i></div><h2>البريد الإلكتروني</h2><p>أرسل استفسارك عبر البريد</p><strong dir="ltr">qorix.store.jo@gmail.com</strong><div class="channel-actions"><a class="store-action" href="mailto:qorix.store.jo@gmail.com">إرسال بريد</a><button class="store-action" onclick="copyContact('qorix.store.jo@gmail.com')"><i class="fas fa-copy"></i> نسخ</button></div></article>
+    </div>
+    <div class="service-layout">
+      <div class="service-card"><h2>كيف نقدر نساعدك؟</h2><p class="service-muted">جهّز رسالتك ثم افتح واتساب لإرسالها بنفسك.</p>
+        <form id="contactForm" onsubmit="openSupportChat(event)">
+          <div class="form-group"><label for="supportTopic">موضوع الاستفسار</label><select id="supportTopic" required><option value="general">استفسار عام</option><option value="order">متابعة طلب</option><option value="sell">بيع حساب</option><option value="product">استفسار عن حساب معروض</option><option value="problem">مشكلة في الطلب</option></select></div>
+          <div class="form-group"><label for="supportRef">رقم الطلب (اختياري)</label><input id="supportRef" maxlength="100" placeholder="رقم الطلب المرجعي" dir="ltr"></div>
+          <div class="form-group"><label for="supportMessage">رسالتك *</label><textarea id="supportMessage" rows="5" maxlength="1000" required placeholder="اكتب استفسارك هنا..." oninput="document.getElementById('supportCount').textContent=this.value.length+' / 1000'"></textarea><small id="supportCount" dir="ltr">0 / 1000</small></div>
+          <div class="service-note"><i class="fas fa-shield-alt"></i><span>لا تشارك كلمات المرور أو رموز التحقق عبر أي قناة تواصل.</span></div>
+          <button type="submit" class="submit-btn"><i class="fab fa-whatsapp"></i> فتح الرسالة في واتساب</button>
+        </form>
+      </div>
+      <aside class="service-sidebar">
+        <div class="service-card"><h2>خدمات سريعة</h2><div class="support-shortcuts"><button onclick="showStatusPage()"><i class="fas fa-receipt"></i><span>متابعة طلباتي</span><i class="fas fa-chevron-left"></i></button><a href="#sell" onclick="showSell(event)"><i class="fas fa-gamepad"></i><span>بيع حسابك</span><i class="fas fa-chevron-left"></i></a><a href="#products" onclick="showProducts(event)"><i class="fas fa-shopping-bag"></i><span>تصفح الحسابات</span><i class="fas fa-chevron-left"></i></a></div></div>
+        <div class="service-card"><h2>الأسئلة الشائعة</h2><div class="faq-card service-faq"><details><summary>أين أجد رقم طلبي؟</summary><p>يظهر الرقم المرجعي بعد إرسال الطلب، وفي صفحة حالة الطلبات.</p></details><details><summary>كيف أعرف طرق الدفع والتسليم؟</summary><p>تواصل مع فريق المتجر لتأكيد الطريقة والتفاصيل قبل إتمام الطلب.</p></details><details><summary>كيف أتأكد من حسابات التواصل الرسمية؟</summary><p>استخدم الروابط الموجودة في هذه الصفحة للتواصل مع المتجر.</p></details></div></div>
+      </aside>
+    </div>
+  </section>
 </main>
 
 <div class="modal-overlay" id="productDetailModal" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
@@ -767,29 +848,6 @@ body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
     <!-- الطلبات هتظهر هنا -->
   </div>
 </section>
-
-<!-- مودال بيع الحساب -->
-<div class="modal-overlay" id="sellModal">
-  <div class="modal-content">
-    <button class="close-modal" onclick="closeModal('sellModal')">✕</button>
-    <h2 style="font-family:'Tajawal',sans-serif;color:var(--primary);margin-bottom:30px;text-align:center">💰 بيع حسابك</h2>
-    <form onsubmit="handleSellSubmit(event)">
-      <div class="form-group"><label>اللعبة *</label><select name="game" required><option value="">اختر اللعبة</option><option value="Free Fire">فري فاير</option><option value="PUBG Mobile">ببجي موبايل</option><option value="Roblox">روبلوكس</option><option value="Fortnite">فورتنايت</option><option value="COD Mobile">كول أوف ديوتي</option></select></div>
-      <div class="form-group"><label>مستوى الحساب *</label><input type="text" name="level" required></div>
-      <div class="form-group"><label>السعر المطلوب ($) *</label><input type="number" name="price" required min="1"></div>
-      <div class="form-group"><label>وصف الحساب *</label><textarea name="description" rows="4" required></textarea></div>
-      <div class="form-group"><label>اسمك *</label><input type="text" name="sellerName" required></div>
-      <div class="form-group"><label>رقم الواتساب *</label><input type="tel" name="sellerPhone" required></div>
-      <div class="form-group"><label>بريدك الإلكتروني *</label><input type="email" name="sellerEmail" required></div>
-      <div class="form-group">
-        <label>صور الحساب</label>
-        <div class="file-upload"><input type="file" id="sellImageInput" multiple accept="image/*" onchange="handleImageUpload(event)"><i class="fas fa-cloud-upload-alt"></i><p>اضغط لرفع الصور</p></div>
-        <div class="preview-images" id="sellPreviewImages"></div>
-      </div>
-      <button type="submit" class="submit-btn"><i class="fas fa-paper-plane"></i> إرسال طلب البيع</button>
-    </form>
-  </div>
-</div>
 
 <!-- مودال تسجيل الدخول -->
 <div class="modal-overlay" id="authModal">
@@ -870,7 +928,7 @@ body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
 </div>
 
 <!-- الفوتر -->
-<footer id="contact">
+<footer id="footerContact">
   <div class="footer-inner">
     <div class="footer-col">
       <h3>QORIX</h3>
@@ -881,7 +939,7 @@ body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
       <ul>
         <li><a href="#" onclick="showHome(event)">الرئيسية</a></li><li><a href="#products" onclick="showProducts(event)">الحسابات</a></li>
         <li><a href="#" onclick="event.preventDefault();showStatusPage()">حالة الطلبات</a></li>
-        <li><a href="#" onclick="event.preventDefault();openModal('sellModal')">بيع حسابك</a></li>
+        <li><a href="#sell" onclick="showSell(event)">بيع حسابك</a></li><li><a href="#contact" onclick="showContact(event)">تواصل معنا</a></li>
       </ul>
     </div>
     <div class="footer-col">
@@ -927,6 +985,7 @@ Object.assign(translations,{
 "من ($)":"From ($)","إلى ($)":"To ($)","المتوفر فقط":"In stock only","مسح الفلاتر":"Clear filters","كل الحسابات":"All accounts","مقارنة":"Compare","مسح":"Clear","مقارنة الحسابات":"Compare accounts","صور الحساب":"Account images","السابق":"Previous","التالي":"Next","توسيع الصورة":"Expand image","مشاركة الحساب":"Share account","حفظ في المفضلة":"Save to favorites","إزالة من المفضلة":"Remove from favorites","أضف للمقارنة":"Add to comparison","إزالة من المقارنة":"Remove from comparison","تم حفظ الحساب في المفضلة":"Account saved to favorites","تمت الإزالة من المفضلة":"Removed from favorites","يمكنك مقارنة 3 حسابات فقط":"You can compare up to 3 accounts","اختر حسابين على الأقل للمقارنة":"Select at least two accounts to compare","الفئة":"Category","السعر":"Price","التوفر":"Availability","الكمية المتوفرة":"Available quantity","تم نسخ رابط الحساب":"Account link copied","تعذر النسخ تلقائياً":"Could not copy automatically","لا توجد حسابات في المفضلة":"No saved accounts","لا توجد نتائج مطابقة":"No matching accounts","الحساب غير متاح":"Account unavailable","تتبع طلب برقم مرجعي":"Track an order by reference","يمكنك التحقق من حالة طلب شراء أو بيع حتى من جهاز آخر.":"Check the status of a purchase or sale request from another device.","رقم الطلب المرجعي":"Order reference","تتبع الطلب":"Track order","جاري التحقق...":"Checking…","الطلب غير موجود":"Order not found","تعذر التحقق من الطلب":"Could not check the order","حالة الطلب":"Order status","أدخل رقم الطلب الصحيح":"Enter a valid order reference","لن يتم خصم أي مبلغ عند إرسال الطلب من هذه الصفحة. سيتواصل معك فريق المتجر لتأكيد التفاصيل.":"No payment is taken when submitting this form. The store team will contact you to confirm details.","زيادة الكمية":"Increase quantity","تقليل الكمية":"Decrease quantity","تم تغيير سعر أو توفر بعض الحسابات. راجع السلة قبل التأكيد.":"Some account prices or availability have changed. Review your cart before confirming.","رابط الحساب":"Account link","العدد":"Quantity","حدد سعراً أعلى أو امسح الفلاتر":"Choose a valid price range or clear filters"
 });
 Object.assign(translations,{"أهلاً بك في QORIX":"Welcome to QORIX","اكتشف الحسابات، واحفظ المفضلة، وتابع طلبك من مكان واحد.":"Discover accounts, save favorites and track your orders in one place.","تصفح الحسابات المتاحة":"Browse available accounts","تابع طلبك بسهولة":"Track your order easily","اختيارات مميزة":"Featured picks","عليه خصم":"On sale","عرض الشبكة":"Grid view","عرض القائمة":"List view","عرض المزيد":"Show more","حسابات مشابهة":"Similar accounts","عرض السلة":"View cart","اضغط على الصورة أو اسحب للتنقل بين الصور":"Tap or swipe to navigate the photos","صور":"photos","تحديث الطلبات":"Refresh orders","نسخ رقم الطلب":"Copy reference","تم نسخ رقم الطلب":"Reference copied","نوع الحساب":"Account","الصور المتاحة":"Available photos","اختيار اللعبة":"Browse game","عرض الحساب":"View account","عرض":"Showing","من":"of"});
+Object.assign(translations,{"اتصال":"Call","العودة للرئيسية": "Back to home", "مع QORIX": "with QORIX", "أرسل تفاصيل حسابك وصوره للمراجعة، وتابع طلبك من مكان واحد.": "Submit your account details and photos for review, and track your request in one place.", "ابدأ طلب البيع": "Start selling request", "أدخل تفاصيل الحساب": "Enter account details", "اللعبة والسعر والوصف والصور": "Game, price, description and photos", "أرسل الطلب للمراجعة": "Submit for review", "يراجع فريق المتجر المعلومات": "The store team reviews the information", "تابع حالة طلبك": "Track your request", "احتفظ بالرقم المرجعي بعد الإرسال": "Keep your reference number after submission", "طلب بيع حساب": "Account sale request", "الحقول بعلامة * مطلوبة.": "Fields marked * are required.", "اكتمال البيانات": "Form completion", "بيانات الحساب": "Account details", "اختر اللعبة أو اكتب اسمها": "Choose or enter a game", "مثلاً: المستوى 70": "Example: level 70", "اكتب السعر المطلوب بالدولار الأمريكي.": "Enter your asking price in US dollars.", "اكتب الرتبة والعناصر والمميزات النادرة...": "Describe the rank, items and rare features...", "اذكر المعلومات التي تساعد في تقييم الحساب.": "Include details useful for reviewing the account.", "أضف حتى 5 صور واضحة تظهر تفاصيل الحساب. الصور اختيارية.": "Add up to 5 clear account photos. Photos are optional.", "اختر الصور من جهازك": "Choose photos from your device", "رفع صور الحساب": "Upload account photos", "بيانات التواصل": "Contact details", "لا ترسل كلمات المرور أو رموز التحقق أو معلومات الدخول في الوصف أو الصور.": "Do not share passwords, verification codes or login information in descriptions or photos.", "ملخص طلب البيع": "Sale request summary", "اللعبة": "Game", "المستوى": "Level", "السعر المطلوب": "Asking price", "الصور": "Photos", "إرسال الطلب لا يعني قبول الحساب أو إتمام البيع.": "Submitting a request does not mean your account is accepted or sold.", "قبل إرسال الطلب": "Before submitting", "تأكد من ملكيتك للحساب والسماح بنقله وفق شروط اللعبة.": "Confirm you own the account and transfers are allowed under the game's terms.", "اكتب وصفاً دقيقاً وصوراً حقيقية.": "Provide an accurate description and genuine photos.", "راجع رقم التواصل والسعر.": "Check your contact number and price.", "أسئلة البيع الشائعة": "Selling FAQs", "ماذا يحدث بعد الإرسال؟": "What happens after submission?", "يصل طلبك إلى إدارة المتجر للمراجعة. سيظهر رقم مرجعي لمتابعة الطلب.": "The store team receives your request for review. A reference number will appear for tracking.", "هل يمكنني إضافة أكثر من صورة؟": "Can I add more than one photo?", "نعم، يمكنك إضافة خمس صور وحذف أي صورة قبل الإرسال.": "Yes, add up to five photos and remove any before submission.", "هل يمكنني تعديل الطلب بعد إرساله؟": "Can I edit my submitted request?", "تواصل مع الدعم وأرسل الرقم المرجعي لطلبك.": "Contact support with your request reference.", "متابعة طلباتي": "Track my requests", "تواصل": "Contact", "معنا": "us", "اختر قناة التواصل المناسبة لك، أو اعثر على إجابة لسؤالك.": "Choose a contact channel or find an answer to your question.", "ابدأ محادثة واتساب": "Start WhatsApp chat", "للاستفسارات ومتابعة الطلبات": "Questions and order updates", "فتح واتساب": "Open WhatsApp", "نسخ الرقم": "Copy number", "إنستغرام": "Instagram", "تابع أخبار المتجر وتواصل معنا": "Follow store news and get in touch", "زيارة الحساب": "Visit profile", "أرسل استفسارك عبر البريد": "Send your enquiry by email", "إرسال بريد": "Send email", "كيف نقدر نساعدك؟": "How can we help?", "جهّز رسالتك ثم افتح واتساب لإرسالها بنفسك.": "Prepare your message, then open WhatsApp to send it yourself.", "موضوع الاستفسار": "Enquiry topic", "استفسار عام": "General enquiry", "متابعة طلب": "Track an order", "بيع حساب": "Sell an account", "استفسار عن حساب معروض": "Question about a listing", "مشكلة في الطلب": "Order issue", "رقم الطلب (اختياري)": "Order reference (optional)", "رسالتك *": "Your message *", "اكتب استفسارك هنا...": "Write your enquiry here...", "لا تشارك كلمات المرور أو رموز التحقق عبر أي قناة تواصل.": "Never share passwords or verification codes through any contact channel.", "فتح الرسالة في واتساب": "Open message in WhatsApp", "خدمات سريعة": "Quick services", "الأسئلة الشائعة": "FAQs", "أين أجد رقم طلبي؟": "Where is my order number?", "يظهر الرقم المرجعي بعد إرسال الطلب، وفي صفحة حالة الطلبات.": "Your reference appears after submission and on the order status page.", "كيف أعرف طرق الدفع والتسليم؟": "How do I find payment and delivery methods?", "تواصل مع فريق المتجر لتأكيد الطريقة والتفاصيل قبل إتمام الطلب.": "Contact the store team to confirm the method and details before completing an order.", "كيف أتأكد من حسابات التواصل الرسمية؟": "How do I confirm the official contact channels?", "استخدم الروابط الموجودة في هذه الصفحة للتواصل مع المتجر.": "Use the links on this page to contact the store.", "صورة الحساب": "Account photo", "حذف الصورة": "Remove photo", "تم النسخ": "Copied", "انسخ معلومات التواصل": "Copy contact information", "اكتب رسالتك أولاً": "Write your message first", "مرحباً QORIX،": "Hello QORIX,", "جاري تجهيز الصور...": "Preparing photos..."});
 const t=(v)=>language==='en'?(translations[v]||v):v;
 const staticTexts=[],staticAttrs=[];
 function captureStatic(){
@@ -963,9 +1022,11 @@ function setStoreView(view,updateHash=true,scroll=true){
  document.getElementById('statusPage').classList.remove('active');
  document.getElementById('homeView').hidden=view!=='home';
  document.getElementById('catalogView').hidden=view!=='catalog';
- for(const [id,selected] of [['homeNav',view==='home'],['catalogNav',view==='catalog']]){const el=document.getElementById(id);if(selected)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current')}
- if(updateHash){const hash=view==='catalog'?'#products':'';if(location.hash!==hash)history.pushState(null,'',location.pathname+location.search+hash)}
- updateDock(view==='home'?'home':favoritesOnly?'favorites':'catalog');
+ document.getElementById('sellView').hidden=view!=='sell';document.getElementById('contactView').hidden=view!=='contact';
+ if(view==='sell'){prefillCustomer('sellModal');updateSellSummary()}
+ for(const [id,selected] of [['homeNav',view==='home'],['catalogNav',view==='catalog'],['sellNav',view==='sell'],['contactNav',view==='contact']]){const el=document.getElementById(id);if(selected)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current')}
+ if(updateHash){const hash=({catalog:'#products',sell:'#sell',contact:'#contact'})[view]||'';if(location.hash!==hash)history.pushState(null,'',location.pathname+location.search+hash)}
+ updateDock(view==='catalog'?(favoritesOnly?'favorites':'catalog'):view);
  if(scroll)window.scrollTo({top:0,behavior:'smooth'});
 }
 function showProducts(e,category=''){
@@ -975,8 +1036,10 @@ function showProducts(e,category=''){
  setFavoriteFilter(false);
  if(!productsFailed&&!productsLoading)filterProducts();
 }
-function restoreStoreRoute(){if(location.hash==='#products')setStoreView('catalog',false,false);else if(!location.hash)setStoreView('home',false,false)}
-window.addEventListener('popstate',restoreStoreRoute);
+function showSell(e){e?.preventDefault();setStoreView('sell')}
+function showContact(e){e?.preventDefault();setStoreView('contact')}
+function restoreStoreRoute(){if(location.hash==='#orders'){showStatusPage(false);return}if(location.hash==='#settings'){showSettings(false);return}const view=({'#products':'catalog','#sell':'sell','#contact':'contact','':'home'})[location.hash];if(view)setStoreView(view,false,false)}
+window.addEventListener('hashchange',restoreStoreRoute);
 document.addEventListener('click',e=>{if(!e.target.closest('header'))closeStoreMenu()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeStoreMenu()});
 
@@ -1064,7 +1127,7 @@ function showFavorites(){showProducts();resetCatalogFilters();setFavoriteFilter(
 function updateDock(view){for(const [id,key] of [['dockHome','home'],['dockCatalog','catalog'],['dockFavorites','favorites'],['dockOrders','orders']]){const el=document.getElementById(id);if(view===key)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current')}}
 function searchFromHome(e){e.preventDefault();closeSearchSuggestions();const value=document.getElementById('heroSearch').value.trim();showProducts();document.getElementById('searchInput').value=value;filterProducts()}
 function resetCatalogFilters(){for(const id of ['searchInput','categoryFilter','sortFilter','minPriceFilter','maxPriceFilter'])document.getElementById(id).value='';document.getElementById('availableFilter').checked=false;document.getElementById('dealFilter').checked=false;if(!productsLoading)filterProducts()}
-function openSharedProduct(){if(sharedProductOpened)return;sharedProductOpened=true;let id;try{id=new URLSearchParams(location.search).get('account')}catch{return}if(!id)return;setStoreView('catalog',false,false);if(allProducts.some(p=>p._id===id))showProductDetails(id);else showToast('الحساب غير متاح','error')}
+function openSharedProduct(){if(sharedProductOpened||['#sell','#contact','#orders','#settings'].includes(location.hash))return;sharedProductOpened=true;let id;try{id=new URLSearchParams(location.search).get('account')}catch{return}if(!id)return;setStoreView('catalog',false,false);if(allProducts.some(p=>p._id===id))showProductDetails(id);else showToast('الحساب غير متاح','error')}
 async function copyText(value){try{await navigator.clipboard.writeText(value);return true}catch{return false}}
 async function shareProduct(){if(!detailProductId)return;const p=allProducts.find(p=>p._id===detailProductId);if(!p)return;const url=new URL(location.href);url.searchParams.set('account',p._id);url.hash='products';if(await copyText(url.href))showToast('تم نسخ رابط الحساب');else{const box=document.getElementById('shareFallback');box.hidden=false;box.value=url.href;box.focus();box.select();showToast('تعذر النسخ تلقائياً','info')}}
 
@@ -1079,6 +1142,7 @@ function categoryCount(id){return allProducts.filter(p=>(p.categoryId?._id||p.ca
 function countText(n){return language==='en'?(n+' '+(n===1?'account':'accounts')):(n+' حساب')}
 function renderCategories(){
  const categories=getCategories(),el=document.getElementById('categoryFilter'),value=el.value;
+ const games=document.getElementById('sellGames');games.replaceChildren(...[...new Set(['Free Fire','PUBG Mobile','Roblox','Fortnite','COD Mobile',...categories.map(c=>c.name).filter(Boolean)])].map(name=>{const o=document.createElement('option');o.value=name;return o}));
  if(loadedCategories||categories.length){el.innerHTML='<option value="">'+esc(t('كل التصنيفات'))+'</option>'+categories.map(c=>`<option value="${esc(c._id)}">${esc(t(c.name))}</option>`).join('');el.value=[...el.options].some(o=>o.value===value)?value:''}
  const selected=el.value;
  const chips=document.getElementById('catalogChips');
@@ -1122,7 +1186,7 @@ function rememberOrder(order){
 }
 function setCustomer(user,token){
   if(token)localStorage.setItem('qorix_token',token);
-  currentUser=user;saveStore('qorix_user',user);
+  currentUser=user;saveStore('qorix_user',user);if(!document.getElementById('sellView').hidden)prefillCustomer('sellModal');
   myOrders=readOrders();updateAuthUI();
   if(document.getElementById('statusPage').classList.contains('active')){renderMyOrders();refreshOrderStatuses()}
 }
@@ -1130,7 +1194,7 @@ function logoutCustomer(){
   localStorage.removeItem('qorix_token');localStorage.removeItem('qorix_user');
   currentUser=null;myOrders=readOrders();updateAuthUI();
   closeModal('accountModal');
-  for(const id of ['checkoutModal','sellModal'])document.querySelector('#'+id+' form').reset();
+  for(const id of ['checkoutModal','sellModal'])document.querySelector('#'+id+' form').reset();uploadedImages=[];renderSellPhotos();
   if(document.getElementById('statusPage').classList.contains('active')){renderMyOrders();refreshOrderStatuses()}
   showToast('تم تسجيل الخروج','info');
 }
@@ -1148,9 +1212,10 @@ function prefillCustomer(id){
   const form=document.querySelector('#'+id+' form');
   const fields=id==='sellModal'?{sellerName:'name',sellerEmail:'email',sellerPhone:'phone'}:{fullName:'name',email:'email',phone:'phone'};
   for(const [field,prop] of Object.entries(fields)){if(!form.elements[field].value&&currentUser[prop])form.elements[field].value=currentUser[prop]}
+  if(id==='sellModal')updateSellSummary();
 }
 function initializeQorix(){
-  captureStatic();loadSettings();updateAuthUI();restoreCustomer();restoreStoreRoute();updateFavoriteCount();setCatalogMode(readStore('qorix_catalog_mode','grid'),false);loadProducts();updateCartUI();
+  captureStatic();loadSettings();updateSellSummary();updateAuthUI();restoreCustomer();restoreStoreRoute();updateFavoriteCount();setCatalogMode(readStore('qorix_catalog_mode','grid'),false);loadProducts();updateCartUI();
   setTimeout(()=>document.getElementById('loader').classList.add('hidden'),1450);setTimeout(showWelcome,1850);
 }
 document.addEventListener('DOMContentLoaded',initializeQorix,{once:true});
@@ -1310,9 +1375,10 @@ function filterProducts() {
 
 // ===== التنقل بين الصفحات =====
 function showHome(e){e?.preventDefault();setStoreView('home')}
-function showSettings() {
+function showSettings(updateHash=true) {
+  if(updateHash&&location.hash!=='#settings')history.pushState(null,'',location.pathname+location.search+'#settings');
   closeStoreMenu();
-  document.getElementById('homeNav').removeAttribute('aria-current');document.getElementById('catalogNav').removeAttribute('aria-current');
+  for(const id of ['homeNav','catalogNav','sellNav','contactNav'])document.getElementById(id).removeAttribute('aria-current');
   document.getElementById('mainContent').style.display = 'none';
   document.getElementById('statusPage').classList.remove('active');
   document.getElementById('settingsPage').classList.add('active');
@@ -1320,9 +1386,10 @@ function showSettings() {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-function showStatusPage() {
+function showStatusPage(updateHash=true) {
+  if(updateHash&&location.hash!=='#orders')history.pushState(null,'',location.pathname+location.search+'#orders');
   closeStoreMenu();
-  document.getElementById('homeNav').removeAttribute('aria-current');document.getElementById('catalogNav').removeAttribute('aria-current');
+  for(const id of ['homeNav','catalogNav','sellNav','contactNav'])document.getElementById(id).removeAttribute('aria-current');
   document.getElementById('mainContent').style.display = 'none';
   document.getElementById('settingsPage').classList.remove('active');
   document.getElementById('statusPage').classList.add('active');
@@ -1335,7 +1402,8 @@ function showStatusPage() {
 // ===== إدارة المودالات =====
 function openModal(id) {
   closeStoreMenu();
-  if(id==='checkoutModal'||id==='sellModal')prefillCustomer(id);
+  if(id==='sellModal'){showSell();return}
+  if(id==='checkoutModal')prefillCustomer(id);
   document.getElementById(id).classList.add('active');
   document.body.style.overflow = 'hidden';
   if(id==='productDetailModal')document.querySelector('#productDetailModal .close-modal')?.focus();
@@ -1345,11 +1413,7 @@ function closeModal(id) {
   document.getElementById(id).classList.remove('active');
   if(id==='productDetailModal'){if(!document.getElementById('galleryViewer').hidden)closeGallery();detailProductId=null;try{const url=new URL(location.href);if(url.searchParams.has('account')){url.searchParams.delete('account');history.replaceState(null,'',url.href)}}catch{}}
   document.body.style.overflow = '';
-  if(id === 'sellModal') {
-    uploadedImages = [];
-    document.getElementById('sellPreviewImages').innerHTML = '';
-    document.querySelector('#sellModal form').reset();
-  }
+
 }
 
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.getElementById('compareModal').classList.contains('active'))closeModal('compareModal');else if(document.getElementById('productDetailModal').classList.contains('active'))closeModal('productDetailModal');else if(document.getElementById('sideCart').classList.contains('active'))setCartOpen(false)}});
@@ -1501,20 +1565,49 @@ function renderMyOrders(){
 document.getElementById('ordersList').addEventListener('click',e=>{const b=e.target.closest('[data-copy-order]');if(b)copyOrderReference(b.dataset.copyOrder)});
 // ===== بيع الحساب (PRO VERSION) =====
 let imagesLoading=false;
+function updateSellSummary(){
+ const form=document.getElementById('sellForm'),fields=form.elements;
+ const names=['game','level','price','description','sellerName','sellerPhone','sellerEmail'];
+ const completed=names.filter(name=>fields[name].value.trim()&&fields[name].validity.valid).length;
+ document.getElementById('sellProgress').value=completed;document.getElementById('sellProgressText').textContent=completed+'/7';
+ document.getElementById('sellSummaryGame').textContent=fields.game.value.trim()||'—';
+ document.getElementById('sellSummaryLevel').textContent=fields.level.value.trim()||'—';
+ document.getElementById('sellSummaryPrice').textContent=Number(fields.price.value)>0?formatMoney(fields.price.value):'—';
+ document.getElementById('sellDescriptionCount').textContent=fields.description.value.length+' / 2500';
+ for(const id of ['sellSummaryPhotos','sellImageCount'])document.getElementById(id).textContent=uploadedImages.length+' / 5';
+}
+function renderSellPhotos(){
+ const preview=document.getElementById('sellPreviewImages');
+ preview.innerHTML=uploadedImages.map((src,i)=>'<div class="sell-photo"><img src="'+esc(src)+'" alt="'+esc(t('صورة الحساب'))+' '+(i+1)+'"><button type="button" aria-label="'+esc(t('حذف الصورة'))+' '+(i+1)+'" onclick="removeSellPhoto('+i+')"><i class="fas fa-times"></i></button></div>').join('');
+ updateSellSummary();
+}
+function removeSellPhoto(i){if(imagesLoading||document.querySelector('#sellForm .submit-btn').disabled)return;if(i>=0&&i<uploadedImages.length){uploadedImages.splice(i,1);renderSellPhotos()}}
+async function copyContact(value){if(await copyText(value))showToast('تم النسخ');else window.prompt(t('انسخ معلومات التواصل'),value)}
+function openSupportChat(e){
+ e.preventDefault();
+ const message=document.getElementById('supportMessage').value.trim();if(!message){showToast('اكتب رسالتك أولاً','error');return}
+ const topic=document.getElementById('supportTopic'),ref=document.getElementById('supportRef').value.trim();
+ const content=[t('مرحباً QORIX،'),t('موضوع الاستفسار')+': '+topic.options[topic.selectedIndex].textContent,ref?t('رقم الطلب المرجعي')+': '+ref:'',message].filter(Boolean).join('\n');
+ const url='https://wa.me/962797140742?text='+encodeURIComponent(content);
+ window.open(url,'_blank','noopener,noreferrer');
+}
+const sellDropZone=document.getElementById('sellDropZone');
+sellDropZone.addEventListener('dragover',e=>{e.preventDefault();sellDropZone.classList.add('dragging')});
+sellDropZone.addEventListener('dragleave',()=>sellDropZone.classList.remove('dragging'));
+sellDropZone.addEventListener('drop',e=>{e.preventDefault();sellDropZone.classList.remove('dragging');if(e.dataTransfer?.files?.length)handleImageUpload({target:{files:e.dataTransfer.files}})});
+
 async function handleImageUpload(event){
- const input=event.target,files=Array.from(input.files);input.value='';
- if(imagesLoading)return;
+ const input=event.target,files=Array.from(input.files||[]);if(input.id==='sellImageInput')input.value='';if(!files.length)return;
+ if(imagesLoading||document.querySelector('#sellForm .submit-btn').disabled)return;
  if(uploadedImages.length+files.length>5){showToast('يمكنك رفع 5 صور كحد أقصى','error');return;}
  if(files.some(f=>!/^image\/(jpeg|png|webp|gif)$/.test(f.type))){showToast('اختر صور JPG أو PNG أو WebP أو GIF فقط.','error');return;}
  if(files.reduce((n,f)=>n+f.size,0)+uploadedImages.reduce((n,x)=>n+x.length,0)>8*1024*1024){showToast('حجم الصور كبير. اختر صوراً أصغر.','error');return;}
- imagesLoading=true;
+ imagesLoading=true;document.getElementById('sellImageStatus').textContent=t('جاري تجهيز الصور...');
  try{
  const results=await Promise.all(files.map(f=>new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(f)})));
- if(!document.getElementById('sellModal').classList.contains('active'))return;
- uploadedImages.push(...results);
- const preview=document.getElementById('sellPreviewImages');preview.replaceChildren();
- uploadedImages.forEach(src=>{const img=document.createElement('img');img.src=src;img.className='preview-img';preview.appendChild(img)});
- }catch{showToast('تعذر قراءة الصورة','error')}finally{imagesLoading=false;}
+ if(uploadedImages.reduce((n,x)=>n+x.length,0)+results.reduce((n,x)=>n+x.length,0)>8*1024*1024){showToast('حجم الصور كبير. اختر صوراً أصغر.','error');return;}
+ uploadedImages.push(...results);renderSellPhotos();
+ }catch{showToast('تعذر قراءة الصورة','error')}finally{imagesLoading=false;document.getElementById('sellImageStatus').textContent='';}
 }
 async function handleSellSubmit(e){
   e.preventDefault();
@@ -1525,13 +1618,14 @@ async function handleSellSubmit(e){
   btn.innerHTML='<i class="fas fa-spinner fa-spin"></i> '+esc(t('جاري إرسال طلب البيع...'));btn.disabled=true;
   try{
     const fields=new FormData(form);
-    const payload={game:fields.get('game'),level:fields.get('level'),price:Number(fields.get('price')),description:fields.get('description'),sellerName:fields.get('sellerName'),sellerPhone:fields.get('sellerPhone'),sellerEmail:fields.get('sellerEmail'),images:uploadedImages};
+    const payload={game:fields.get('game').trim(),level:fields.get('level').trim(),price:Number(fields.get('price')),description:fields.get('description').trim(),sellerName:fields.get('sellerName').trim(),sellerPhone:fields.get('sellerPhone').trim(),sellerEmail:fields.get('sellerEmail').trim(),images:[...uploadedImages]};
+    if(!payload.game.trim()||!payload.level.trim()||!payload.description.trim()||!payload.sellerName.trim()||!payload.sellerPhone.trim()||!payload.sellerEmail.trim()||!(payload.price>=1)){showToast('يرجى ملء جميع الحقول المطلوبة','error');return}
     const attemptId=attemptFor('sell',payload);
     const r=await requestJSON('/contact/sell',{method:'POST',headers:{'Content-Type':'application/json',...authHeaders()},body:JSON.stringify({...payload,attemptId})});
     if(!r.requestId)throw new Error('Missing sell reference');
     delete attempts.sell;
     rememberOrder({id:r.requestId,type:'sell',status:r.request?.status||'pending',date:r.request?.createdAt||new Date().toISOString(),game:payload.game});
-    closeModal('sellModal');form.reset();showConfirmation('sell',r.requestId);
+    form.reset();uploadedImages=[];renderSellPhotos();showConfirmation('sell',r.requestId);
   }catch(err){submissionError(err)}
   finally{btn.innerHTML=originalText;btn.disabled=false}
 }
@@ -1625,7 +1719,7 @@ function toggleSetting(key,element){
 }
 function changeLanguage(lang){
  localStorage.setItem('qorix_lang',lang);
- applyLanguage(lang);renderCategories();updateAuthUI();updateCartUI();if(productsFailed)showCatalogError();else if(!productsLoading){renderHomeProducts();filterProducts();renderRecent()}document.getElementById('catalogHeading').textContent=t(favoritesOnly?'المفضلة':'الحسابات المتاحة');updateComparison();renderMyOrders();
+ applyLanguage(lang);updateSellSummary();renderSellPhotos();renderCategories();updateAuthUI();updateCartUI();if(productsFailed)showCatalogError();else if(!productsLoading){renderHomeProducts();filterProducts();renderRecent()}document.getElementById('catalogHeading').textContent=t(favoritesOnly?'المفضلة':'الحسابات المتاحة');updateComparison();renderMyOrders();
  document.getElementById('ordersSync').textContent='';
  showToast('تم تغيير اللغة');
 }
