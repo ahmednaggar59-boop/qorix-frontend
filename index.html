@@ -620,7 +620,49 @@ html[data-theme="light"] .service-hero{background:linear-gradient(135deg,#f2e7ce
 
 .footer-install{background:none;border:0;color:var(--gray);font:inherit;cursor:pointer;text-align:start}.footer-install:hover{color:var(--primary)}.install-instructions{margin:18px 0;background:var(--dark);padding:16px;border-radius:12px;font-size:14px}.install-instructions strong{color:var(--primary)}.install-instructions p{margin:4px 0 14px;color:var(--gray)}
 </style>
-<style>.pro-card,.pro-form{display:grid;gap:12px;border:1px solid var(--gray-light);padding:14px;border-radius:12px;margin:12px 0;overflow-wrap:anywhere}.pro-form label{display:grid;gap:6px}.pro-form input,.pro-form select,.pro-form textarea,#proCurrency{width:100%;padding:10px;background:var(--dark);color:var(--white);border:1px solid var(--gray-light);border-radius:9px}.pro-card p{margin:4px 0}#proBanner{padding:10px;text-align:center;background:var(--primary);color:#17110a;font-weight:700}#proPanelBody{max-height:70vh;overflow:auto}#proCurrency{max-width:110px}@media print{body>*:not(#proPanel){display:none!important}#proPanel{position:static!important;display:block!important;background:white!important;color:black!important}#proPanel .modal-content{max-height:none!important;color:black!important;background:white!important}#proPanel button,#proPanel .pro-form{display:none!important}#proPanelBody{max-height:none;overflow:visible}.pro-card{color:black!important}}</style></head>
+<style>.pro-card,.pro-form{display:grid;gap:12px;border:1px solid var(--gray-light);padding:14px;border-radius:12px;margin:12px 0;overflow-wrap:anywhere}.pro-form label{display:grid;gap:6px}.pro-form input,.pro-form select,.pro-form textarea,#proCurrency{width:100%;padding:10px;background:var(--dark);color:var(--white);border:1px solid var(--gray-light);border-radius:9px}.pro-card p{margin:4px 0}#proBanner{padding:10px;text-align:center;background:var(--primary);color:#17110a;font-weight:700}#proPanelBody{max-height:70vh;overflow:auto}#proCurrency{max-width:110px}@media print{body>*:not(#proPanel){display:none!important}#proPanel{position:static!important;display:block!important;background:white!important;color:black!important}#proPanel .modal-content{max-height:none!important;color:black!important;background:white!important}#proPanel button,#proPanel .pro-form{display:none!important}#proPanelBody{max-height:none;overflow:visible}.pro-card{color:black!important}}</style><style>
+/* QORIX dimensional visual system — no WebGL or external assets. */
+.hero-art.qx-dimensional{
+  --qx-rx:0deg;--qx-ry:0deg;
+  background:radial-gradient(ellipse at 50% 35%,#42331b 0%,#1c1811 43%,#090909 83%);
+  height:clamp(270px,28vw,350px);border-color:#8e713945;border-radius:18px;
+  box-shadow:inset 0 1px 0 #f5d48724,0 18px 36px #0005;
+  position:relative;perspective:850px;isolation:isolate;
+}
+.hero-art.qx-dimensional::before,.hero-art.qx-dimensional::after{animation:none;transform:none;border:0;width:auto;height:auto;border-radius:0}
+.hero-art.qx-dimensional::before{inset:0;z-index:0;background:radial-gradient(ellipse at 50% 20%,#f7c65a13,transparent 55%);pointer-events:none}
+.hero-art.qx-dimensional::after{inset:0;z-index:3;background:linear-gradient(90deg,#0a08085c,transparent 23%,transparent 77%,#0a08085c);pointer-events:none}
+.qx-dimensional .hero-art-images{opacity:.43;inset:9px 0 0;mask-image:radial-gradient(ellipse,#000 24%,#0006 63%,transparent 93%);z-index:0;gap:10px}
+.qx-dimensional .hero-art-images img{filter:brightness(.63) saturate(.7);height:82%;width:31%;object-fit:cover;border:1px solid #b7975c60;border-radius:10px;transform:perspective(650px) rotateY(-9deg) rotateZ(-5deg)}
+.qx-dimensional .hero-art-images img:last-child{transform:perspective(650px) rotateY(9deg) rotateZ(5deg)}
+.qx-floor{position:absolute;left:-35%;right:-35%;bottom:-48%;height:83%;z-index:0;pointer-events:none;transform:perspective(420px) rotateX(61deg);transform-origin:50% 10%;background:repeating-linear-gradient(90deg,#d8b36e20 0 1px,transparent 1px 38px),repeating-linear-gradient(0deg,#d8b36e20 0 1px,transparent 1px 38px);mask-image:radial-gradient(ellipse,#000 8%,transparent 71%)}
+.qx-scene{position:absolute;inset:0;display:grid;place-items:center;z-index:1;transform-style:preserve-3d;transform:rotateX(var(--qx-rx)) rotateY(var(--qx-ry));transition:transform .25s ease-out;pointer-events:none}
+.qx-dimensional.is-tracking .qx-scene{transition:none}
+.qx-scene-frame{position:absolute;width:min(68%,280px);aspect-ratio:1;border:1px solid #d8b36e40;border-radius:32px;transform:translateZ(-45px) rotateZ(45deg);box-shadow:0 0 30px #ddb66a10,inset 0 0 22px #e9c8780e}
+.qx-scene-frame--inner{width:min(56%,230px);border-color:#d8b36e55;transform:translateZ(-24px) rotateZ(45deg);border-radius:25px}
+.qx-halo{position:absolute;width:min(86%,340px);aspect-ratio:1;border-radius:50%;border:1px solid #dbb87621;transform:rotateX(12deg) translateZ(-50px);box-shadow:0 0 45px #d8a74d10;pointer-events:none}
+.qx-emblem{width:clamp(142px,15vw,198px);aspect-ratio:1;position:relative;transform-style:preserve-3d;transform:rotateX(10deg) rotateY(-16deg) rotateZ(-4deg) translateY(-5px);animation:qx-arrival .85s cubic-bezier(.18,.72,.24,1) both;}
+.qx-emblem-layer{position:absolute;inset:0;border-radius:23%;border:1px solid #80612d;background:linear-gradient(145deg,#9b773d,#38260e 48%,#a37c37);transform:translateZ(var(--depth));box-shadow:inset 0 0 0 1px #2f210e30}
+.qx-emblem-face{position:absolute;inset:0;border-radius:23%;transform:translateZ(14px);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8%;border:2px solid #d6b46b;background:linear-gradient(145deg,#44351d 0%,#211b12 28%,#11100d 58%,#241c10 100%);box-shadow:inset 0 0 0 4px #0e0c09,inset 0 0 0 5px #bb985c80,inset 0 1px 18px #f0c47620,0 0 32px #e3bd6730}
+.qx-emblem-face::before{content:'';position:absolute;inset:7px;border-radius:19%;background:linear-gradient(135deg,#f9d89519 0%,transparent 37%,transparent 72%,#edc4750a);pointer-events:none}
+.qx-emblem-q{font:900 clamp(76px,9vw,112px)/.88 'Tajawal',Arial,sans-serif;color:#d9b86d;letter-spacing:-.045em;text-shadow:0 1px 0 #c0984d,0 2px 0 #9e7734,0 3px 0 #876323,0 5px 0 #533b14,0 9px 15px #000b;transform:translateY(5%);}
+.qx-emblem-name{font:900 clamp(13px,1.4vw,19px)/1 'Tajawal',Arial,sans-serif;letter-spacing:.22em;padding-inline-start:.22em;color:#e7c983;text-shadow:0 2px 4px #000a}
+.qx-emblem-shadow{position:absolute;width:56%;height:12%;bottom:11%;border-radius:50%;background:#0009;filter:blur(12px);transform:translateZ(-52px);pointer-events:none}
+@keyframes qx-arrival{from{opacity:0;transform:translateY(12px) rotateX(24deg) rotateY(-29deg) rotateZ(-8deg) scale(.88)}to{opacity:1;transform:rotateX(10deg) rotateY(-16deg) rotateZ(-4deg) translateY(-5px)}}
+.product-card{--qx-rx:0deg;--qx-ry:0deg;--qx-gx:50%;--qx-gy:50%;box-shadow:0 4px 15px #00000010}
+.product-card::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;background:radial-gradient(ellipse at var(--qx-gx) var(--qx-gy),#eac77d16 0%,transparent 65%);transition:opacity .24s ease;z-index:2}
+.product-card:focus-within{border-color:var(--primary);box-shadow:0 4px 20px #b8984b18}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ .product-card.is-dimensional:hover{transform:perspective(1000px) translateY(-4px) rotateX(var(--qx-rx)) rotateY(var(--qx-ry));transition:border-color .2s,box-shadow .2s,transform .12s ease-out;box-shadow:0 12px 25px #0004,0 0 18px #c9a96114;z-index:2}
+ .product-card.is-dimensional:hover::after{opacity:1}
+ .category-tile:hover{transform:translateY(-2px);box-shadow:0 8px 16px #0003}
+}
+@media(max-width:800px){.hero-art.qx-dimensional{height:235px}.qx-emblem{width:158px}.qx-emblem-q{font-size:88px}.qx-emblem-name{font-size:15px}.qx-scene-frame{width:200px}.qx-scene-frame--inner{width:165px}.qx-halo{width:260px}}
+@media(max-width:480px){.hero-art.qx-dimensional{height:205px}.qx-emblem{width:135px}.qx-emblem-q{font-size:74px}.qx-emblem-name{font-size:13px}.qx-scene-frame{width:178px}.qx-scene-frame--inner{width:145px}.qx-halo{width:230px}.qx-emblem-shadow{bottom:8%}}
+@media(hover:none),(pointer:coarse){.product-card:hover{transform:none}.product-card:hover .product-img-wrap img{transform:none}.qx-emblem{animation:none}}
+@media(prefers-reduced-motion:reduce){.qx-scene{transform:none!important;transition:none!important}.qx-emblem{animation:none!important}.product-card:hover,.category-tile:hover{transform:none!important}.product-card:hover .product-img-wrap img{transform:none!important}}
+
+</style></head>
 <body>
 
 <!-- Loader -->
@@ -697,9 +739,18 @@ html[data-theme="light"] .service-hero{background:linear-gradient(135deg,#f2e7ce
           <i class="fas fa-search" aria-hidden="true"></i><input id="heroSearch" type="search" placeholder="ابحث عن لعبة أو حساب" aria-label="ابحث عن لعبة أو حساب" autocomplete="off" aria-describedby="heroSuggestions"><button type="submit">بحث</button>
         </form><div class="search-suggestions" id="heroSuggestions" hidden></div></div>
       </div>
-      <div class="hero-art" aria-hidden="true">
+      <div class="hero-art qx-dimensional" aria-hidden="true">
         <div class="hero-art-images" id="heroArtImages"></div>
-        <div class="hero-art-word">QORIX</div>
+        <div class="qx-floor"></div>
+        <div class="qx-scene">
+          <div class="qx-halo"></div>
+          <div class="qx-scene-frame"></div><div class="qx-scene-frame qx-scene-frame--inner"></div>
+          <div class="qx-emblem-shadow"></div>
+          <div class="qx-emblem">
+            <div class="qx-emblem-layer" style="--depth:-9px"></div><div class="qx-emblem-layer" style="--depth:-5px"></div><div class="qx-emblem-layer" style="--depth:-1px"></div><div class="qx-emblem-layer" style="--depth:3px"></div><div class="qx-emblem-layer" style="--depth:7px"></div><div class="qx-emblem-layer" style="--depth:11px"></div>
+            <div class="qx-emblem-face"><span class="qx-emblem-q">Q</span><span class="qx-emblem-name">QORIX</span></div>
+          </div>
+        </div>
       </div>
     </section>
     <section class="home-quick store-wrap" aria-label="خدمات المتجر">
@@ -1855,5 +1906,40 @@ async function installQorix(){
 }
 if('serviceWorker' in navigator&&location.protocol==='https:')window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
 </script>
-<div class="modal-overlay" id="proPanel"><div class="modal-content"><button class="close-modal" onclick="closeModal('proPanel')">✕</button><h2></h2><div id="proPanelBody"></div></div></div><script src="/store-pro.js"></script></body>
+<div class="modal-overlay" id="proPanel"><div class="modal-content"><button class="close-modal" onclick="closeModal('proPanel')">✕</button><h2></h2><div id="proPanelBody"></div></div></div><script src="/store-pro.js"></script><script>
+/* Pointer-only, frame-batched, no continuous animation loop. */
+(()=>{
+ const canTilt=window.matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)');
+ const selector='.hero-art.qx-dimensional,.product-card';
+ let active=null,frame=0,point=null,rect=null;
+ function reset(){
+  if(frame)cancelAnimationFrame(frame);frame=0;
+  if(active){active.classList.remove('is-tracking','is-dimensional');for(const prop of ['--qx-rx','--qx-ry','--qx-gx','--qx-gy'])active.style.removeProperty(prop)}
+  active=null;rect=null;point=null;
+ }
+ function paint(){
+  frame=0;if(!active||!point||!rect||!canTilt.matches||!active.isConnected){reset();return}
+  const clamp=v=>Math.min(1,Math.max(0,v));
+  const x=clamp((point.x-rect.left)/Math.max(1,rect.width)),y=clamp((point.y-rect.top)/Math.max(1,rect.height));
+  const max=active.classList.contains('qx-dimensional')?9:4;
+  active.style.setProperty('--qx-rx',((.5-y)*max*2).toFixed(2)+'deg');
+  active.style.setProperty('--qx-ry',((x-.5)*max*2).toFixed(2)+'deg');
+  active.style.setProperty('--qx-gx',(x*100).toFixed(1)+'%');
+  active.style.setProperty('--qx-gy',(y*100).toFixed(1)+'%');
+ }
+ document.addEventListener('pointermove',e=>{
+  if(e.pointerType!=='mouse'||!canTilt.matches||!(e.target instanceof Element))return;
+  const node=e.target.closest(selector);
+  if(!node){if(active)reset();return}
+  if(node!==active){reset();active=node;rect=node.getBoundingClientRect();node.classList.add(node.classList.contains('qx-dimensional')?'is-tracking':'is-dimensional')}
+  point={x:e.clientX,y:e.clientY};
+  if(!frame)frame=requestAnimationFrame(paint);
+ },{passive:true});
+ document.addEventListener('pointerout',e=>{if(active&&(!e.relatedTarget||!(e.relatedTarget instanceof Node)||!active.contains(e.relatedTarget)))reset()},{passive:true});
+ window.addEventListener('blur',reset);window.addEventListener('resize',reset);window.addEventListener('scroll',reset,{passive:true,capture:true});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)reset()});
+ canTilt.addEventListener?.('change',reset);
+})();
+
+</script></body>
 </html>
