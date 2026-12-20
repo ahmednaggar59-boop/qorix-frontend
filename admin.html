@@ -275,7 +275,7 @@ td,th{overflow-wrap:anywhere}
 .admin-bell{position:relative;flex:none}.admin-bell b{position:absolute;top:-6px;inset-inline-end:-5px;border-radius:12px;background:var(--primary);color:#17120a;font-size:10px;padding:1px 4px;min-width:17px}.admin-alert,.inventory-warning{padding:14px;border:1px solid #c9a96166;border-radius:12px;background:#211b12;margin-bottom:14px;color:var(--accent)}.admin-alert p,.inventory-warning p{font-size:13px;margin:6px 0 12px}.finance-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:10px}.finance-grid>div{min-width:0;background:var(--dark);border:1px solid var(--gray-light);border-radius:12px;padding:14px}.finance-grid small{color:#aaa;display:block;font-size:12px}.finance-grid strong{color:var(--primary);display:block;font-size:20px;overflow-wrap:anywhere}.accounting-form{margin-top:18px;border-top:1px solid var(--gray-light);padding-top:16px}.accounting-form h3{color:var(--primary);margin-bottom:8px}
 @media(max-width:600px){.admin-header-actions{gap:5px}.admin-header-actions .admin-bell{min-width:39px;padding:8px}.finance-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.finance-grid>div:last-child{grid-column:1/-1}.finance-grid strong{font-size:18px}}
 </style>
-</head>
+<style>.pro-admin-form,.pro-admin-card{display:grid;gap:10px;margin:12px 0;padding:14px;border:1px solid var(--gray-light,#333);border-radius:12px;overflow-wrap:anywhere}.pro-admin-form label{display:grid;gap:6px}.pro-admin-form input:not([type=checkbox]),.pro-admin-form textarea,.pro-admin-form select{width:100%;background:#111;color:#eee;border:1px solid #555;padding:11px;border-radius:9px;font:inherit}.pro-admin-form input[type=checkbox]{width:auto;justify-self:start}.pro-admin-card p{white-space:pre-wrap;margin:0}</style></head>
 <body>
 <div class="login-wrap" id="loginWrap">
   <div class="login-box">
@@ -298,7 +298,12 @@ td,th{overflow-wrap:anywhere}
       <li onclick="switchTab('archive',this)"><i class="fas fa-archive"></i> أرشيف الطلبات</li>
       <li onclick="switchTab('categories',this)"><i class="fas fa-tags"></i> التصنيفات</li>
       <li onclick="switchTab('users',this)"><i class="fas fa-users"></i> العملاء</li>
-      <li onclick="switchTab('coupons',this)"><i class="fas fa-ticket-alt"></i> كوبونات الخصم</li>
+      <li onclick="switchTab('store-settings',this)"><i class="fas fa-cog"></i> إعدادات المتجر</li>
+<li onclick="switchTab('tickets',this)"><i class="fas fa-headset"></i> مركز الدعم</li>
+<li onclick="switchTab('reviews',this)"><i class="fas fa-star"></i> التقييمات</li>
+<li onclick="switchTab('audit',this)"><i class="fas fa-history"></i> سجل التعديلات</li>
+<li onclick="switchTab('reports',this)"><i class="fas fa-chart-bar"></i> التقارير المالية</li>
+<li onclick="switchTab('coupons',this)"><i class="fas fa-ticket-alt"></i> كوبونات الخصم</li>
       <li onclick="switchTab('messages',this)"><i class="fas fa-envelope"></i> الرسائل</li>
       <li onclick="switchTab('newsletter',this)"><i class="fas fa-newspaper"></i> النشرة البريدية</li>
       <li onclick="adminLogout()" style="margin-top:20px;border-top:1px solid var(--gray-light);padding-top:15px"><i class="fas fa-sign-out-alt"></i> خروج</li>
@@ -331,8 +336,8 @@ td,th{overflow-wrap:anywhere}
 
 <script>
 const API='https://velora-backend-gz1i.onrender.com/api';
-let token=localStorage.getItem('qorix_admin_token')||null;
-const adminTabTitles={dashboard:'نظرة عامة',orders:'طلبات الشراء',products:'الحسابات','sell-requests':'طلبات البيع',archive:'أرشيف الطلبات',categories:'التصنيفات',users:'العملاء',coupons:'كوبونات الخصم',messages:'الرسائل',newsletter:'النشرة البريدية'};
+let token=sessionStorage.getItem('qorix_admin_token')||null;localStorage.removeItem('qorix_admin_token');
+const adminTabTitles={dashboard:'نظرة عامة',orders:'طلبات الشراء',products:'الحسابات','sell-requests':'طلبات البيع',archive:'أرشيف الطلبات',categories:'التصنيفات',users:'العملاء',coupons:'كوبونات الخصم',messages:'الرسائل',newsletter:'النشرة البريدية','store-settings':'إعدادات المتجر',tickets:'مركز الدعم',reviews:'التقييمات',audit:'سجل التعديلات',reports:'التقارير المالية'};
 const ADMIN_TAB_KEY='qorix_admin_active_tab';
 function readAdminTab(){try{const value=sessionStorage.getItem(ADMIN_TAB_KEY);return Object.prototype.hasOwnProperty.call(adminTabTitles,value)?value:'dashboard'}catch{return 'dashboard'}}
 function rememberAdminTab(tab){try{sessionStorage.setItem(ADMIN_TAB_KEY,tab)}catch{}}
@@ -350,7 +355,7 @@ function updateAdminDockCounts(){
 }
 let adminProductView={search:'',stock:'',category:'',sort:''};
 function goAdminTab(tab){const el=[...document.querySelectorAll('.sidebar-nav li')].find(l=>l.getAttribute('onclick')?.startsWith("switchTab('"+tab+"'"));switchTab(tab,el)}
-function renderActiveAdminTab(){const handlers={dashboard:renderDashboard,orders:renderOrders,products:renderProducts,'sell-requests':renderSellRequests,archive:renderArchive,categories:renderCategories,users:renderUsers,coupons:renderCoupons,messages:renderMessages,newsletter:renderNewsletter};(handlers[activeAdminTab]||renderDashboard)()}
+function renderActiveAdminTab(){const handlers={dashboard:renderDashboard,orders:renderOrders,products:renderProducts,'sell-requests':renderSellRequests,archive:renderArchive,categories:renderCategories,users:renderUsers,coupons:renderProCoupons,messages:renderMessages,newsletter:renderNewsletter,'store-settings':renderProSettings,tickets:renderProTickets,reviews:renderProReviews,audit:renderProAudit,reports:renderProReports};(handlers[activeAdminTab]||renderDashboard)()}
 function refreshAdminData(){
  const button=document.getElementById('adminRefresh');if(button.disabled)return;
  rememberAdminTab(activeAdminTab);
@@ -413,17 +418,18 @@ async function handleLogin(e){
  if(button)button.disabled=true;
  try{
   const res=await fetch(API+'/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:document.getElementById('loginEmail').value,password:document.getElementById('loginPass').value})});
-  const data=await res.json();
+  let data=await res.json();
+  if(res.ok&&data.otpRequired){const code=window.prompt('أدخل رمز الدخول المؤقت من بريد الأدمن');if(!code)throw Error('تم إلغاء الدخول');const response=await fetch(API+'/auth/admin-otp',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({challenge:data.challenge,code:code.trim()})});data=await response.json();if(!response.ok)throw Error(data.message||'الرمز غير صالح');}
   if(!res.ok||!data.token)throw new Error(data.message||'تعذر تسجيل الدخول');
   if(data.user?.role!=='admin')throw new Error('الحساب ليس حساب أدمن');
   token=data.token;
   adminUser=(await api('/admin/me')).user;
-  localStorage.setItem('qorix_admin_token',token);
+  sessionStorage.setItem('qorix_admin_token',token);
   showDash();await loadAll();showToast('تم تسجيل الدخول');
  }catch(err){adminLogout();showToast(err.message,'error')}
  finally{if(button)button.disabled=false;}
 }
-function adminLogout(){activeAdminTab='dashboard';rememberAdminTab('dashboard');adminProductView={search:'',stock:'',category:'',sort:''};token=null;adminUser=null;allOrders=[];allProducts=[];allCategories=[];allUsers=[];allCoupons=[];allMessages=[];allSubscribers=[];allSellRequests=[];document.getElementById('tabContent').innerHTML='';closeModal();localStorage.removeItem('qorix_admin_token');localStorage.removeItem('qorix_admin_user');showLogin()}
+function adminLogout(){activeAdminTab='dashboard';rememberAdminTab('dashboard');adminProductView={search:'',stock:'',category:'',sort:''};token=null;adminUser=null;allOrders=[];allProducts=[];allCategories=[];allUsers=[];allCoupons=[];allMessages=[];allSubscribers=[];allSellRequests=[];document.getElementById('tabContent').innerHTML='';closeModal();sessionStorage.removeItem('qorix_admin_token');localStorage.removeItem('qorix_admin_token');localStorage.removeItem('qorix_admin_user');showLogin()}
 function switchTab(tab,el){
   if(!Object.prototype.hasOwnProperty.call(adminTabTitles,tab))return;
   activeAdminTab=tab;rememberAdminTab(tab);toggleAdminMenu(false);
@@ -461,7 +467,7 @@ function adminMoney(n){return Number(n||0).toLocaleString('en-US',{minimumFracti
 function financialSummary(){
  const delivered=allOrders.filter(o=>o.status==='completed'||o.status==='delivered');
  const accounted=delivered.filter(o=>[o.accounting?.received,o.accounting?.cost,o.accounting?.fees].every(v=>typeof v==='number'&&Number.isFinite(v)));
- return {delivered:delivered.length,recorded:accounted.length,deliveredValue:delivered.reduce((n,o)=>n+Number(o.total||0),0),received:accounted.reduce((n,o)=>n+o.accounting.received,0),net:accounted.reduce((n,o)=>n+o.accounting.received-o.accounting.cost-o.accounting.fees,0)};
+ return {delivered:delivered.length,recorded:accounted.length,deliveredValue:delivered.reduce((n,o)=>n+Number(o.total||0),0),received:accounted.reduce((n,o)=>n+o.accounting.received,0),net:accounted.reduce((n,o)=>n+o.accounting.received-o.accounting.cost-o.accounting.fees-Number(o.refundRecorded||0),0)};
 }
 function renderDashboard(){
   const c=document.getElementById('tabContent'),f=financialSummary(),legacy=allOrders.filter(o=>!isClosedOrder(o)&&!o.inventoryState).length;
@@ -822,7 +828,7 @@ async function markLegacyDeducted(id,button){
 function viewOrder(id){
  const o=allOrders.find(x=>x._id===id);if(!o)return;
  const ac=o.accounting||{},completed=o.status==='completed';
- document.getElementById('modalContent').innerHTML=`<div class="modal-header"><h2>طلب ${esc(o.orderId)}</h2><button class="close-btn" onclick="closeModal()">✕</button></div><p>${esc(o.customer?.name||'')} · ${esc(o.customer?.phone||'')} · ${esc(o.customer?.email||'')}</p><p>${esc(o.notes||'')}</p><ul>${(o.items||[]).map(i=>`<li>${esc(i.name)} × ${esc(i.qty)} — $${esc(i.price)}</li>`).join('')}</ul><p>الإجمالي: $${esc(o.total)}</p><p class="archive-help">${o.inventoryState==='reserved'?'محجوز من المخزون':o.inventoryState==='sold'?'الكمية خرجت من المخزون، ولا تعود تلقائياً بعد التسليم':o.inventoryState==='released'?'الحجز محرر':'طلب سابق لنظام حجز المخزون'}</p>
+ document.getElementById('modalContent').innerHTML=`<div class="modal-header"><h2>طلب ${esc(o.orderId)}</h2><button class="close-btn" onclick="closeModal()">✕</button></div><p>${esc(o.customer?.name||'')} · ${esc(o.customer?.phone||'')} · ${esc(o.customer?.email||'')}</p><p>${esc(o.notes||'')}</p><ul>${(o.items||[]).map(i=>`<li>${esc(i.name)} × ${esc(i.qty)} — $${esc(i.price)}</li>`).join('')}</ul><p>الإجمالي: $${esc(o.total)}</p><button class="btn btn-outline" onclick="proOrderRecord('${esc(id)}')">ملاحظة داخلية / استرداد مسجل</button><p class="archive-help">${o.inventoryState==='reserved'?'محجوز من المخزون':o.inventoryState==='sold'?'الكمية خرجت من المخزون، ولا تعود تلقائياً بعد التسليم':o.inventoryState==='released'?'الحجز محرر':'طلب سابق لنظام حجز المخزون'}</p>
  ${completed?`<form class="accounting-form" onsubmit="saveAccounting(event,'${esc(id)}')"><h3>تسجيل الحسابات الفعلية ($)</h3><p class="archive-help">اكتب المبلغ المحصل فعلاً، وتكلفة الحساب، وأي رسوم مرتبطة بالبيع. الأرقام داخل الأدمن فقط.</p><div class="form-group"><label>المبلغ المحصل</label><input required name="received" type="number" min="0" step=".01" value="${esc(ac.received??'')}"></div><div class="form-group"><label>تكلفة الحساب</label><input required name="cost" type="number" min="0" step=".01" value="${esc(ac.cost??'')}"></div><div class="form-group"><label>رسوم أو مصاريف</label><input required name="fees" type="number" min="0" step=".01" value="${esc(ac.fees??'')}"></div><button class="btn" type="submit">حفظ الحسابات</button></form>`:''}`;
  document.getElementById('modal').classList.add('active');
 }
@@ -905,5 +911,5 @@ document.addEventListener('keydown',e=>{
 });
 document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
 </script>
-</body>
+<script src="/admin-pro.js"></script></body>
 </html>

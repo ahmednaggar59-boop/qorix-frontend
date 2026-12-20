@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="apple-touch-icon" href="/icon-192.png">
 <link rel="icon" href="/icon-192.png">
-<title>Qorix | متجر حسابات الألعاب</title>
+<link rel="canonical" href="https://qorix-dsx.pages.dev/"><meta name="description" content="QORIX — تصفح حسابات الألعاب المتاحة، قارن الأسعار وتابع طلباتك."><meta property="og:title" content="QORIX Gaming Store"><meta property="og:url" content="https://qorix-dsx.pages.dev/"><title>Qorix | متجر حسابات الألعاب</title>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Tajawal:wght@400;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <style>
@@ -620,7 +620,7 @@ html[data-theme="light"] .service-hero{background:linear-gradient(135deg,#f2e7ce
 
 .footer-install{background:none;border:0;color:var(--gray);font:inherit;cursor:pointer;text-align:start}.footer-install:hover{color:var(--primary)}.install-instructions{margin:18px 0;background:var(--dark);padding:16px;border-radius:12px;font-size:14px}.install-instructions strong{color:var(--primary)}.install-instructions p{margin:4px 0 14px;color:var(--gray)}
 </style>
-</head>
+<style>.pro-card,.pro-form{display:grid;gap:12px;border:1px solid var(--gray-light);padding:14px;border-radius:12px;margin:12px 0;overflow-wrap:anywhere}.pro-form label{display:grid;gap:6px}.pro-form input,.pro-form select,.pro-form textarea,#proCurrency{width:100%;padding:10px;background:var(--dark);color:var(--white);border:1px solid var(--gray-light);border-radius:9px}.pro-card p{margin:4px 0}#proBanner{padding:10px;text-align:center;background:var(--primary);color:#17110a;font-weight:700}#proPanelBody{max-height:70vh;overflow:auto}#proCurrency{max-width:110px}@media print{body>*:not(#proPanel){display:none!important}#proPanel{position:static!important;display:block!important;background:white!important;color:black!important}#proPanel .modal-content{max-height:none!important;color:black!important;background:white!important}#proPanel button,#proPanel .pro-form{display:none!important}#proPanelBody{max-height:none;overflow:visible}.pro-card{color:black!important}}</style></head>
 <body>
 
 <!-- Loader -->
@@ -635,7 +635,7 @@ html[data-theme="light"] .service-hero{background:linear-gradient(135deg,#f2e7ce
 <div class="announcement-bar"><a href="#products" onclick="showProducts(event)">تصفح الحسابات المتاحة</a> · <button type="button" onclick="showStatusPage()" style="border:0;background:none;color:inherit;font:inherit;cursor:pointer">تابع طلبك بسهولة</button></div>
 
 <!-- الهيدر -->
-<header>
+<div id="proBanner" hidden></div><header>
   <div class="header-inner">
     <a class="logo" href="#" onclick="showHome(event)">QORIX</a>
     <button class="menu-toggle" id="menuToggle" type="button" aria-label="القائمة" aria-controls="storeNav" aria-expanded="false" onclick="toggleStoreMenu()"><b aria-hidden="true" style="font-size:20px;font-weight:400">☰</b><span>القائمة</span></button>
@@ -922,7 +922,7 @@ html[data-theme="light"] .service-hero{background:linear-gradient(135deg,#f2e7ce
       <form onsubmit="handleLogin(event)">
         <div class="form-group"><label>البريد الإلكتروني</label><input type="email" name="email" required></div>
         <div class="form-group"><label>كلمة المرور</label><input type="password" name="password" required></div>
-        <button type="submit" class="submit-btn">دخول</button>
+        <button type="submit" class="submit-btn">دخول</button><button type="button" class="store-action" onclick="proForgot()" style="margin-top:10px;width:100%">نسيت كلمة المرور؟</button>
         <p style="text-align:center;margin-top:20px;color:var(--gray)">ليس لديك حساب؟ <a href="#" onclick="event.preventDefault();toggleAuthMode()" style="color:var(--primary)">إنشاء حساب جديد</a></p>
       </form>
     </div>
@@ -945,7 +945,7 @@ html[data-theme="light"] .service-hero{background:linear-gradient(135deg,#f2e7ce
     <button class="close-modal" onclick="closeModal('accountModal')">✕</button>
     <h2 style="text-align:center;color:var(--primary);margin-bottom:20px">حسابي</h2>
     <p id="accountName" style="text-align:center;font-weight:bold"></p>
-    <p id="accountEmail" style="text-align:center;color:var(--gray);margin:12px 0 25px;overflow-wrap:anywhere"></p>
+    <div class="form-group"><label>عرض تقديري للعملة</label><select id="proCurrency" aria-label="عملة تقديرية" onchange="proCurrencyChange(this.value)"><option value="USD">USD ($)</option></select></div><button class="submit-btn" type="button" onclick="closeModal('accountModal');proSupport()">تذاكر الدعم</button><button class="submit-btn" type="button" onclick="closeModal('accountModal');proWatches()">متابعة التوفر</button><p id="accountEmail" style="text-align:center;color:var(--gray);margin:12px 0 25px;overflow-wrap:anywhere"></p>
     <button class="submit-btn" onclick="closeModal('accountModal');showStatusPage()">طلباتي</button>
     <button class="submit-btn" style="background:var(--gray-light);color:white;margin-top:12px" onclick="logoutCustomer()">تسجيل الخروج</button>
   </div>
@@ -962,7 +962,7 @@ html[data-theme="light"] .service-hero{background:linear-gradient(135deg,#f2e7ce
       <div class="form-group"><label>الاسم الكامل *</label><input type="text" name="fullName" required></div>
       <div class="form-group"><label>رقم الهاتف / واتساب *</label><input type="tel" name="phone" required></div>
       <div class="form-group"><label>البريد الإلكتروني</label><input type="email" name="email"></div>
-      <div class="form-group"><label>ملاحظات إضافية</label><textarea name="notes" rows="3"></textarea></div>
+      <div class="form-group"><label for="proCoupon">كوبون الخصم (اختياري)</label><input id="proCoupon" name="couponCode" maxlength="40" oninput="document.getElementById('proQuoteResult').textContent='اضغط تحقق لتحديث السعر'"><button class="store-action" type="button" onclick="proQuote()">تحقق من السعر</button><p id="proQuoteResult" role="status"></p></div><div class="form-group"><label>ملاحظات إضافية</label><textarea name="notes" rows="3"></textarea></div>
       <div style="background:var(--dark);padding:15px;border-radius:10px;margin-bottom:20px;text-align:center">
         <span style="color:var(--gray)">الإجمالي النهائي:</span>
         <span id="checkoutTotal" style="color:var(--primary);font-size:24px;font-weight:900;margin-right:10px">$0</span>
@@ -1345,7 +1345,7 @@ function renderProducts(products,gridId='productsGrid') {
   </button><button type="button" class="card-favorite" data-favorite="${esc(p._id)}" aria-pressed="${favorites.has(p._id)}" aria-label="${esc(t(favorites.has(p._id)?'إزالة من المفضلة':'حفظ في المفضلة'))}"><i class="${favorites.has(p._id)?'fas':'far'} fa-heart" aria-hidden="true"></i></button></div>
   <div class="product-info"><span class="product-cat">${esc(t(category||'حسابات ألعاب'))}</span><h3 class="product-name">${esc(p.name)}</h3>
    <p class="product-teaser">${esc(p.description||t('لا يوجد وصف إضافي'))}</p><p class="item-stock"><span class="stock-pill ${available?'':'out'}">${esc(t(available?'متوفر':'غير متوفر'))}</span></p>
-   <div class="price-row"><div><span class="price">$${esc(p.price)}</span>${discount>0?`<span class="old-price">$${esc(p.oldPrice)}</span>`:''}</div>
+   <div class="price-row"><div><span class="price">$${esc(p.price)}</span><small>${esc(proEstimate(p.price))}</small>${discount>0?`<span class="old-price">$${esc(p.oldPrice)}</span>`:''}</div>
    <button type="button" class="add-cart-btn" data-add="${esc(p._id)}" aria-label="${esc(t('إضافة للسلة'))}" ${available?'':'disabled'}><i class="fas fa-plus" aria-hidden="true"></i></button></div>
    <div class="card-bottom"><button type="button" class="product-detail-link" data-product="${esc(p._id)}">${esc(t('تفاصيل الحساب'))}</button><button type="button" class="card-compare" data-compare="${esc(p._id)}" aria-label="${esc(t('أضف للمقارنة'))}" aria-pressed="${comparison.has(p._id)}"><i class="fas fa-balance-scale" aria-hidden="true"></i></button></div>
   </div></article>`;
@@ -1398,7 +1398,7 @@ function paintProductDetails(id){
  document.getElementById('productDetailContent').innerHTML=`<div class="detail-layout">
  <div><div class="detail-photo" id="detailPhoto">${detailImages.length?`<img id="detailImage" src="${esc(detailImages[0])}" alt="${esc(p.name)}"><button type="button" class="gallery-expand" id="galleryExpand" aria-label="${esc(t('توسيع الصورة'))}"><i class="fas fa-expand"></i></button><span class="gallery-count" id="detailImageCount">1 / ${detailImages.length}</span>${detailImages.length>1?`<button class="gallery-btn gallery-prev" type="button" data-gallery-step="-1" aria-label="${esc(t('السابق'))}"><i class="fas fa-chevron-left"></i></button><button class="gallery-btn gallery-next" type="button" data-gallery-step="1" aria-label="${esc(t('التالي'))}"><i class="fas fa-chevron-right"></i></button>`:''}`:'<i class="fas fa-gamepad" aria-hidden="true"></i>'}</div>
  <div class="detail-thumbs">${detailImages.length>1?detailImages.map((image,i)=>`<button class="detail-thumb" type="button" data-image-index="${i}" aria-pressed="${i===0}" aria-label="${i+1}"><img src="${esc(image)}" alt="" loading="lazy"></button>`).join(''):''}</div>${detailImages.length>1?`<p class="store-note">${esc(t('اضغط على الصورة أو اسحب للتنقل بين الصور'))}</p>`:''}</div>
- <div class="detail-body"><span class="product-cat">${esc(t(cat||'حسابات ألعاب'))}</span><h2 id="detailTitle">${esc(p.name)}</h2><span class="price">$${esc(p.price)}</span>${discount?` <span class="old-price">$${esc(p.oldPrice)}</span>`:''}
+ <div class="detail-body"><span class="product-cat">${esc(t(cat||'حسابات ألعاب'))}</span><h2 id="detailTitle">${esc(p.name)}</h2><span class="price">$${esc(p.price)}</span><small>${esc(proEstimate(p.price))}</small>${discount?` <span class="old-price">$${esc(p.oldPrice)}</span>`:''}
  <div class="detail-facts"><div class="detail-fact"><small>${esc(t('الفئة'))}</small><strong>${esc(t(cat||'حسابات ألعاب'))}</strong></div><div class="detail-fact"><small>${esc(t('التوفر'))}</small><strong class="stock-pill ${available?'':'out'}">${esc(t(available?'متوفر':'غير متوفر'))}</strong></div></div>
  <div class="detail-buy-actions"><button class="store-action primary" id="detailAdd" type="button" ${available?'':'disabled'}><i class="fas fa-shopping-cart"></i> ${esc(t('إضافة للسلة'))}</button><button class="store-action detail-goto-cart" id="detailCart" type="button"><i class="fas fa-shopping-bag"></i> ${esc(t('عرض السلة'))}</button></div>
  <strong>${esc(t('الوصف'))}</strong><div class="detail-description">${esc(p.description||t('لا يوجد وصف إضافي'))}</div>
@@ -1406,7 +1406,7 @@ function paintProductDetails(id){
  <input id="shareFallback" class="share-fallback" type="text" readonly hidden aria-label="${esc(t('رابط الحساب'))}" style="width:100%;margin-top:10px;padding:9px;background:var(--dark);color:var(--white);border:1px solid var(--gray-light);border-radius:8px" dir="ltr">
  </div></div>
  ${related.length?`<section class="related-section"><h3>${esc(t('حسابات مشابهة'))}</h3><div class="related-list">${related.map(q=>`<button type="button" class="related-item" data-related="${esc(q._id)}"><span class="related-image">${productPhotos(q)[0]?`<img src="${esc(productPhotos(q)[0])}" alt="" loading="lazy">`:'<i class="fas fa-gamepad"></i>'}</span><span style="min-width:0"><strong>${esc(q.name)}</strong><small>${esc(formatMoney(q.price))}</small></span></button>`).join('')}</div></section>`:''}`;
- openModal('productDetailModal');rememberRecent(id);
+ openModal('productDetailModal');rememberRecent(id);proProductDetails(id);
 
 }
 document.getElementById('productDetailContent').addEventListener('click',e=>{
@@ -1581,7 +1581,7 @@ async function handleCheckout(e) {
     const payload={
       items:cart.map(i=>({id:i.id||i._id||i.productId,qty:i.qty})),
       customer:{name:form.fullName.value.trim(),phone:form.phone.value.trim(),email:form.email.value.trim()},
-      notes:form.notes.value.trim()
+      notes:form.notes.value.trim(),couponCode:form.couponCode.value.trim()||null
     };
     const attemptId=attemptFor('purchase',payload);
     const result=await requestJSON('/orders',{method:'POST',headers:{'Content-Type':'application/json',...authHeaders()},body:JSON.stringify({...payload,attemptId})});
@@ -1646,6 +1646,7 @@ async function refreshOrderStatuses(){
       }catch(e){if(e.status===404)updates.set(o.id,{...o,unavailable:true});else failed=true}
     }));
     if(key!==orderKey()||token!==getToken())return;
+    for(const [ref,updated] of updates){const old=myOrders.find(o=>o.id===ref);if(old&&old.status!==updated.status)showToast('تم تحديث حالة طلبك: '+(statusLabels[updated.status]||updated.status),'info')}
     myOrders=[...new Map([...myOrders.map(o=>[o.id,o]),...updates]).values()].sort((a,b)=>new Date(b.updatedAt||b.date)-new Date(a.updatedAt||a.date));
     saveStore(key,myOrders);renderMyOrders();
     sync.textContent=failed?t('تعذر تحديث بعض الطلبات. ستتم إعادة المحاولة تلقائياً.'):t('آخر تحديث:')+' '+new Date().toLocaleTimeString(language,{hour:'2-digit',minute:'2-digit'})+' '+t('• تحديث تلقائي كل 15 ثانية');
@@ -1666,7 +1667,7 @@ function renderMyOrders(){
       ${o.updatedAt?`<strong>${t('آخر تحديث:')}</strong> ${esc(new Date(o.updatedAt).toLocaleDateString(language==='en'?'en-GB':'ar-EG'))}<br>`:''}
       ${o.total!=null?`<strong>${t("الإجمالي:")}</strong> $${esc(o.total)}`:''}</div>
       <div style="color:var(--gray);font-size:14px">${o.type==='purchase'?(o.count!=null?t('عدد المنتجات:')+' '+esc(o.count):''):t('اللعبة:')+' '+esc(o.game||'')}</div>
-      <div class="order-message">${esc(t(msg))}</div></div>`;
+      <div class="order-message">${esc(t(msg))}</div>${o.type==='purchase'&&getToken()?`<button type="button" class="store-action" onclick="proOrderDetails('${esc(o.id)}')">ملخص الطلب</button>${outcome==='completed'?`<button type="button" class="store-action" onclick="proOrderDetails('${esc(o.id)}',true)">تقييم الحساب</button>`:''}`:''}</div>`;
   }).join('');
 }
 
@@ -1761,6 +1762,7 @@ async function handleLogin(e) {
       body: JSON.stringify({ email: form.email.value, password: form.password.value })
     });
     const data = await res.json();
+    if(data.otpRequired)throw Error('للدخول الإداري استخدم لوحة الأدمن.');
     if (res.ok && data.token) {
       setCustomer(data.user,data.token);restoreCustomer();
       closeModal('authModal');
@@ -1853,5 +1855,5 @@ async function installQorix(){
 }
 if('serviceWorker' in navigator&&location.protocol==='https:')window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
 </script>
-</body>
+<div class="modal-overlay" id="proPanel"><div class="modal-content"><button class="close-modal" onclick="closeModal('proPanel')">✕</button><h2></h2><div id="proPanelBody"></div></div></div><script src="/store-pro.js"></script></body>
 </html>

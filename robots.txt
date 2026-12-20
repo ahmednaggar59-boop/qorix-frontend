@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /admin.html
+Disallow: /reset.html
+Sitemap: https://qorix-dsx.pages.dev/sitemap.xml

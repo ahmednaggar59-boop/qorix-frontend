@@ -9,3 +9,11 @@
   Cache-Control: no-cache
 /admin.html
   Cache-Control: no-store
+  X-Robots-Tag: noindex, nofollow
+/reset.html
+  Cache-Control: no-store
+  X-Robots-Tag: noindex, nofollow
+/store-pro.js
+  Cache-Control: no-cache
+/admin-pro.js
+  Cache-Control: no-cache
