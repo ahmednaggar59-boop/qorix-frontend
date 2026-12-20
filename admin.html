@@ -133,6 +133,41 @@ td,th{overflow-wrap:anywhere}
 .form-group input,.form-group select,.form-group textarea{font-size:16px}
 .login-box{padding:25px}
 }
+
+/* Product gallery management */
+.image-field-note{font-size:12px;line-height:1.7;color:var(--gray);margin:7px 0}
+.product-image-section{border:1px solid var(--gray-light);background:var(--dark);border-radius:12px;padding:13px;margin:15px 0}
+.image-section-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:7px}
+.image-count-pill{color:var(--primary);font-size:12px;font-weight:700}
+.gallery-edit-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:9px;margin-top:11px}
+.gallery-edit-card{min-width:0;background:var(--card);border:1px solid var(--gray-light);border-radius:8px;overflow:hidden}
+.gallery-edit-card img{display:block;width:100%;height:85px;object-fit:contain;background:var(--dark)}
+.gallery-edit-controls{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:6px}
+.gallery-edit-controls button{min-width:0;min-height:32px;border:1px solid var(--gray-light);border-radius:6px;background:var(--dark);color:var(--white);cursor:pointer}
+.gallery-edit-controls button:disabled{opacity:.35;cursor:not-allowed}
+.gallery-edit-controls .delete-photo{color:var(--error)}
+.gallery-number{font-size:11px;color:var(--gray);display:block;text-align:center;padding:4px}
+.product-price-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.featured-control{display:flex;align-items:center;gap:9px;padding:10px;border:1px solid var(--gray-light);border-radius:8px;background:var(--dark);margin:10px 0}
+.featured-control input{width:18px;height:18px;accent-color:var(--primary)}
+@media(max-width:520px){.gallery-edit-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.product-price-row{gap:8px}.product-image-section{padding:10px}}
+
+[hidden]{display:none!important}
+.admin-tools{display:flex;align-items:center;gap:9px;flex-wrap:wrap;padding:12px 14px;margin-bottom:10px;border-bottom:1px solid var(--gray-light)}
+.admin-tools input,.admin-tools select{min-width:120px;max-width:100%;padding:10px 12px;background:var(--dark);color:var(--white);border:1px solid var(--gray-light);border-radius:8px;font-size:14px;min-height:42px}
+.admin-tools input{flex:1;min-width:170px}
+.admin-tools .tool-count{font-size:12px;color:var(--gray);margin-inline-start:auto}
+.admin-shortcuts{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:9px;margin-bottom:18px}
+.admin-shortcuts button{display:flex;flex-direction:column;gap:5px;text-align:start;background:var(--card);color:var(--white);border:1px solid var(--gray-light);border-radius:12px;padding:13px;cursor:pointer}
+.admin-shortcuts button:hover{border-color:var(--primary)}
+.admin-shortcuts button strong{color:var(--primary);font-size:21px}
+.admin-shortcuts button small{color:var(--gray);font-size:12px}
+.admin-header-actions{display:flex;gap:8px;align-items:center}
+.stock-warning{color:var(--warning);font-weight:700}.stock-good{color:var(--success);font-weight:700}.stock-out{color:var(--error);font-weight:700}
+.admin-product-table .product-admin-title{min-width:130px;overflow-wrap:anywhere}
+.admin-product-table .product-admin-actions{display:flex;gap:6px;flex-wrap:wrap}
+.admin-search-empty{padding:14px;text-align:center;color:var(--gray)}
+@media(max-width:600px){.admin-tools{gap:7px;padding:10px}.admin-tools input{font-size:16px;flex-basis:100%}.admin-tools select{flex:1;font-size:16px;min-width:100px}.admin-header-actions .user-chip{display:none}.admin-header-actions .btn{padding:8px 10px}.admin-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-product-table .product-admin-actions{min-width:130px;justify-content:flex-start}.admin-product-table thead{display:none}.admin-product-table,.admin-product-table tbody{display:block;width:100%;min-width:0}.admin-product-table tbody tr{display:grid;grid-template-columns:82px 1fr;gap:9px;border:1px solid var(--gray-light);border-radius:12px;background:var(--card);padding:12px;margin:10px 0}.admin-product-table td{display:block;padding:2px!important;border:0!important;min-width:0!important;overflow-wrap:anywhere}.admin-product-table td:first-child{grid-row:1/4}.admin-product-table td:first-child img{width:76px;height:76px;object-fit:contain}.admin-product-table td:nth-child(3){grid-column:2}.admin-product-table td:nth-child(4){grid-column:2}.admin-product-table td:nth-child(5){grid-column:2}.admin-product-table td:nth-child(6){grid-column:1/-1;border-top:1px solid var(--gray-light)!important;padding-top:9px!important}.admin-product-table td[colspan]{grid-column:1/-1}}
 </style>
 </head>
 <body>
@@ -167,7 +202,7 @@ td,th{overflow-wrap:anywhere}
     <div class="topbar">
       <button type="button" class="btn btn-outline admin-menu-button" id="adminMenuButton" aria-label="القائمة" aria-controls="sidebar" aria-expanded="false" onclick="toggleAdminMenu()"><span aria-hidden="true">☰</span></button>
       <h2 id="pageTitle">نظرة عامة</h2>
-      <div class="user-chip"><i class="fas fa-user-shield" style="color:var(--primary)"></i><span id="adminName">Admin</span></div>
+      <div class="admin-header-actions"><button id="adminRefresh" type="button" class="btn btn-sm btn-outline" onclick="refreshAdminData()" aria-label="تحديث البيانات"><i class="fas fa-sync-alt"></i> تحديث</button><div class="user-chip"><i class="fas fa-user-shield" style="color:var(--primary)"></i><span id="adminName">Admin</span></div></div>
     </div>
     <div id="tabContent"></div>
   </main>
@@ -183,7 +218,24 @@ td,th{overflow-wrap:anywhere}
 <script>
 const API='https://velora-backend-gz1i.onrender.com/api';
 let token=localStorage.getItem('qorix_admin_token')||null;
-let adminUser=null;
+let adminUser=null,activeAdminTab='dashboard';
+let adminProductView={search:'',stock:'',category:'',sort:''};
+function goAdminTab(tab){const el=[...document.querySelectorAll('.sidebar-nav li')].find(l=>l.getAttribute('onclick')?.startsWith("switchTab('"+tab+"'"));switchTab(tab,el)}
+function renderActiveAdminTab(){const handlers={dashboard:renderDashboard,orders:renderOrders,products:renderProducts,'sell-requests':renderSellRequests,categories:renderCategories,users:renderUsers,coupons:renderCoupons,messages:renderMessages,newsletter:renderNewsletter};(handlers[activeAdminTab]||renderDashboard)()}
+async function refreshAdminData(){const button=document.getElementById('adminRefresh');if(button.disabled)return;button.disabled=true;try{await loadAll()}catch(e){showToast(e.message,'error')}finally{button.disabled=false}}
+function adminFilterToolbar(statusOptions=[]){
+ return `<div class="admin-tools"><input id="adminTableSearch" type="search" placeholder="ابحث بالاسم أو الرقم أو النص..." aria-label="بحث في الجدول" oninput="filterAdminTable()">
+ ${statusOptions.length?`<select id="adminTableStatus" aria-label="تصفية الحالة" onchange="filterAdminTable()"><option value="">كل الحالات</option>${statusOptions.map(([key,label])=>`<option value="${esc(key)}">${esc(label)}</option>`).join('')}</select>`:''}<span class="tool-count" id="adminTableCount" aria-live="polite"></span></div>`;
+}
+function filterAdminTable(){
+ const query=document.getElementById('adminTableSearch')?.value.trim().toLowerCase()||'',status=document.getElementById('adminTableStatus')?.value||'';
+ const rows=[...document.querySelectorAll('#tabContent tbody tr[data-filter-row]')];let count=0;
+ rows.forEach(row=>{row.hidden=!(row.textContent.toLowerCase().includes(query)&&(!status||row.dataset.status===status));if(!row.hidden)count++});
+ const label=document.getElementById('adminTableCount');if(label)label.textContent=count+' / '+rows.length;
+}
+function copyAdminText(value){return navigator.clipboard?.writeText(value).then(()=>{showToast('تم النسخ')}).catch(()=>{window.prompt('انسخ الرابط أو الرقم',value)})||window.prompt('انسخ الرابط أو الرقم',value)}
+function shareAdminProduct(id){const url=new URL('https://qorix-dsx.pages.dev/');url.searchParams.set('account',id);url.hash='products';copyAdminText(url.href)}
+
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let allOrders=[],allProducts=[],allCategories=[],allUsers=[],allCoupons=[],allMessages=[],allSubscribers=[],allSellRequests=[];
 
@@ -236,9 +288,9 @@ async function handleLogin(e){
  }catch(err){adminLogout();showToast(err.message,'error')}
  finally{if(button)button.disabled=false;}
 }
-function adminLogout(){token=null;adminUser=null;allOrders=[];allProducts=[];allCategories=[];allUsers=[];allCoupons=[];allMessages=[];allSubscribers=[];allSellRequests=[];document.getElementById('tabContent').innerHTML='';closeModal();localStorage.removeItem('qorix_admin_token');localStorage.removeItem('qorix_admin_user');showLogin()}
+function adminLogout(){activeAdminTab='dashboard';adminProductView={search:'',stock:'',category:'',sort:''};token=null;adminUser=null;allOrders=[];allProducts=[];allCategories=[];allUsers=[];allCoupons=[];allMessages=[];allSubscribers=[];allSellRequests=[];document.getElementById('tabContent').innerHTML='';closeModal();localStorage.removeItem('qorix_admin_token');localStorage.removeItem('qorix_admin_user');showLogin()}
 function switchTab(tab,el){
-  toggleAdminMenu(false);
+  activeAdminTab=tab;toggleAdminMenu(false);
   document.querySelectorAll('.sidebar-nav li').forEach(l=>l.classList.remove('active'));
   if(el)el.classList.add('active');
   const t={dashboard:'نظرة عامة',orders:'طلبات الشراء',products:'الحسابات','sell-requests':'طلبات البيع',categories:'التصنيفات',users:'العملاء',coupons:'كوبونات الخصم',messages:'الرسائل',newsletter:'النشرة البريدية'};
@@ -270,13 +322,18 @@ async function loadAll(){
  if(messages)allMessages=messages.messages;
  if(newsletter)allSubscribers=newsletter.subscribers;
  if(sell)allSellRequests=sell.requests;
- renderDashboard();
+ renderActiveAdminTab();
  if(result.some(r=>r.status==='rejected'))document.getElementById('tabContent').insertAdjacentHTML('afterbegin','<div class="panel" style="padding:15px">تعذر تحميل بعض البيانات؛ الأرقام قد تكون غير مكتملة. <button class="btn btn-sm" onclick="loadAll()">إعادة المحاولة</button></div>');
 }
 // ===== DASHBOARD =====
 function renderDashboard(){
   const c=document.getElementById('tabContent');
-  c.innerHTML=`<div class="stats-grid">
+  c.innerHTML=`<div class="admin-shortcuts">
+   <button type="button" onclick="goAdminTab('orders')"><strong>${allOrders.filter(o=>o.status==='pending'||o.status==='processing').length}</strong><span>طلبات شراء تحتاج متابعة</span><small>عرض الطلبات</small></button>
+   <button type="button" onclick="goAdminTab('sell-requests')"><strong>${allSellRequests.filter(o=>!o.status||o.status==='pending').length}</strong><span>طلبات بيع قيد المراجعة</span><small>عرض الطلبات</small></button>
+   <button type="button" onclick="adminProductView.stock='out';goAdminTab('products')"><strong>${allProducts.filter(p=>Number(p.stock)===0).length}</strong><span>حسابات غير متوفرة</span><small>مراجعة المخزون</small></button>
+   <button type="button" onclick="goAdminTab('products');showProductForm()"><strong><i class="fas fa-plus"></i></strong><span>إضافة حساب جديد</span><small>رفع الصور وبيانات الحساب</small></button>
+  </div><div class="stats-grid">
     <div class="stat-card"><div class="stat-icon"><i class="fas fa-box"></i></div><div class="stat-value">${allOrders.length}</div><div class="stat-label">طلبات الشراء</div></div>
     <div class="stat-card"><div class="stat-icon"><i class="fas fa-money-bill"></i></div><div class="stat-value">$${allOrders.filter(o=>o.status!=='cancelled').reduce((s,o)=>s+(o.total||0),0).toFixed(2)}</div><div class="stat-label">قيمة الطلبات غير الملغاة</div></div>
     <div class="stat-card"><div class="stat-icon"><i class="fas fa-hand-holding-usd"></i></div><div class="stat-value">${allSellRequests.length}</div><div class="stat-label">طلبات البيع</div></div>
@@ -290,8 +347,9 @@ function renderDashboard(){
 function renderSellRequests(){
   const c=document.getElementById('tabContent');
   c.innerHTML=`<div class="panel"><div class="panel-header"><h3>💰 طلبات بيع الحسابات (${allSellRequests.length})</h3></div>
+  ${adminFilterToolbar([['pending','قيد المراجعة'],['approved','مقبول'],['rejected','مرفوض']])}
   <div class="table-wrap"><table><thead><tr><th>إجراءات</th><th>البائع</th><th>اللعبة</th><th>المستوى</th><th>السعر المطلوب</th><th>التفاصيل / الحالة</th><th>التاريخ</th></tr></thead>
-  <tbody>${allSellRequests.map(r=>`<tr>
+  <tbody>${allSellRequests.map(r=>`<tr data-filter-row data-status="${esc(r.status||'pending')}">
     <td><div class="order-actions">
       <button class="btn btn-sm btn-success" onclick="updateSellStatus('${esc(r._id)}','approved')"><i class="fas fa-check"></i> قبول</button>
       <button class="btn btn-sm btn-danger" onclick="updateSellStatus('${esc(r._id)}','rejected')"><i class="fas fa-times"></i> رفض</button>
@@ -303,7 +361,7 @@ function renderSellRequests(){
     <td><button class="btn btn-sm btn-outline" onclick="viewSellRequest('${esc(r._id)}')"><i class="fas fa-eye"></i> عرض التفاصيل</button> <small>${esc(statusLabels[r.status||'pending']||r.status)}</small></td>
     <td>${new Date(r.createdAt).toLocaleDateString('ar-EG')}</td>
 
-  </tr>`).join('')||'<tr><td colspan="7" style="text-align:center;color:var(--gray)">لا توجد طلبات بيع حالياً</td></tr>'}</tbody></table></div></div>`
+  </tr>`).join('')||'<tr><td colspan="7" style="text-align:center;color:var(--gray)">لا توجد طلبات بيع حالياً</td></tr>'}</tbody></table></div></div>`;filterAdminTable();
 }
 
 async function viewSellRequest(id){
@@ -340,6 +398,43 @@ async function updateSellStatus(id,status){
 
 // ===== PRODUCTS =====
 const productImageStates = new WeakMap();
+const MAX_DETAIL_IMAGES=9;
+function setImageFormBusy(form,busy){
+  for(const control of form.querySelectorAll('input[type="file"],button[type="submit"],[data-gallery-edit]'))control.disabled=busy;
+  if(!busy)refreshDetailGallery(form);
+}
+function refreshDetailGallery(form){
+  const target=form.querySelector('#productExtraPreview'),state=productImageStates.get(form);
+  if(!target||!state||!Array.isArray(state.extraImages))return;
+  const total=form.querySelector('#productPhotoCount'),status=form.querySelector('#productExtraStatus');
+  if(total)total.textContent=state.extraImages.length+' / '+MAX_DETAIL_IMAGES;
+  if(status&&!state.loading)status.textContent=state.extraImages.length?'الصور الداخلية جاهزة للحفظ. يمكنك ترتيبها أو حذفها.':'اختر صورة أو أكثر لعرض تفاصيل الحساب.';
+  target.innerHTML=state.extraImages.map((src,i)=>`<div class="gallery-edit-card"><img src="${esc(src)}" alt="صورة داخلية ${i+1}" loading="lazy"><span class="gallery-number">صورة ${i+1}</span><div class="gallery-edit-controls"><button type="button" data-gallery-edit data-move="-1" data-image-index="${i}" aria-label="تقديم الصورة" ${i===0?'disabled':''}>↑</button><button type="button" data-gallery-edit data-move="1" data-image-index="${i}" aria-label="تأخير الصورة" ${i===state.extraImages.length-1?'disabled':''}>↓</button><button type="button" class="delete-photo" data-gallery-edit data-remove="${i}" aria-label="حذف الصورة">✕</button></div></div>`).join('');
+  const picker=form.querySelector('#productExtraFile');if(picker)picker.disabled=state.loading||state.saving||state.extraImages.length>=MAX_DETAIL_IMAGES;
+}
+async function chooseExtraImages(event){
+  const input=event.target,form=input.form,state=productImageStates.get(form),files=[...input.files];
+  input.value='';
+  if(!state||state.loading||state.saving||!files.length)return;
+  if(state.extraImages.length+files.length>MAX_DETAIL_IMAGES){showToast('يمكنك رفع 9 صور داخلية كحد أقصى','error');return}
+  state.loading=true;setImageFormBusy(form,true);
+  const status=form.querySelector('#productExtraStatus');
+  try{
+    const results=[];
+    for(const file of files){status.textContent='جاري تجهيز الصورة '+(results.length+1)+' من '+files.length+'...';results.push(await prepareProductImage(file))}
+    if(!form.isConnected)return;
+    state.extraImages.push(...results);
+  }catch(err){if(form.isConnected)showToast(err.message||'تعذر قراءة إحدى الصور','error')}
+  finally{state.loading=false;if(form.isConnected)setImageFormBusy(form,false)}
+}
+function handleGalleryEdit(event){
+  const button=event.target.closest('[data-gallery-edit]');if(!button)return;
+  const form=button.closest('form'),state=productImageStates.get(form);if(!state||state.loading||state.saving)return;
+  if(button.dataset.remove!==undefined){const i=Number(button.dataset.remove);if(i>=0&&i<state.extraImages.length)state.extraImages.splice(i,1)}
+  else{const i=Number(button.dataset.imageIndex),j=i+Number(button.dataset.move);if(i>=0&&i<state.extraImages.length&&j>=0&&j<state.extraImages.length)[state.extraImages[i],state.extraImages[j]]=[state.extraImages[j],state.extraImages[i]]}
+  refreshDetailGallery(form);
+}
+
 async function prepareProductImage(file){
   if(!/^image\/(jpeg|png|webp|gif)$/.test(file.type))throw new Error('اختر صورة JPG أو PNG أو WebP أو GIF فقط');
   if(!file.size||file.size>15*1024*1024)throw new Error('حجم الصورة يجب ألا يتجاوز 15 ميجابايت');
@@ -378,7 +473,7 @@ async function chooseProductImage(event){
   if(!file||!state||state.loading||state.saving)return;
   const status=form.querySelector('#productImageStatus'),preview=form.querySelector('#productImagePreview'),button=form.querySelector('button[type=submit]');
   const previousStatus=status.textContent;
-  state.loading=true;button.disabled=true;input.disabled=true;status.textContent='جاري تجهيز الصورة...';
+  state.loading=true;setImageFormBusy(form,true);status.textContent='جاري تجهيز الصورة...';
   try{
     const result=await prepareProductImage(file);
     if(!form.isConnected)return;
@@ -388,30 +483,74 @@ async function chooseProductImage(event){
     status.textContent=previousStatus;
     if(form.isConnected)showToast(err.message||'تعذر قراءة الصورة','error');
   }finally{
-    state.loading=false;input.value='';input.disabled=false;button.disabled=false;
+    state.loading=false;input.value='';if(form.isConnected)setImageFormBusy(form,false);
   }
 }
+function adminFilteredProducts(){
+ let data=[...allProducts];const q=adminProductView.search.trim().toLowerCase();
+ if(q)data=data.filter(p=>[p.name,p.description,allCategories.find(c=>c._id===(p.categoryId?._id||p.categoryId))?.name].some(v=>String(v||'').toLowerCase().includes(q)));
+ if(adminProductView.category)data=data.filter(p=>(p.categoryId?._id||p.categoryId)===adminProductView.category);
+ if(adminProductView.stock==='out')data=data.filter(p=>Number(p.stock)<=0);
+ if(adminProductView.stock==='in')data=data.filter(p=>Number(p.stock)>0);
+ if(adminProductView.stock==='featured')data=data.filter(p=>p.featured);
+ if(adminProductView.sort==='price-low')data.sort((a,b)=>Number(a.price)-Number(b.price));
+ if(adminProductView.sort==='price-high')data.sort((a,b)=>Number(b.price)-Number(a.price));
+ if(adminProductView.sort==='name')data.sort((a,b)=>String(a.name).localeCompare(String(b.name),'ar'));
+ return data;
+}
+function updateAdminProductFilter(key,value){adminProductView[key]=value;paintAdminProducts()}
+function resetAdminProductFilters(){adminProductView={search:'',stock:'',category:'',sort:''};renderProducts()}
+function paintAdminProducts(){
+ const items=adminFilteredProducts(),body=document.getElementById('adminProductRows');if(!body)return;
+ document.getElementById('adminProductCount').textContent=items.length+' / '+allProducts.length;
+ body.innerHTML=items.map(p=>{const cat=allCategories.find(c=>c._id===(p.categoryId?._id||p.categoryId));const stock=Number(p.stock)||0;return `<tr><td><img src="${esc(p.images?.[0]||'')}" alt="" loading="lazy"><small style="display:block;color:var(--gray)">${p.images?.length||0} صور</small></td><td class="product-admin-title">${esc(p.name)}${p.featured?'<small style="display:block;color:var(--primary)">مميز</small>':''}</td><td style="color:var(--primary);font-weight:700">$${esc(p.price)}${p.oldPrice>p.price?`<small style="display:block;text-decoration:line-through;color:var(--gray)">$${esc(p.oldPrice)}</small>`:''}</td><td>${esc(cat?.name||'-')}</td><td class="${stock<=0?'stock-out':'stock-good'}">المخزون: ${esc(stock)}</td><td><div class="product-admin-actions"><button type="button" class="btn btn-sm btn-outline" onclick="showProductForm('${esc(p._id)}')" aria-label="تعديل الحساب"><i class="fas fa-edit"></i></button><button type="button" class="btn btn-sm btn-outline" onclick="shareAdminProduct('${esc(p._id)}')" aria-label="نسخ رابط الحساب"><i class="fas fa-link"></i></button><button type="button" class="btn btn-sm btn-danger" onclick="deleteItem('/products/${esc(p._id)}','products')" aria-label="حذف الحساب"><i class="fas fa-trash"></i></button></div></td></tr>`}).join('')||'<tr><td colspan="6" style="text-align:center;color:var(--gray)">لا توجد حسابات مطابقة</td></tr>';
+}
 function renderProducts(){
-  const c=document.getElementById('tabContent');
-  c.innerHTML=`<div class="panel"><div class="panel-header"><h3>🎮 الحسابات (${allProducts.length})</h3><button class="btn btn-sm" onclick="showProductForm()"><i class="fas fa-plus"></i> إضافة</button></div>
-  <div class="table-wrap"><table><thead><tr><th>الصورة</th><th>الاسم</th><th>السعر</th><th>التصنيف</th><th>إجراءات</th></tr></thead>
-  <tbody>${allProducts.map(p=>{const cat=allCategories.find(c=>c._id===(p.categoryId?._id||p.categoryId));return`<tr><td><img src="${esc(p.images?.[0]||'')}"></td><td>${esc(p.name)}</td><td style="color:var(--primary);font-weight:700">$${esc(p.price)}</td><td>${esc(cat?.name||'-')}</td><td><button class="btn btn-sm btn-outline" onclick="showProductForm('${esc(p._id)}')"><i class="fas fa-edit"></i></button> <button class="btn btn-sm btn-danger" onclick="deleteItem('/products/${esc(p._id)}','products')"><i class="fas fa-trash"></i></button></td></tr>`}).join('')||'<tr><td colspan="5" style="text-align:center;color:var(--gray)">لا توجد حسابات</td></tr>'}</tbody></table></div></div>`
+ const c=document.getElementById('tabContent');
+ c.innerHTML=`<div class="panel"><div class="panel-header"><h3>🎮 الحسابات (${allProducts.length})</h3><button type="button" class="btn btn-sm" onclick="showProductForm()"><i class="fas fa-plus"></i> إضافة</button></div>
+ <div class="admin-tools"><input type="search" aria-label="بحث الحسابات" placeholder="ابحث باسم الحساب أو اللعبة..." value="${esc(adminProductView.search)}" oninput="updateAdminProductFilter('search',this.value)">
+ <select aria-label="المخزون" onchange="updateAdminProductFilter('stock',this.value)"><option value="">كل الحسابات</option><option value="in" ${adminProductView.stock==='in'?'selected':''}>متوفر</option><option value="out" ${adminProductView.stock==='out'?'selected':''}>غير متوفر</option><option value="featured" ${adminProductView.stock==='featured'?'selected':''}>مميز</option></select>
+ <select aria-label="التصنيف" onchange="updateAdminProductFilter('category',this.value)"><option value="">كل الألعاب</option>${allCategories.map(c=>`<option value="${esc(c._id)}" ${adminProductView.category===c._id?'selected':''}>${esc(c.name)}</option>`).join('')}</select>
+ <select aria-label="الترتيب" onchange="updateAdminProductFilter('sort',this.value)"><option value="">الترتيب</option><option value="price-low" ${adminProductView.sort==='price-low'?'selected':''}>السعر الأقل</option><option value="price-high" ${adminProductView.sort==='price-high'?'selected':''}>السعر الأعلى</option><option value="name" ${adminProductView.sort==='name'?'selected':''}>الاسم</option></select>
+ <button type="button" class="btn btn-sm btn-outline" onclick="resetAdminProductFilters()">مسح الفلاتر</button><button type="button" class="btn btn-sm btn-outline" onclick="exportAdminProducts()"><i class="fas fa-download"></i> CSV</button><span class="tool-count" id="adminProductCount"></span></div>
+ <div class="table-wrap"><table class="admin-product-table"><thead><tr><th>الصورة</th><th>الاسم</th><th>السعر</th><th>التصنيف</th><th>المخزون</th><th>إجراءات</th></tr></thead><tbody id="adminProductRows"></tbody></table></div></div>`;
+ paintAdminProducts();
+}
+function exportAdminProducts(){
+ // Export only catalog metadata; no customer information, no credentials.
+ const csvCell=v=>{let a=String(v??'');if(/^[\t\r\n ]*[=+\-@]/.test(a))a="'"+a;return '"'+a.replace(/"/g,'""')+'"';};
+ const rows=[['الاسم','التصنيف','السعر الحالي','السعر السابق','المخزون','مميز','عدد الصور'],...adminFilteredProducts().map(p=>[p.name,allCategories.find(c=>c._id===(p.categoryId?._id||p.categoryId))?.name||'',p.price,p.oldPrice||'',p.stock,p.featured?'نعم':'لا',p.images?.length||0])];
+ const csv='﻿'+rows.map(row=>row.map(csvCell).join(',')).join('\r\n');
+ const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download='QORIX-catalog.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
 async function showProductForm(id=null){
-  const m=document.getElementById('modalContent');let p={name:'',price:0,oldPrice:0,description:'',categoryId:'',badge:'',stock:999,images:['']};
+  const m=document.getElementById('modalContent');let p={name:'',price:0,oldPrice:0,description:'',categoryId:'',badge:'',stock:1,images:[''],featured:false};
   if(id){const prod=allProducts.find(x=>x._id===id);if(prod)p={...prod}}
   m.innerHTML=`<div class="modal-header"><h2>${id?'تعديل':'إضافة'} حساب</h2><button class="close-btn" onclick="closeModal()">✕</button></div>
   <form onsubmit="saveProduct(event,'${id||''}')">
   <div class="form-group"><label>الاسم *</label><input type="text" name="name" value="${esc(p.name)}" required></div>
-  <div class="form-group"><label>السعر *</label><input type="number" name="price" value="${esc(p.price)}" required min="0" step="0.01"></div>
-  <div class="form-group"><label>الوصف *</label><textarea name="description" required minlength="10">${esc(p.description||'')}</textarea></div><div class="form-group"><label>المخزون *</label><input type="number" name="stock" min="0" step="1" required value="${esc(p.stock??0)}"></div><div class="form-group product-image-field"><label for="productImageFile">صورة الحساب *</label>
+  <div class="product-price-row"><div class="form-group"><label>السعر الحالي ($) *</label><input type="number" name="price" value="${esc(p.price)}" required min="0" step="0.01"></div><div class="form-group"><label>السعر السابق ($)</label><input type="number" name="oldPrice" value="${p.oldPrice>0?esc(p.oldPrice):''}" min="0" step="0.01" placeholder="اختياري"></div></div>
+  <p class="image-field-note">اكتب السعر السابق الحقيقي فقط إذا كان الحساب مخفضاً.</p>
+  <div class="form-group"><label>الوصف *</label><textarea name="description" required minlength="10">${esc(p.description||'')}</textarea></div><div class="form-group"><label>المخزون *</label><input type="number" name="stock" min="0" step="1" required value="${esc(p.stock??0)}"></div><div class="product-image-section">
+  <div class="image-section-heading"><strong>الصورة الخارجية (الغلاف) *</strong></div>
+  <p class="image-field-note">تظهر هذه الصورة وحدها على بطاقة الحساب، وتكون الصورة الأولى داخل المعرض.</p>
+  <div class="form-group product-image-field"><label for="productImageFile">اختر صورة الغلاف</label>
   <input type="file" id="productImageFile" accept="image/jpeg,image/png,image/webp,image/gif" onchange="chooseProductImage(event)" aria-describedby="productImageStatus">
   <small id="productImageStatus" role="status" style="display:block;color:var(--gray);margin-top:8px">${p.images?.[0]?'الصورة الحالية محفوظة. اختر صورة جديدة لتغييرها.':'اختر صورة من جهازك (JPG أو PNG أو WebP أو GIF)'}</small>
-  <img id="productImagePreview" class="product-image-preview" alt="معاينة صورة الحساب" ${p.images?.[0]?'src="'+esc(p.images[0])+'"':'hidden'}>
+  <img id="productImagePreview" class="product-image-preview" alt="معاينة صورة الغلاف" ${p.images?.[0]?'src="'+esc(p.images[0])+'"':'hidden'}>
+  </div></div>
+  <div class="product-image-section">
+    <div class="image-section-heading"><strong>الصور الداخلية (تفاصيل الحساب)</strong><span id="productPhotoCount" class="image-count-pill"></span></div>
+    <p class="image-field-note">أضف حتى 9 صور إضافية. تظهر عند فتح تفاصيل الحساب فقط. الغلاف + 3 صور داخلية = 4 صور للعميل.</p>
+    <div class="form-group product-image-field"><label for="productExtraFile">اختر صور التفاصيل</label>
+    <input type="file" id="productExtraFile" accept="image/jpeg,image/png,image/webp,image/gif" multiple onchange="chooseExtraImages(event)" aria-describedby="productExtraStatus">
+    <small id="productExtraStatus" role="status" class="image-field-note"></small></div>
+    <div id="productExtraPreview" class="gallery-edit-grid" onclick="handleGalleryEdit(event)"></div>
   </div>
+  <label class="featured-control"><input type="checkbox" name="featured" ${p.featured?'checked':''}> إظهار الحساب ضمن الاختيارات المميزة في الرئيسية</label>
   <div class="form-group"><label>التصنيف</label><select name="categoryId" required><option value="">-- اختر --</option>${allCategories.map(c=>`<option value="${esc(c._id)}" ${(p.categoryId?._id||p.categoryId)===c._id?'selected':''}>${esc(c.name)}</option>`).join('')}</select></div>
   <button type="submit" class="btn" style="width:100%">${id?'حفظ':'إضافة'}</button>
-  </form>`;productImageStates.set(m.querySelector('form'),{image:p.images?.[0]||'',extraImages:(p.images||[]).slice(1),loading:false,saving:false});document.getElementById('modal').classList.add('active')
+  </form>`;const form=m.querySelector('form');productImageStates.set(form,{image:p.images?.[0]||'',extraImages:(p.images||[]).slice(1).filter(x=>typeof x==='string'&&x),loading:false,saving:false});refreshDetailGallery(form);document.getElementById('modal').classList.add('active')
 }
 async function saveProduct(e,id){
   e.preventDefault();
@@ -419,14 +558,16 @@ async function saveProduct(e,id){
   if(!state||state.loading||state.saving)return;
   if(!state.image){showToast('اختر صورة الحساب من جهازك أولاً','error');return}
   const fd=new FormData(form),button=form.querySelector('button[type=submit]'),input=form.querySelector('#productImageFile'),originalText=button.textContent;
-  const data={name:fd.get('name'),price:parseFloat(fd.get('price')),images:[state.image,...state.extraImages],description:fd.get('description'),stock:Number(fd.get('stock')),categoryId:fd.get('categoryId')||undefined};
-  state.saving=true;button.disabled=true;input.disabled=true;button.textContent='جاري الحفظ...';
+  const data={name:fd.get('name'),price:parseFloat(fd.get('price')),oldPrice:Number(fd.get('oldPrice')||0),featured:fd.has('featured'),images:[state.image,...state.extraImages],description:fd.get('description'),stock:Number(fd.get('stock')),categoryId:fd.get('categoryId')||undefined};
+  if(data.oldPrice>0&&data.oldPrice<=data.price){showToast('السعر السابق يجب أن يكون أعلى من السعر الحالي أو اتركه فارغاً','error');return}
+  if(JSON.stringify(data).length>15*1024*1024){showToast('حجم الصور كبير. قلّل عدد الصور أو حجمها','error');return}
+  state.saving=true;setImageFormBusy(form,true);button.textContent='جاري الحفظ...';
   try{
     if(id){await api('/products/'+id,{method:'PUT',body:JSON.stringify(data)});showToast('تم التحديث')}
     else{await api('/products',{method:'POST',body:JSON.stringify(data)});showToast('تمت الإضافة')}
     if(form.isConnected)closeModal();await loadAll();renderProducts();
   }catch(err){showToast(err.message,'error')}
-  finally{state.saving=false;button.disabled=false;input.disabled=false;button.textContent=originalText}
+  finally{state.saving=false;button.textContent=originalText;if(form.isConnected)setImageFormBusy(form,false)}
 }
 
 // ===== CATEGORIES =====
@@ -434,13 +575,14 @@ function renderCategories(){
   const c=document.getElementById('tabContent');
   c.innerHTML=`<div class="panel"><div class="panel-header"><h3>🏷️ التصنيفات (${allCategories.length})</h3><button class="btn btn-sm" onclick="showCategoryForm()"><i class="fas fa-plus"></i> إضافة</button></div><div class="table-wrap"><table><thead><tr><th>صورة اللعبة</th><th>الاسم</th><th>Slug</th><th>إجراءات</th></tr></thead><tbody>${allCategories.map(cat=>`<tr><td>${cat.image?`<img src="${esc(cat.image)}" alt="${esc(cat.name)}" loading="lazy">`:'—'}</td><td>${esc(cat.name)}</td><td style="font-family:monospace;color:var(--primary)">${esc(cat.slug||'-')}</td><td><button class="btn btn-sm btn-outline" onclick="showCategoryForm('${esc(cat._id)}')">تعديل</button> <button class="btn btn-sm btn-danger" onclick="deleteItem('/categories/${esc(cat._id)}','categories')"><i class="fas fa-trash"></i></button></td></tr>`).join('')||'<tr><td colspan="4" style="text-align:center;color:var(--gray)">لا توجد تصنيفات</td></tr>'}</tbody></table></div></div>`;
 }
+function suggestCategorySlug(form){const slug=form.elements.slug;if(slug.dataset.manual==='true')return;const v=form.elements.name.value.trim().toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');if(v)slug.value=v}
 async function showCategoryForm(id=null){
   const m=document.getElementById('modalContent'),existing=id?allCategories.find(c=>c._id===id):null;
   const cat=existing||{name:'',slug:'',image:''};
   m.innerHTML=`<div class="modal-header"><h2>${id?'تعديل':'إضافة'} تصنيف</h2><button type="button" class="close-btn" onclick="closeModal()">✕</button></div>
   <form onsubmit="saveCategory(event,'${id||''}')">
-  <div class="form-group"><label>الاسم *</label><input type="text" name="name" value="${esc(cat.name)}" required></div>
-  <div class="form-group"><label>Slug *</label><input type="text" name="slug" value="${esc(cat.slug||'')}" required></div>
+  <div class="form-group"><label>الاسم *</label><input type="text" name="name" value="${esc(cat.name)}" required oninput="suggestCategorySlug(this.form)"></div>
+  <div class="form-group"><label>Slug *</label><input type="text" name="slug" value="${esc(cat.slug||'')}" required oninput="this.dataset.manual='true'"></div>
   <div class="form-group product-image-field">
     <label for="productImageFile">صورة اللعبة *</label>
     <input type="file" id="productImageFile" accept="image/jpeg,image/png,image/webp,image/gif" onchange="chooseProductImage(event)" aria-describedby="productImageStatus">
@@ -449,7 +591,7 @@ async function showCategoryForm(id=null){
   </div>
   <button type="submit" class="btn" style="width:100%">${id?'حفظ':'إضافة'}</button>
   </form>`;
-  productImageStates.set(m.querySelector('form'),{image:cat.image||'',loading:false,saving:false});
+  const form=m.querySelector('form');if(existing)form.elements.slug.dataset.manual='true';productImageStates.set(form,{image:cat.image||'',loading:false,saving:false});
   document.getElementById('modal').classList.add('active');
 }
 async function saveCategory(e,id){
@@ -488,9 +630,9 @@ function renderNewsletter(){const c=document.getElementById('tabContent');c.inne
 const statusLabels={pending:'قيد الانتظار',processing:'جاري التنفيذ',completed:'مكتمل',delivered:'تم التسليم',cancelled:'ملغي',approved:'مقبول',rejected:'مرفوض'};
 function renderOrders(){
  const c=document.getElementById('tabContent');
- c.innerHTML=`<div class="panel"><div class="panel-header"><h3>📦 جميع الطلبات</h3></div><div class="table-wrap"><table class="orders-table"><colgroup>${'<col>'.repeat(7)}</colgroup><thead><tr><th>إجراءات</th><th>الحالة</th><th>الرقم</th><th>العميل</th><th>الهاتف</th><th>الإجمالي</th><th>التاريخ</th></tr></thead><tbody>${allOrders.map(o=>`<tr>
+ c.innerHTML=`<div class="panel"><div class="panel-header"><h3>📦 جميع الطلبات</h3></div>${adminFilterToolbar([['pending','قيد الانتظار'],['processing','جاري التنفيذ'],['completed','مكتمل'],['cancelled','ملغي']])}<div class="table-wrap"><table class="orders-table"><colgroup>${'<col>'.repeat(7)}</colgroup><thead><tr><th>إجراءات</th><th>الحالة</th><th>الرقم</th><th>العميل</th><th>الهاتف</th><th>الإجمالي</th><th>التاريخ</th></tr></thead><tbody>${allOrders.map(o=>`<tr data-filter-row data-status="${esc(o.status)}">
  <td data-label="إجراءات"><div class="order-actions"><button class="btn btn-sm btn-outline" onclick="viewOrder('${esc(o._id)}')">التفاصيل</button><button class="btn btn-sm btn-danger" onclick="deleteItem('/orders/admin/orders/${esc(o._id)}','orders')">حذف</button><select aria-label="تغيير حالة الطلب" onchange="updateOrderStatus('${esc(o._id)}',this.value)">${[...new Set(['pending','processing','completed','cancelled',o.status].filter(Boolean))].map(st=>`<option value="${esc(st)}" ${o.status===st?'selected':''}>${esc(statusLabels[st]||st)}</option>`).join('')}</select></div></td>
- <td data-label="الحالة"><span class="status-badge status-${esc(o.status)}">${esc(statusLabels[o.status]||o.status)}</span></td><td data-label="الرقم" class="order-id">${esc(o.orderId)}</td><td data-label="العميل">${esc(o.customer?.name||'-')}</td><td data-label="الهاتف">${esc(o.customer?.phone||'-')}</td><td data-label="الإجمالي">$${esc(o.total)}</td><td data-label="التاريخ">${new Date(o.createdAt).toLocaleDateString('ar-EG')}</td></tr>`).join('')||'<tr><td colspan="7" style="text-align:center;color:var(--gray)">لا توجد طلبات</td></tr>'}</tbody></table></div></div>`;
+ <td data-label="الحالة"><span class="status-badge status-${esc(o.status)}">${esc(statusLabels[o.status]||o.status)}</span></td><td data-label="الرقم" class="order-id">${esc(o.orderId)}</td><td data-label="العميل">${esc(o.customer?.name||'-')}</td><td data-label="الهاتف">${esc(o.customer?.phone||'-')}</td><td data-label="الإجمالي">$${esc(o.total)}</td><td data-label="التاريخ">${new Date(o.createdAt).toLocaleDateString('ar-EG')}</td></tr>`).join('')||'<tr><td colspan="7" style="text-align:center;color:var(--gray)">لا توجد طلبات</td></tr>'}</tbody></table></div></div>`;filterAdminTable();
 }
 
 async function updateOrderStatus(id,status){
