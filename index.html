@@ -607,6 +607,11 @@ html[data-theme="light"] .service-hero{background:linear-gradient(135deg,#f2e7ce
 .mobile-dock button{font-size:10px}
 }
 
+
+.customer-order-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;background:var(--card);border:1px solid var(--gray-light);padding:7px;border-radius:16px;margin-bottom:11px}
+.customer-order-tabs a{display:flex;gap:9px;align-items:center;justify-content:center;min-width:0;padding:14px 10px;border-radius:10px;font-weight:700;color:var(--gray);font-size:14px;border:1px solid transparent;min-height:48px}
+.customer-order-tabs a[aria-current="page"]{background:var(--dark);border-color:var(--primary);color:var(--primary)}.customer-order-tabs a b{font-size:11px;background:var(--gray-light);border-radius:20px;min-width:22px;text-align:center;padding:3px 5px;color:var(--white);flex:none}.customer-order-tabs a[aria-current="page"] b{background:var(--primary);color:var(--dark)}.customer-order-tabs a i{flex:none}.customer-order-intro{color:var(--gray);font-size:14px;margin-bottom:15px}.customer-history-tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:18px 0 12px}.customer-history-tools input,.customer-history-tools select{padding:10px 12px;color:var(--white);background:var(--card);border:1px solid var(--gray-light);border-radius:10px;min-width:0;max-width:100%;min-height:44px;font-size:16px}.customer-history-tools input{flex:1 1 220px}.customer-history-tools select{flex:1 1 125px}.customer-history-tools span{color:var(--gray);font-size:12px}.status-page .section-title{margin-bottom:20px}
+@media(max-width:600px){.customer-order-tabs a{font-size:12px;padding:11px 6px;gap:5px}.customer-order-tabs a b{min-width:19px;font-size:10px}.customer-order-tabs a span{min-width:0;overflow-wrap:normal}.customer-order-intro{font-size:13px}.customer-history-tools input{flex:1 1 100%}.customer-history-tools select{flex:1 1 120px}.customer-history-tools span{flex:0 0 100%;text-align:end}.status-page .section-title{margin:25px 0 18px}}
 </style>
 </head>
 <body>
@@ -878,12 +883,23 @@ html[data-theme="light"] .service-hero{background:linear-gradient(135deg,#f2e7ce
 
 <!-- صفحة حالة الطلبات (NEW) -->
 <section class="status-page" id="statusPage">
-  <h2 class="section-title">📦 حالة طلباتي</h2>
+  <h2 class="section-title" id="ordersPageHeading">طلباتي</h2>
+  <div class="customer-order-tabs" aria-label="أقسام الطلبات">
+    <a href="#orders" id="activeOrdersTab" aria-current="page" onclick="showOrderHistory(event,false)"><i class="fas fa-clock"></i><span>الطلبات النشطة</span><b id="activeOrdersCount">0</b></a>
+    <a href="#orders-ended" id="endedOrdersTab" onclick="showOrderHistory(event,true)"><i class="fas fa-archive"></i><span>الطلبات المنتهية</span><b id="endedOrdersCount">0</b></a>
+  </div>
+  <p id="orderHistoryIntro" class="customer-order-intro"></p>
   <div class="quick-track-row"><p id="ordersSync" role="status" style="color:var(--gray);font-size:13px"></p><button type="button" class="store-action" onclick="refreshOrderStatuses()"><i class="fas fa-sync-alt"></i> تحديث الطلبات</button></div>
   <div class="order-tracker">
   <h3>تتبع طلب برقم مرجعي</h3><p>يمكنك التحقق من حالة طلب شراء أو بيع حتى من جهاز آخر.</p>
   <form class="order-track-form" onsubmit="trackReference(event)"><input id="trackReferenceInput" type="text" required maxlength="80" dir="ltr" placeholder="QX-… / SELL-…" aria-label="رقم الطلب المرجعي"><button type="submit" class="store-action primary">تتبع الطلب</button></form>
   <div id="trackReferenceResult" class="order-track-result" role="status"></div>
+</div>
+<div class="customer-history-tools">
+  <input type="search" id="orderHistorySearch" placeholder="ابحث برقم الطلب أو اللعبة" aria-label="بحث الطلبات" oninput="renderMyOrders()">
+  <select id="orderHistoryType" aria-label="نوع الطلب" onchange="renderMyOrders()"><option value="">كل الطلبات</option><option value="purchase">شراء حساب</option><option value="sell">بيع حساب</option></select>
+  <select id="orderHistoryStatus" aria-label="حالة الطلب" onchange="renderMyOrders()"></select>
+  <span id="orderHistoryCount" role="status"></span>
 </div>
 <div id="ordersList">
     <!-- الطلبات هتظهر هنا -->
@@ -1027,6 +1043,7 @@ Object.assign(translations,{
 });
 Object.assign(translations,{"أهلاً بك في QORIX":"Welcome to QORIX","اكتشف الحسابات، واحفظ المفضلة، وتابع طلبك من مكان واحد.":"Discover accounts, save favorites and track your orders in one place.","تصفح الحسابات المتاحة":"Browse available accounts","تابع طلبك بسهولة":"Track your order easily","اختيارات مميزة":"Featured picks","عليه خصم":"On sale","عرض الشبكة":"Grid view","عرض القائمة":"List view","عرض المزيد":"Show more","حسابات مشابهة":"Similar accounts","عرض السلة":"View cart","اضغط على الصورة أو اسحب للتنقل بين الصور":"Tap or swipe to navigate the photos","صور":"photos","تحديث الطلبات":"Refresh orders","نسخ رقم الطلب":"Copy reference","تم نسخ رقم الطلب":"Reference copied","نوع الحساب":"Account","الصور المتاحة":"Available photos","اختيار اللعبة":"Browse game","عرض الحساب":"View account","عرض":"Showing","من":"of"});
 Object.assign(translations,{"اتصال":"Call","العودة للرئيسية": "Back to home", "مع QORIX": "with QORIX", "أرسل تفاصيل حسابك وصوره للمراجعة، وتابع طلبك من مكان واحد.": "Submit your account details and photos for review, and track your request in one place.", "ابدأ طلب البيع": "Start selling request", "أدخل تفاصيل الحساب": "Enter account details", "اللعبة والسعر والوصف والصور": "Game, price, description and photos", "أرسل الطلب للمراجعة": "Submit for review", "يراجع فريق المتجر المعلومات": "The store team reviews the information", "تابع حالة طلبك": "Track your request", "احتفظ بالرقم المرجعي بعد الإرسال": "Keep your reference number after submission", "طلب بيع حساب": "Account sale request", "الحقول بعلامة * مطلوبة.": "Fields marked * are required.", "اكتمال البيانات": "Form completion", "بيانات الحساب": "Account details", "اختر اللعبة أو اكتب اسمها": "Choose or enter a game", "مثلاً: المستوى 70": "Example: level 70", "اكتب السعر المطلوب بالدولار الأمريكي.": "Enter your asking price in US dollars.", "اكتب الرتبة والعناصر والمميزات النادرة...": "Describe the rank, items and rare features...", "اذكر المعلومات التي تساعد في تقييم الحساب.": "Include details useful for reviewing the account.", "أضف حتى 5 صور واضحة تظهر تفاصيل الحساب. الصور اختيارية.": "Add up to 5 clear account photos. Photos are optional.", "اختر الصور من جهازك": "Choose photos from your device", "رفع صور الحساب": "Upload account photos", "بيانات التواصل": "Contact details", "لا ترسل كلمات المرور أو رموز التحقق أو معلومات الدخول في الوصف أو الصور.": "Do not share passwords, verification codes or login information in descriptions or photos.", "ملخص طلب البيع": "Sale request summary", "اللعبة": "Game", "المستوى": "Level", "السعر المطلوب": "Asking price", "الصور": "Photos", "إرسال الطلب لا يعني قبول الحساب أو إتمام البيع.": "Submitting a request does not mean your account is accepted or sold.", "قبل إرسال الطلب": "Before submitting", "تأكد من ملكيتك للحساب والسماح بنقله وفق شروط اللعبة.": "Confirm you own the account and transfers are allowed under the game's terms.", "اكتب وصفاً دقيقاً وصوراً حقيقية.": "Provide an accurate description and genuine photos.", "راجع رقم التواصل والسعر.": "Check your contact number and price.", "أسئلة البيع الشائعة": "Selling FAQs", "ماذا يحدث بعد الإرسال؟": "What happens after submission?", "يصل طلبك إلى إدارة المتجر للمراجعة. سيظهر رقم مرجعي لمتابعة الطلب.": "The store team receives your request for review. A reference number will appear for tracking.", "هل يمكنني إضافة أكثر من صورة؟": "Can I add more than one photo?", "نعم، يمكنك إضافة خمس صور وحذف أي صورة قبل الإرسال.": "Yes, add up to five photos and remove any before submission.", "هل يمكنني تعديل الطلب بعد إرساله؟": "Can I edit my submitted request?", "تواصل مع الدعم وأرسل الرقم المرجعي لطلبك.": "Contact support with your request reference.", "متابعة طلباتي": "Track my requests", "تواصل": "Contact", "معنا": "us", "اختر قناة التواصل المناسبة لك، أو اعثر على إجابة لسؤالك.": "Choose a contact channel or find an answer to your question.", "ابدأ محادثة واتساب": "Start WhatsApp chat", "للاستفسارات ومتابعة الطلبات": "Questions and order updates", "فتح واتساب": "Open WhatsApp", "نسخ الرقم": "Copy number", "إنستغرام": "Instagram", "تابع أخبار المتجر وتواصل معنا": "Follow store news and get in touch", "زيارة الحساب": "Visit profile", "أرسل استفسارك عبر البريد": "Send your enquiry by email", "إرسال بريد": "Send email", "كيف نقدر نساعدك؟": "How can we help?", "جهّز رسالتك ثم افتح واتساب لإرسالها بنفسك.": "Prepare your message, then open WhatsApp to send it yourself.", "موضوع الاستفسار": "Enquiry topic", "استفسار عام": "General enquiry", "متابعة طلب": "Track an order", "بيع حساب": "Sell an account", "استفسار عن حساب معروض": "Question about a listing", "مشكلة في الطلب": "Order issue", "رقم الطلب (اختياري)": "Order reference (optional)", "رسالتك *": "Your message *", "اكتب استفسارك هنا...": "Write your enquiry here...", "لا تشارك كلمات المرور أو رموز التحقق عبر أي قناة تواصل.": "Never share passwords or verification codes through any contact channel.", "فتح الرسالة في واتساب": "Open message in WhatsApp", "خدمات سريعة": "Quick services", "الأسئلة الشائعة": "FAQs", "أين أجد رقم طلبي؟": "Where is my order number?", "يظهر الرقم المرجعي بعد إرسال الطلب، وفي صفحة حالة الطلبات.": "Your reference appears after submission and on the order status page.", "كيف أعرف طرق الدفع والتسليم؟": "How do I find payment and delivery methods?", "تواصل مع فريق المتجر لتأكيد الطريقة والتفاصيل قبل إتمام الطلب.": "Contact the store team to confirm the method and details before completing an order.", "كيف أتأكد من حسابات التواصل الرسمية؟": "How do I confirm the official contact channels?", "استخدم الروابط الموجودة في هذه الصفحة للتواصل مع المتجر.": "Use the links on this page to contact the store.", "صورة الحساب": "Account photo", "حذف الصورة": "Remove photo", "تم النسخ": "Copied", "انسخ معلومات التواصل": "Copy contact information", "اكتب رسالتك أولاً": "Write your message first", "مرحباً QORIX،": "Hello QORIX,", "جاري تجهيز الصور...": "Preparing photos..."});
+Object.assign(translations,{"طلباتي": "My orders", "الطلبات النشطة": "Active orders", "الطلبات المنتهية": "Closed orders", "أقسام الطلبات": "Order sections", "بحث الطلبات": "Search orders", "ابحث برقم الطلب أو اللعبة": "Search by reference or game", "نوع الطلب": "Order type", "كل الطلبات": "All orders", "حالة الطلب": "Order status", "كل النتائج": "All outcomes", "جاري التنفيذ": "In progress", "تم التسليم": "Delivered", "مرفوض / ملغي": "Rejected / cancelled", "هنا سجل طلباتك التي تم تسليمها أو لم تتم الموافقة عليها.": "Your delivered, rejected or cancelled orders are saved here.", "تابع أحدث حالة لطلبات الشراء والبيع الجارية.": "Follow your ongoing purchase and sale requests.", "تم تسليم طلب بيع حسابك وإتمامه. شكراً لاختيارك QORIX!": "Your account sale was completed. Thank you for choosing QORIX!", "لا توجد طلبات مطابقة": "No matching orders", "لا توجد طلبات منتهية بعد": "No closed orders yet", "لا توجد طلبات نشطة حالياً": "No active orders right now"});
 const t=(v)=>language==='en'?(translations[v]||v):v;
 const staticTexts=[],staticAttrs=[];
 function captureStatic(){
@@ -1079,7 +1096,7 @@ function showProducts(e,category=''){
 }
 function showSell(e){e?.preventDefault();setStoreView('sell')}
 function showContact(e){e?.preventDefault();setStoreView('contact')}
-function restoreStoreRoute(){if(location.hash==='#orders'){showStatusPage(false);return}if(location.hash==='#settings'){showSettings(false);return}const view=({'#products':'catalog','#sell':'sell','#contact':'contact','':'home'})[location.hash];if(view)setStoreView(view,false,false)}
+function restoreStoreRoute(){if(location.hash==='#orders'||location.hash==='#orders-ended'){showStatusPage(false,location.hash==='#orders-ended');return}if(location.hash==='#settings'){showSettings(false);return}const view=({'#products':'catalog','#sell':'sell','#contact':'contact','':'home'})[location.hash];if(view)setStoreView(view,false,false)}
 window.addEventListener('hashchange',restoreStoreRoute);
 document.addEventListener('click',e=>{if(!e.target.closest('header'))closeStoreMenu()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeStoreMenu()});
@@ -1168,7 +1185,7 @@ function showFavorites(){showProducts();resetCatalogFilters();setFavoriteFilter(
 function updateDock(view){for(const [id,key] of [['dockHome','home'],['dockCatalog','catalog'],['dockFavorites','favorites'],['dockOrders','orders']]){const el=document.getElementById(id);if(view===key)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current')}}
 function searchFromHome(e){e.preventDefault();closeSearchSuggestions();const value=document.getElementById('heroSearch').value.trim();showProducts();document.getElementById('searchInput').value=value;filterProducts()}
 function resetCatalogFilters(){for(const id of ['searchInput','categoryFilter','sortFilter','minPriceFilter','maxPriceFilter'])document.getElementById(id).value='';document.getElementById('availableFilter').checked=false;document.getElementById('dealFilter').checked=false;if(!productsLoading)filterProducts()}
-function openSharedProduct(){if(sharedProductOpened||['#sell','#contact','#orders','#settings'].includes(location.hash))return;sharedProductOpened=true;let id;try{id=new URLSearchParams(location.search).get('account')}catch{return}if(!id)return;setStoreView('catalog',false,false);if(allProducts.some(p=>p._id===id))showProductDetails(id);else showToast('الحساب غير متاح','error')}
+function openSharedProduct(){if(sharedProductOpened||['#sell','#contact','#orders','#orders-ended','#settings'].includes(location.hash))return;sharedProductOpened=true;let id;try{id=new URLSearchParams(location.search).get('account')}catch{return}if(!id)return;setStoreView('catalog',false,false);if(allProducts.some(p=>p._id===id))showProductDetails(id);else showToast('الحساب غير متاح','error')}
 async function copyText(value){try{await navigator.clipboard.writeText(value);return true}catch{return false}}
 async function shareProduct(){if(!detailProductId)return;const p=allProducts.find(p=>p._id===detailProductId);if(!p)return;const url=new URL(location.href);url.searchParams.set('account',p._id);url.hash='products';if(await copyText(url.href))showToast('تم نسخ رابط الحساب');else{const box=document.getElementById('shareFallback');box.hidden=false;box.value=url.href;box.focus();box.select();showToast('تعذر النسخ تلقائياً','info')}}
 
@@ -1427,8 +1444,11 @@ function showSettings(updateHash=true) {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-function showStatusPage(updateHash=true) {
-  if(updateHash&&location.hash!=='#orders')history.pushState(null,'',location.pathname+location.search+'#orders');
+function showOrderHistory(e,ended){e?.preventDefault();showStatusPage(true,ended)}
+function showStatusPage(updateHash=true,ended=false) {
+  if(customerEndedView!==ended){customerEndedView=ended;document.getElementById('orderHistoryStatus').value='';}
+  const hash=ended?'#orders-ended':'#orders';
+  if(updateHash&&location.hash!==hash)history.pushState(null,'',location.pathname+location.search+hash);
   closeStoreMenu();
   for(const id of ['homeNav','catalogNav','sellNav','contactNav'])document.getElementById(id).removeAttribute('aria-current');
   document.getElementById('mainContent').style.display = 'none';
@@ -1552,9 +1572,22 @@ async function trackReference(e){
  try{const response=await requestJSON((sell?'/contact/sell/track/':'/orders/track/')+encodeURIComponent(ref));const order=sell?response.request:response.order;if(!order)throw Error('Missing order');const status=statusLabels[order.status]||'قيد المراجعة';result.innerHTML='<div class="order-message"><strong>'+esc(t('حالة الطلب'))+': '+esc(t(status))+'</strong><br><span dir="ltr">'+esc(ref)+'</span></div>'}
  catch(err){result.textContent=t(err.status===404?'الطلب غير موجود':'تعذر التحقق من الطلب')}finally{button.disabled=false}
 }
-const statusLabels={pending:'قيد المراجعة',processing:'قيد المعالجة',completed:'مكتمل',cancelled:'ملغي',approved:'تم القبول',rejected:'تم الرفض'};
+let customerEndedView=false;
+const statusLabels={pending:'قيد المراجعة',processing:'جاري التنفيذ',completed:'تم التسليم',delivered:'تم التسليم',cancelled:'مرفوض / ملغي',approved:'جاري التنفيذ',rejected:'مرفوض / ملغي'};
+function isEndedCustomerOrder(o){return ['completed','delivered','cancelled','rejected'].includes(o.status)}
+function customerOrderOutcome(o){const st=o.status;if(st==='completed'||st==='delivered')return 'completed';if(st==='cancelled'||st==='rejected')return 'closed';if(st==='processing'||st==='approved')return 'processing';return 'pending'}
+function syncCustomerOrderTabs(){
+ const active=myOrders.filter(o=>!isEndedCustomerOrder(o)).length;
+ document.getElementById('activeOrdersCount').textContent=active;document.getElementById('endedOrdersCount').textContent=myOrders.length-active;
+ for(const [id,selected] of [['activeOrdersTab',!customerEndedView],['endedOrdersTab',customerEndedView]]){const el=document.getElementById(id);if(selected)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current')}
+ document.getElementById('orderHistoryIntro').textContent=t(customerEndedView?'هنا سجل طلباتك التي تم تسليمها أو لم تتم الموافقة عليها.':'تابع أحدث حالة لطلبات الشراء والبيع الجارية.');
+ const select=document.getElementById('orderHistoryStatus'),selected=select.value;
+ const choices=customerEndedView?[['','كل النتائج'],['completed','تم التسليم'],['closed','مرفوض / ملغي']]:[['','كل الحالات'],['pending','قيد المراجعة'],['processing','جاري التنفيذ']];
+ const signature=language+':'+customerEndedView;if(select.dataset.historySignature!==signature){select.dataset.historySignature=signature;select.innerHTML=choices.map(([id,label])=>`<option value="${id}">${esc(t(label))}</option>`).join('');
+ select.value=choices.some(([id])=>id===selected)?selected:'';}
+}
 const purchaseMessages={pending:'تم استلام طلبك لدى QORIX. يرجى انتظار مراجعة الإدارة.',processing:'يعمل فريق QORIX على تجهيز طلبك. سنوافيك بالتحديثات.',completed:'تم إكمال طلبك. شكراً لاختيارك متجر QORIX!',cancelled:'تم إلغاء الطلب. يمكنك التواصل مع دعم QORIX للاستفسار.'};
-const sellMessages={pending:'طلب بيع حسابك قيد المراجعة من فريق QORIX.',approved:'تم قبول طلب بيع حسابك! يرجى انتظار تواصل الإدارة معك لاستكمال إجراءات البيع.',rejected:'لم تتم الموافقة على طلب بيع الحساب. يمكنك التواصل مع فريق الدعم للاستفسار.'};
+const sellMessages={completed:'تم تسليم طلب بيع حسابك وإتمامه. شكراً لاختيارك QORIX!',pending:'طلب بيع حسابك قيد المراجعة من فريق QORIX.',approved:'تم قبول طلب بيع حسابك! يرجى انتظار تواصل الإدارة معك لاستكمال إجراءات البيع.',rejected:'لم تتم الموافقة على طلب بيع الحساب. يمكنك التواصل مع فريق الدعم للاستفسار.'};
 async function refreshOrderStatuses(){
   if(refreshInFlight)return;
   refreshInFlight=true;
@@ -1570,8 +1603,8 @@ async function refreshOrderStatuses(){
       ]);
       for(const [i,r] of results.entries()){
         if(r.status==='rejected'){failed=true;continue}
-        if(i===0)for(const o of r.value.orders||[])if(o.type==='purchase'||!o.type)updates.set(o.orderId,{id:o.orderId,type:'purchase',status:o.status,date:o.createdAt,total:o.total,count:o.items?.length});
-        if(i===1)for(const o of r.value.requests||[])updates.set(o.reference,{id:o.reference,type:'sell',status:o.status,date:o.createdAt,game:o.game});
+        if(i===0)for(const o of r.value.orders||[])if(o.type==='purchase'||!o.type)updates.set(o.orderId,{id:o.orderId,type:'purchase',status:o.status,date:o.createdAt,updatedAt:o.updatedAt,total:o.total,count:o.items?.length});
+        if(i===1)for(const o of r.value.requests||[])updates.set(o.reference,{id:o.reference,type:'sell',status:o.status,date:o.createdAt,updatedAt:o.updatedAt,game:o.game});
       }
     }
     const local=[...myOrders];
@@ -1580,23 +1613,28 @@ async function refreshOrderStatuses(){
         const path=o.type==='sell'?'/contact/sell/track/':'/orders/track/';
         const r=await requestJSON(path+encodeURIComponent(o.id));
         const updated=o.type==='sell'?r.request:r.order;
-        updates.set(o.id,{...o,status:updated.status,unavailable:false});
+        updates.set(o.id,{...o,status:updated.status,updatedAt:updated.updatedAt||o.updatedAt,unavailable:false});
       }catch(e){if(e.status===404)updates.set(o.id,{...o,unavailable:true});else failed=true}
     }));
     if(key!==orderKey()||token!==getToken())return;
-    myOrders=[...new Map([...myOrders.map(o=>[o.id,o]),...updates]).values()].sort((a,b)=>new Date(b.date)-new Date(a.date));
+    myOrders=[...new Map([...myOrders.map(o=>[o.id,o]),...updates]).values()].sort((a,b)=>new Date(b.updatedAt||b.date)-new Date(a.updatedAt||a.date));
     saveStore(key,myOrders);renderMyOrders();
     sync.textContent=failed?t('تعذر تحديث بعض الطلبات. ستتم إعادة المحاولة تلقائياً.'):t('آخر تحديث:')+' '+new Date().toLocaleTimeString(language,{hour:'2-digit',minute:'2-digit'})+' '+t('• تحديث تلقائي كل 15 ثانية');
   }finally{refreshInFlight=false}
 }
 function renderMyOrders(){
-  const container=document.getElementById('ordersList');
-  if(!myOrders.length){container.innerHTML='<div class="empty-state"><i class="fas fa-receipt"></i><p>' + esc(t("لا توجد طلبات مؤكدة بعد")) + '</p></div>';return}
-  container.innerHTML=myOrders.map(o=>{
-    const st=statusLabels[o.status]?o.status:'pending';
-    const msg=o.unavailable?'لم يعد الطلب متاحاً للتتبع. يرجى التواصل مع الدعم.':(o.type==='purchase'?purchaseMessages:sellMessages)[st]||'يرجى انتظار مراجعة الإدارة.';
-    return `<div class="order-card"><div class="order-header"><span class="order-id" dir="ltr">#${esc(o.id)}</span><button type="button" class="order-copy-btn" data-copy-order="${esc(o.id)}"><i class="far fa-copy"></i> ${esc(t('نسخ رقم الطلب'))}</button><span class="order-status status-${st}">${esc(t(o.unavailable?'غير متاح':statusLabels[st]))}</span></div>
+  const container=document.getElementById('ordersList');syncCustomerOrderTabs();
+  const query=document.getElementById('orderHistorySearch').value.trim().toLowerCase(),type=document.getElementById('orderHistoryType').value,status=document.getElementById('orderHistoryStatus').value;
+  const rows=myOrders.filter(o=>isEndedCustomerOrder(o)===customerEndedView);
+  const visible=rows.filter(o=>(!query||[o.id,o.game].some(v=>String(v||'').toLowerCase().includes(query)))&&(!type||o.type===type)&&(!status||customerOrderOutcome(o)===status));
+  document.getElementById('orderHistoryCount').textContent=visible.length+' / '+rows.length;
+  if(!visible.length){container.innerHTML='<div class="empty-state"><i class="fas '+(customerEndedView?'fa-archive':'fa-receipt')+'"></i><p>'+esc(t(rows.length?'لا توجد طلبات مطابقة':customerEndedView?'لا توجد طلبات منتهية بعد':'لا توجد طلبات نشطة حالياً'))+'</p></div>';return}
+  container.innerHTML=visible.map(o=>{
+    const st=statusLabels[o.status]?o.status:'pending';const outcome=customerOrderOutcome(o);
+    const msg=o.unavailable?'لم يعد الطلب متاحاً للتتبع. يرجى التواصل مع الدعم.':(o.type==='purchase'?purchaseMessages:sellMessages)[outcome==='completed'?'completed':outcome==='closed'?(o.type==='purchase'?'cancelled':'rejected'):outcome==='processing'?(o.type==='purchase'?'processing':'approved'):'pending']||'يرجى انتظار مراجعة الإدارة.';
+    return `<div class="order-card"><div class="order-header"><span class="order-id" dir="ltr">#${esc(o.id)}</span><button type="button" class="order-copy-btn" data-copy-order="${esc(o.id)}"><i class="far fa-copy"></i> ${esc(t('نسخ رقم الطلب'))}</button><span class="order-status status-${outcome==='closed'?'cancelled':outcome}">${esc(t(o.unavailable?'غير متاح':statusLabels[st]))}</span></div>
       <div style="margin-bottom:15px"><strong>${t('النوع:')}</strong> ${t(o.type==='purchase'?'شراء حساب':'بيع حساب')}<br><strong>${t('التاريخ:')}</strong> ${esc(new Date(o.date).toLocaleDateString(language==='en'?'en-GB':'ar-EG'))}<br>
+      ${o.updatedAt?`<strong>${t('آخر تحديث:')}</strong> ${esc(new Date(o.updatedAt).toLocaleDateString(language==='en'?'en-GB':'ar-EG'))}<br>`:''}
       ${o.total!=null?`<strong>${t("الإجمالي:")}</strong> $${esc(o.total)}`:''}</div>
       <div style="color:var(--gray);font-size:14px">${o.type==='purchase'?(o.count!=null?t('عدد المنتجات:')+' '+esc(o.count):''):t('اللعبة:')+' '+esc(o.game||'')}</div>
       <div class="order-message">${esc(t(msg))}</div></div>`;
