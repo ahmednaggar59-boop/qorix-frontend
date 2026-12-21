@@ -3,7 +3,7 @@ let proSettings={},proCurrency='USD',proWatchSeen=new Set();
 const proJson=(path,body,method='POST')=>requestJSON(path,{method,headers:{'Content-Type':'application/json',...authHeaders()},body:JSON.stringify(body)});
 const proCurrencies={USD:'دولار أمريكي • USD',JOD:'دينار أردني • JOD',SAR:'ريال سعودي • SAR',AED:'درهم إماراتي • AED',EGP:'جنيه مصري • EGP'};
 const proRateDefaults={JOD:0.709,SAR:3.75,AED:3.6725};
-function proRate(code){return code==='USD'?1:Number(proSettings['currency'+code])||proRateDefaults[code]||0}
+function proRate(code){if(code==='USD')return 1;const value=Number(proSettings['currency'+code]);return Number.isFinite(value)&&value>0?value:proRateDefaults[code]||0}
 function proSyncCurrency(){
  const codes=Object.keys(proCurrencies).filter(c=>proRate(c)>0);
  if(!codes.includes(proCurrency))proCurrency='USD';
@@ -23,7 +23,7 @@ async function proLoadSettings(){
 }
 function proCurrencyChange(v){
  proCurrency=proRate(v)>0&&Object.hasOwn(proCurrencies,v)?v:'USD';saveStore('qorix_display_currency',proCurrency);proSyncCurrency();
- updateCartUI();if(!productsLoading&&!productsFailed){renderHomeProducts();filterProducts();renderRecent()}if(detailProductId)paintProductDetails(detailProductId);
+ uxSyncCurrencyFilters();updateCartUI();if(!productsLoading&&!productsFailed){renderHomeProducts();filterProducts();renderRecent()}if(detailProductId&&allProducts.some(p=>p._id===detailProductId&&!p.coverOnly)){const el=document.getElementById("productDetailContent"),top=el.scrollTop;paintProductDetails(detailProductId);el.scrollTop=top;}
 }
 function proEstimate(n){const rate=proRate(proCurrency);return proCurrency!=='USD'&&rate>0&&Number.isFinite(Number(n))?'≈ '+Number(n*rate).toLocaleString('en-US',{maximumFractionDigits:proCurrency==='JOD'?3:2})+' '+proCurrency:''}
 function proDisplayTotal(n){return [formatMoney(n),proEstimate(n)].filter(Boolean).join(' · ')}
@@ -65,7 +65,7 @@ async function proWatches(){
 async function proWatch(id,enabled=true,reload=false){if(!proNeedCustomer())return;try{await proJson('/store/watches/'+id,{enabled},'PUT');showToast(enabled?'تمت المتابعة. سيظهر تنبيه أثناء فتح الموقع عند التوفر.':'تم إيقاف المتابعة');if(reload)proWatches()}catch(e){showToast(e.message,'error')}}
 async function proPollWatches(){if(!getToken()||document.hidden)return;try{const {watches}=await requestJSON('/store/watches',{headers:authHeaders()});const available=new Set(watches.filter(w=>w.available).map(w=>w.product));for(const w of watches)if(w.available&&!proWatchSeen.has(w.product))showToast(w.name+' — متوفر الآن');proWatchSeen=available}catch{}}
 async function proProductDetails(id){
- const section=document.createElement('section');section.className='pro-card';section.innerHTML='<h3>تقييمات المشترين</h3><p>جاري التحميل...</p><button type="button" class="store-action" onclick="proWatch(\''+esc(id)+'\')">تابع توفر الحساب</button>';document.getElementById('productDetailContent').append(section);
+ const section=document.createElement('section');section.className='pro-card';const available=Number(allProducts.find(p=>p._id===id)?.stock)>0;section.innerHTML='<h3>تقييمات المشترين</h3><p>جاري التحميل...</p>'+(available?'':'<button type="button" class="store-action" onclick="closeModal(\'productDetailModal\');proWatch(\''+esc(id)+'\')">تابع توفر الحساب</button>');document.getElementById('productDetailContent').append(section);
  try{const {reviews}=await requestJSON('/store/reviews/'+id);if(!section.isConnected)return;section.querySelector('p').outerHTML=reviews.length?reviews.map(r=>'<p><strong>'+r.rating+'/5</strong> · '+esc(r.text||'تقييم موثّق')+'</p>').join(''):'<p>لا توجد تقييمات معتمدة بعد.</p>'}catch{if(section.isConnected)section.querySelector('p').textContent='تعذر تحميل التقييمات'}
 }
 async function proOrderDetails(ref,review=false){
@@ -89,7 +89,7 @@ function proRenderAccount(){
 }
 async function proLoadReviews(){
  const body=document.getElementById('proHomeReviews');
- try{const {reviews}=await requestJSON('/store/reviews/latest');body.innerHTML=reviews.length?reviews.map(r=>'<article class="pro-card"><div class="hub-stars" aria-label="'+esc(r.rating)+' من 5">'+('★'.repeat(Math.max(0,Math.min(5,Number(r.rating)||0))))+'</div><strong>'+esc(r.productName)+'</strong><p>'+esc(r.text||'تقييم بدون تعليق')+'</p><small>شراء موثّق</small></article>').join(''):'<p>لا توجد تقييمات معتمدة بعد. يمكنك تقييم مشترياتك المسلّمة.</p>';}catch{body.textContent='تعذر تحميل التقييمات حالياً.'}
+ try{const {reviews}=await requestJSON('/store/reviews/latest');body.innerHTML=reviews.length?reviews.map(r=>'<article class="pro-card"><div class="hub-stars" aria-label="'+esc(r.rating)+' من 5">'+('★'.repeat(Math.round(Math.max(0,Math.min(5,Number(r.rating)||0)))))+'</div><strong>'+esc(r.productName)+'</strong><p>'+esc(r.text||'تقييم بدون تعليق')+'</p><small>شراء موثّق</small></article>').join(''):'<p>لا توجد تقييمات معتمدة بعد. يمكنك تقييم مشترياتك المسلّمة.</p>';}catch{body.textContent='تعذر تحميل التقييمات حالياً.'}
 }
 let proEvents=[],proNotificationError='',proNotificationToken=null,proNotificationPending=null;
 function proReadKey(){return 'qorix_notification_read_'+String(currentUser?._id||currentUser?.id||currentUser?.email||'guest')}
